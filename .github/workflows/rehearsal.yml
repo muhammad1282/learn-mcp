@@ -41,6 +41,29 @@ jobs:
         with:
           node-version: 24.24.0
       - run: npm ci && cd cloud && npm ci && node widget.mjs
+      - name: Verify Cloudflare deployment credential
+        env:
+          DEPLOY_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          node --input-type=module <<'JS'
+          const { DEPLOY_TOKEN: token, ACCOUNT_ID: account } = process.env;
+          if (!token || /\s/.test(token)) throw Error("Token is empty or contains whitespace. Paste the raw token into the environment secret.");
+          if (!/^[0-9a-f]{32}$/i.test(account)) throw Error("Check the environment variable CLOUDFLARE_ACCOUNT_ID.");
+          async function probe(path, label) {
+            const res = await fetch("https://api.cloudflare.com/client/v4" + path, {
+              headers: { Authorization: "Bearer " + token }, redirect: "error",
+            });
+            const data = await res.json();
+            const codes = (data.errors || []).map(e => e.code).join(", ");
+            if (!res.ok || !data.success) throw Error(label + ": HTTP " + res.status + " API codes " + codes);
+            console.log(label + ": passed");
+            return data.result;
+          }
+          const result = await probe("/user/tokens/verify", "User token verification");
+          if (result.status !== "active") throw Error("Cloudflare token status: " + result.status);
+          await probe("/accounts/" + account + "/workers/scripts", "Workers access on selected account");
+          JS
       - name: Release reviewed version
         env:
           REHEARSAL_STAGE: ${{ inputs.target }}
