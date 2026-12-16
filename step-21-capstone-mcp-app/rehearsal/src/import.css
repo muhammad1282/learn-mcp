@@ -1,0 +1,211 @@
+.importActions,
+.mainactions {
+  flex-wrap: wrap;
+}
+.importInstead {
+  width: 100%;
+  color: var(--violet);
+  white-space: normal;
+  height: auto;
+  min-height: 40px;
+}
+.sourceTabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin-bottom: var(--gap);
+}
+.sourceTabs button {
+  text-align: left;
+  justify-content: start;
+  height: auto;
+  padding: 15px 17px;
+  gap: 13px;
+  border-radius: 14px;
+  white-space: normal;
+}
+.sourceTabs button[aria-pressed="true"] {
+  background: #f3f1ff;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 1px var(--violet);
+}
+.sourceTabs i {
+  display: grid;
+  place-items: center;
+  min-width: 37px;
+  height: 37px;
+  border-radius: 11px;
+  color: #566079;
+  background: #f3f5fa;
+}
+.sourceTabs [aria-pressed="true"] i {
+  background: var(--violet);
+  color: white;
+}
+.sourceTabs [aria-pressed="true"] b {
+  color: #4536b9;
+}
+.sourceTabs b {
+  font-size: 14px;
+}
+.sourceTabs small {
+  display: block;
+  font-weight: 450;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.importIntro {
+  margin: 9px 0 16px;
+}
+.importer .field,
+.editImport .field {
+  margin: 12px 0 3px;
+}
+.dropFile {
+  width: 100%;
+  background: #fafaff;
+  border: 1px dashed #b0a9ee;
+  border-radius: 14px;
+  color: #503ed8;
+  box-shadow: none;
+  height: auto;
+  padding: 21px;
+  flex-direction: column;
+  gap: 4px;
+  white-space: normal;
+}
+.dropFile.over,
+.dropFile:not(:disabled):hover {
+  background: #f1efff;
+  border-color: var(--violet);
+}
+.dropFile span {
+  font-size: 12px;
+  color: #6c7392;
+  font-weight: 440;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.fileExample {
+  margin: 11px 0 7px;
+  font-size: 12px;
+  color: #4e5584;
+}
+.fileExample summary:hover {
+  color: var(--violet);
+}
+.fileExample pre,
+.pythonHelp pre {
+  white-space: pre-wrap;
+  background: #f5f6fc;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  padding: 11px 14px;
+  border: 1px solid #e5e7f2;
+  font:
+    12.5px/1.6 Consolas,
+    monospace;
+  border-radius: 9px;
+  color: #343d61;
+}
+.pythonHelp {
+  margin-bottom: 15px;
+}
+.pythonHelp code {
+  background: #edf0fa;
+  border-radius: 5px;
+  padding: 1px 4px;
+}
+.checkFields .formgrid {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.editImport {
+  max-width: 640px;
+  margin: auto;
+}
+.editImport .checkFields .formgrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.checkFields p {
+  font-size: 12px;
+  margin-top: 5px;
+}
+.runImport {
+  width: 100%;
+  margin-top: 17px;
+}
+.importer .jobFoot {
+  align-items: flex-start;
+  color: #70778a;
+  line-height: 1.5;
+  justify-content: start;
+  margin-top: 16px;
+  font-size: 12px;
+}
+.importScore {
+  display: flex;
+  align-items: center;
+  padding: 15px 19px;
+  gap: 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: var(--gap);
+  color: #4537a5;
+}
+.importScore p {
+  margin-top: 2px;
+}
+@media (min-width: 821px) {
+  .importer .jobSide {
+    position: sticky;
+    top: 15px;
+  }
+}
+@media (max-width: 820px) {
+  .importer.jobMax {
+    max-width: 740px;
+  }
+  .sourceTabs button {
+    padding: 12px;
+    gap: 8px;
+  }
+  .sourceTabs i {
+    min-width: 30px;
+    height: 30px;
+  }
+  .importer .checkFields .formgrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+}
+@media (max-width: 620px) {
+  .sourceTabs {
+    gap: 7px;
+  }
+  .sourceTabs button {
+    padding: 10px 6px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .sourceTabs b {
+    font-size: 12px;
+    line-height: 1.2;
+  }
+  .sourceTabs small {
+    display: none;
+  }
+  .importer .formgrid,
+  .importer .checkFields .formgrid,
+  .editImport .formgrid,
+  .editImport .checkFields .formgrid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .jobMax .pageTitle .row {
+    flex-wrap: wrap;
+  }
+}

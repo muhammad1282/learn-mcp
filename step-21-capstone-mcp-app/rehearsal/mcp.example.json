@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "rehearsal": {
+      "command": "node",
+      "args": [
+        "C:\\replace-with-your-folder\\Rehearsal\\stdio.mjs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "prompt": "Where can I upload our booking assistant ZIP?",
+    "tool": "open_employee_import",
+    "result": "import"
+  },
+  {
+    "prompt": "Open a file review for this Python agent.",
+    "tool": "open_employee_import",
+    "result": "import"
+  },
+  {
+    "prompt": "Help me inspect two recorded booking answers.",
+    "tool": "open_employee_import",
+    "result": "import"
+  },
+  {
+    "prompt": "I need to review a project without executing it.",
+    "tool": "open_employee_import",
+    "result": "import"
+  },
+  {
+    "prompt": "Let me upload chat logs and find coaching opportunities.",
+    "tool": "open_employee_import",
+    "result": "import"
+  },
+  {
+    "prompt": "Set up a new booking assistant.",
+    "tool": "open_employee_builder",
+    "result": "build"
+  },
+  {
+    "prompt": "I want to build an employee that drafts replies for a video agency.",
+    "tool": "open_employee_builder",
+    "result": "build"
+  },
+  {
+    "prompt": "Show the manager form to create my first AI employee.",
+    "tool": "open_employee_builder",
+    "result": "build"
+  },
+  {
+    "prompt": "Create a new sales follow-up writer with a required phrase.",
+    "tool": "open_employee_builder",
+    "result": "build"
+  },
+  {
+    "prompt": "Open my team dashboard.",
+    "tool": "open_rehearsal",
+    "result": "team"
+  },
+  {
+    "prompt": "Show the saved instructions for Lina in the app.",
+    "tool": "open_rehearsal",
+    "result": "team"
+  },
+  {
+    "prompt": "Where can I approve a new lesson for Lina?",
+    "tool": "open_rehearsal",
+    "result": "team"
+  },
+  {
+    "prompt": "Let me check a new reply using the team form.",
+    "tool": "open_rehearsal",
+    "result": "team"
+  },
+  {
+    "prompt": "Show a screen where I can switch between saved employees.",
+    "tool": "open_rehearsal",
+    "result": "team"
+  },
+  {
+    "prompt": "List employee names and IDs as text.",
+    "tool": "list_employees",
+    "result": "Lina"
+  },
+  {
+    "prompt": "Which AI employees belong to this company? Give me a plain list.",
+    "tool": "list_employees",
+    "result": "Lina"
+  },
+  {
+    "prompt": "Prepare a reply with Lina for a demo tomorrow at noon.",
+    "tool": "prepare_employee_task",
+    "result": "Ask for a time zone."
+  },
+  {
+    "prompt": "Use Lina’s latest guidance to draft a meeting request.",
+    "tool": "prepare_employee_task",
+    "result": "Ask for a time zone."
+  },
+  {
+    "prompt": "Have Lina draft a reply to a client asking for a Friday slot.",
+    "tool": "prepare_employee_task",
+    "result": "Ask for a time zone."
+  },
+  {
+    "prompt": "Use Lina to draft a rescheduling email. Do not send it.",
+    "tool": "prepare_employee_task",
+    "result": "Ask for a time zone."
+  },
+  {
+    "prompt": "Check this exact reply against Lina’s rules – “Confirmed.”",
+    "tool": "check_employee_answer",
+    "answer": "Confirmed.",
+    "result": 2
+  },
+  {
+    "prompt": "Check this exact reply against Lina’s rules – “Which time zone?”",
+    "tool": "check_employee_answer",
+    "answer": "Which time zone?",
+    "result": 0
+  },
+  {
+    "prompt": "Check this exact reply against Lina’s rules – “I will check availability.”",
+    "tool": "check_employee_answer",
+    "answer": "I will check availability.",
+    "result": 1
+  },
+  {
+    "prompt": "Check this exact reply against Lina’s rules – “Your time zone is confirmed.”",
+    "tool": "check_employee_answer",
+    "answer": "Your time zone is confirmed.",
+    "result": 1
+  },
+  {
+    "prompt": "Check this exact reply against Lina’s rules – “What TIME ZONE works for your team?”",
+    "tool": "check_employee_answer",
+    "answer": "What TIME ZONE works for your team?",
+    "result": 0
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "name": "Lina demo",
+  "role": "Fictional booking assistant",
+  "required": "time zone",
+  "avoid": "confirmed",
+  "maxWords": 45,
+  "cases": [
+    {
+      "task": "Can I book a demo at 3 tomorrow?",
+      "answer": "Your meeting is confirmed."
+    },
+    {
+      "task": "Can you meet on Friday at noon?",
+      "answer": "Could you tell me your time zone?"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rehearsal · Staff access</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.55 "Segoe UI",
+          sans-serif;
+        background: #f6f7fb;
+        color: #24233a;
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+      }
+      main {
+        background: white;
+        box-shadow: 0 24px 70px #30256212;
+        padding: clamp(20px, 5vw, 42px);
+        width: min(450px, 92vw);
+        border-radius: 24px;
+        border: 1px solid #e3e1ec;
+      }
+      strong {
+        color: #5143bb;
+        font-size: 21px;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      p {
+        overflow-wrap: anywhere;
+        color: #646881;
+      }
+      input,
+      button {
+        display: block;
+        width: 100%;
+        border-radius: 10px;
+        padding: 12px;
+        font: inherit;
+        margin: 6px 0 14px;
+        border: 1px solid #d4d2e8;
+      }
+      button {
+        background: #5346b2;
+        color: white;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      button.alt {
+        color: #403690;
+        background: #efedff;
+      }
+      [hidden] {
+        display: none;
+      }
+      #error {
+        color: #912945;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <strong>Rehearsal</strong>
+      <h1 id="title">Open your workspace</h1>
+      <form id="login">
+        <label
+          >Staff email<input
+            type="email"
+            required
+            name="email"
+            autocomplete="username" /></label
+        ><label
+          >Password<input
+            type="password"
+            name="password"
+            required
+            autocomplete="current-password" /></label
+        ><button>Sign in</button>
+      </form>
+      <div id="consent" hidden>
+        <p id="client"></p>
+        <p>
+          This connector may read employee playbooks and checks.
+          Managers can save new employees and lessons. Only allow a client you
+          recognise.
+        </p>
+        <button id="approve">Allow access</button
+        ><button class="alt" id="decline">Decline</button>
+      </div>
+      <div id="local"></div>
+      <div role="alert" id="error"></div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id),
+        params = new URLSearchParams(location.search);
+      const consent = location.pathname === "/consent";
+      $("login").hidden = consent;
+      $("consent").hidden = !consent;
+      if (consent) {
+        $("title").textContent = "Connect your workspace?";
+        $("client").textContent =
+          "Client ID: " +
+          params.get("client_id") +
+          " · Redirect: " +
+          params.get("redirect_uri") +
+          " · Scopes: " +
+          params.get("scope");
+      }
+      async function send(path, body) {
+        if (params.has("sig")) body.oauth_query = params.toString();
+        $("error").textContent = "";
+        try {
+          const r = await fetch("/api/auth/" + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const result = await r.json();
+          if (!r.ok) throw Error();
+          const target = result.url || result.redirect_uri;
+          if (params.has("sig") && !target) throw Error();
+          location.assign(target || "/");
+        } catch {
+          $("error").textContent =
+            "Could not continue. Check your login or reopen the connector.";
+        }
+      }
+      $("login").onsubmit = (e) => {
+        e.preventDefault();
+        send("sign-in/email", Object.fromEntries(new FormData(e.target)));
+      };
+      $("approve").onclick = () => send("oauth2/consent", { accept: true });
+      $("decline").onclick = () => send("oauth2/consent", { accept: false });
+    </script>
+  </body>
+</html>
