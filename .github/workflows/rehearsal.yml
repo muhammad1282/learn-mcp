@@ -1,0 +1,59 @@
+name: Rehearsal checks and manual release
+on:
+  push:
+    paths: ['step-21-capstone-mcp-app/**', '.github/workflows/rehearsal.yml']
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Check or intentionally release this commit
+        type: choice
+        required: true
+        default: checks
+        options: [checks, staging, production]
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: step-21-capstone-mcp-app/rehearsal
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - run: npm ci && npm run check
+      - run: cd cloud && npm ci && npm run check
+  release:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.target != 'checks'
+    needs: checks
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.target }}
+    concurrency: rehearsal-${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.24.0
+      - run: npm ci && cd cloud && npm ci && node widget.mjs
+      - name: Release reviewed version
+        env:
+          REHEARSAL_STAGE: ${{ inputs.target }}
+          APP_ORIGIN: ${{ vars.APP_ORIGIN }}
+          AUTH_DB_ID: ${{ vars.AUTH_DB_ID }}
+          HYPERDRIVE_ID: ${{ vars.HYPERDRIVE_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          AUTH_SECRET: ${{ secrets.AUTH_SECRET }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          VERIFIED_STAGING_SHA: ${{ vars.VERIFIED_STAGING_SHA }}
+        run: |
+          if [ "$REHEARSAL_STAGE" = production ]; then
+            test "$VERIFIED_STAGING_SHA" = "$GITHUB_SHA" || { echo "Verify this commit on staging first"; exit 1; }
+          fi
+          cd cloud
+          node release.mjs
