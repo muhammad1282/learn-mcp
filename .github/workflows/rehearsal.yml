@@ -62,6 +62,17 @@ jobs:
           }
           const result = await probe("/user/tokens/verify", "User token verification");
           if (result.status !== "active") throw Error("Cloudflare token status: " + result.status);
+          if (/^[a-f0-9]{32}$/i.test(result.id)) console.log("Verified token ID:", result.id);
+          console.log("Configured account ID:", account);
+          const visible = await fetch("https://api.cloudflare.com/client/v4/accounts?per_page=50", {
+            headers: { Authorization: "Bearer " + token }, redirect: "error",
+          });
+          const accounts = await visible.json();
+          if (visible.ok && Array.isArray(accounts.result)) {
+            console.log("Configured account appears on first page:", accounts.result.some(a => a.id === account));
+          } else {
+            console.log("Account listing unavailable; continuing to the Workers check.");
+          }
           await probe("/accounts/" + account + "/workers/scripts", "Workers access on selected account");
           JS
       - name: Release reviewed version
