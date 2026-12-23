@@ -1,0 +1,3 @@
+# Local emulator only. Generate a unique random secret per environment.
+AUTH_SECRET=
+# Set LOCAL_PG_URL in the shell only when using a private test database.

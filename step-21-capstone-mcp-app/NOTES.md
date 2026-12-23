@@ -1,4 +1,11 @@
-Live MCP URL pending. This is a local technical draft.
+https://learn-mcp-step-21-staging.umar050710.workers.dev/mcp
+
+Staging only. Production release and client acceptance are pending.
+
+Route: FDE Hackathon
+Hours: in class ___ · at home ___ · total ___
+Defence video: pending
+Demo video: pending
 
 # Rehearsal | AI employee review and coaching
 
@@ -6,7 +13,7 @@ A supervisor wants to catch premature booking promises before customers see them
 
 ## Reproduce
 
-Use Node 24.24.0. From rehearsal run `npm ci` and `npm run check`. Use `npm start` for the single-owner browser demo at http://127.0.0.1:4737/?import=1. In rehearsal/cloud run `npm ci` and `npm run check` for the separate authenticated Worker, test database and emulator. See [release steps](DEPLOY.md).
+Use Node 24.24.0. From rehearsal run `npm ci` and `npm run check`. Use `npm start` for the single-owner browser demo at http://127.0.0.1:4737/?import=1. Then in the Step 21 root run `npm ci` and `npm run check` for the separate authenticated Worker, test database and emulator. See [release steps](DEPLOY.md).
 
 ## Architecture
 
@@ -14,9 +21,13 @@ The Worker verifies OAuth access. The D1 membership lookup selects one company a
 
 Two extras address the fictional client's needs. A checklist resource and starter prompt make review repeatable. If a host lacks these, ask it to open the upload view, compare the original answer against policy and request a correction. The per-user Durable Object limits repeated requests so one user cannot consume the whole team's allowance. A rate-limited caller can wait a minute and retry.
 
+The [architecture and handover](ARCHITECTURE.md) map the controls to code. The two optional features use the existing Worker and one counter per active user. The resource and prompt avoid a separate onboarding site. A counter in Worker memory would reset between instances. Neither feature requires a paid model API. Confirm costs from the account usage report.
+
+The pilot does not require enterprise SSO, a dedicated database, document retrieval, a cache, bulk jobs, workflows, tasks, events, a directory listing or automated billing. The supervisor reviews one reply at a time. Literal checks work directly on that reply. Sign-in, one shared database with enforced company policies and a manually agreed pilot keep the scope small. These choices still need client confirmation.
+
 ## Evaluation and demo
 
-The local suite passed 25 tests. The Worker suite passed three Node tests and four emulator tests. The Node integration test includes 25 explicitly selected tool calls. It checks returned values, not model routing. Real host results in [the evaluation sheet](eval/prompts.csv) remain unrun. Log the observed tool, screen, outcome, failure and evidence per host. Measure successful routes out of 25 for each host separately.
+The local suite passed 25 tests. The Worker suite passed four Node tests and four emulator tests. On staging the three fictional accounts completed the OAuth flow. The live checks covered staff denial, cross-company isolation, one approved lesson and two replies. See [the evidence record](VERIFICATION.md). The Node integration test includes 25 explicitly selected tool calls. It checks returned values, not model routing. Real host results in [the evaluation sheet](eval/prompts.csv) remain unrun. Log the observed tool, screen, outcome, failure and evidence per host. Measure successful routes out of 25 for each host separately.
 
 1. In the import screen inspect rehearsal/examples/rehearsal-results.json. Explain why the first reply is premature.
 2. As North manager build Lina with instructions to ask before booking, required phrase "time zone" and forbidden phrase "confirmed".
@@ -29,4 +40,12 @@ Proposed pilot fee of USD 49 per company per month for one assisted review of up
 
 ## Remaining evidence
 
-Add the real URL, screenshots, tenant checks, monthly measurements, host evaluation results, client acceptance, demo link and separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
+Add the final production URL, screenshots, production tenant checks, monthly measurements, host evaluation results, client acceptance, demo link and separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
+
+See [verification results and outstanding evidence](VERIFICATION.md).
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:

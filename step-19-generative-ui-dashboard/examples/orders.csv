@@ -1,0 +1,6 @@
+customer,product,quantity
+C1,P1,3
+C2,P2,0
+C3,P3,2
+C4,P999,1
+C3,P1,4

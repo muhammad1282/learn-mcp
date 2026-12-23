@@ -1,0 +1,13 @@
+CREATE TABLE imports(org_id text,import_id uuid,owner_id text NOT NULL,total int NOT NULL,refusal text,PRIMARY KEY(org_id,import_id));
+CREATE TABLE import_rows(org_id text,import_id uuid,row_no int,error text,PRIMARY KEY(org_id,import_id,row_no),FOREIGN KEY(org_id,import_id) REFERENCES imports);
+ALTER TABLE imports ENABLE ROW LEVEL SECURITY;
+ALTER TABLE imports FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_rows ON imports USING (org_id = current_setting('app.tenant_id',true)) WITH CHECK (org_id = current_setting('app.tenant_id',true));
+REVOKE TRUNCATE ON imports FROM PUBLIC,CURRENT_USER,stockroom_connector;
+GRANT SELECT ON imports TO stockroom_connector;
+ALTER TABLE import_rows ENABLE ROW LEVEL SECURITY;
+ALTER TABLE import_rows FORCE ROW LEVEL SECURITY;
+CREATE POLICY tenant_rows ON import_rows USING (org_id = current_setting('app.tenant_id',true)) WITH CHECK (org_id = current_setting('app.tenant_id',true));
+REVOKE TRUNCATE ON import_rows FROM PUBLIC,CURRENT_USER,stockroom_connector;
+GRANT SELECT ON import_rows TO stockroom_connector;
+GRANT INSERT,UPDATE ON imports,import_rows TO stockroom_connector;

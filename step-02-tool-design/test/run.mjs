@@ -1,0 +1,70 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { lab } from "../local/app.mjs";
+import { flow } from "./flow.mjs";
+const step = 2;
+let l;
+async function run() {
+  l = await lab();
+  const a = await l.actor(),
+    f = flow(l);
+  const invoke = (name, args = {}, user = a) => l.call(user, name, args);
+  async function ok(name, args = {}, user = a) {
+    let r = await invoke(name, args, user);
+    if (r.structuredContent?.pending) {
+      const { confirmation, expected } = r.structuredContent;
+      r = await invoke(name, { ...args, confirmation, word: expected }, user);
+    }
+    assert.ok(r.structuredContent, name + " " + r.content[0].text);
+    return r.structuredContent;
+  }
+  const denied = async (...args) =>
+    assert.equal(
+      (await invoke(...args)).isError,
+      true,
+      args[0] + " should fail",
+    );
+  assert.equal((await f.req("/health")).status, 200);
+  assert.equal((await f.req("/call", { method: "POST" })).status, 403);
+  let token = "",
+    cookie = "";
+  const all = await f.rpc(token, "tools/list");
+  assert.ok(all.tools.length >= 4);
+  const call = async (name, args = {}) =>
+    f.rpc(token, "tools/call", { name, arguments: args });
+  assert.equal((await f.req("/", { headers: { cookie } })).status, 200);
+  const http = await f.post(
+    "/call",
+    { name: all.tools[0].name, args: {} },
+    cookie,
+  );
+  assert.equal(http.status, 200);
+  const saved = await ok("create_note", {
+    title: "Restock",
+    body: "Check paper.",
+  });
+  await denied("create_note", { title: "", body: "Bad" });
+  assert.equal(
+    (await call("get_note", { id: saved.id })).structuredContent.body,
+    "Check paper.",
+  );
+  await ok("delete_note", { id: saved.id });
+  await denied("get_note", { id: saved.id });
+  console.log(
+    "PASS step 02 · " + all.tools.length + " tools · local simulation",
+  );
+}
+try {
+  await run();
+} catch (e) {
+  console.error(
+    e.message,
+    e.stack
+      ?.split("\n")
+      .filter((l) => l.includes("test/") || l.includes("src/"))
+      .slice(-4),
+  );
+  process.exitCode = 1;
+} finally {
+  await l?.close();
+}

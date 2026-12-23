@@ -1,0 +1,40 @@
+https://learn-mcp-step-04.umar050710.workers.dev/mcp
+
+Route: FDE Hackathon
+Hours: in class ___ · at home ___ · total ___
+Defence video: pending
+
+# Step 04 · Sign-in and roles
+
+This is a technical draft for the student to review. Rewrite the explanation in your own words and record your own results before submitting.
+
+Better Auth handles sign-in, company choice and consent. OAuth gives a client a scoped grant to this server. Company SSO can authenticate the person upstream after an operator provisions a provider. A real OIDC callback and invitations need verification on a test domain. Enterprise-managed authorization would use a signed identity assertion instead of interactive consent. Never accept an ID-JAG without key, issuer, audience, expiry, subject and existing email mapping checks and issuing a separate local token. No ID-JAG exchange is enabled.
+
+## Live test on 23 December 2026
+
+Anonymous access returned 401 with a resource metadata URL. Discovery returned the correct endpoint. Two Cedar users completed sign-in, company choice, consent and token exchange. The River administrator received 403 when selecting Cedar. The Cedar administrator listed two members and saved, read and deleted a fictional note. Cedar staff could neither list members nor read that private note by its ID.
+
+The deployed authorization endpoint can return a JSON redirect for a fetch client. The test adapter now accepts the JSON destination or the browser Location header, and checks its origin. A direct API test does not demonstrate that either chat client rendered the flow.
+
+## Hosted setup
+
+Use a separate D1 database with `db/auth.sql` and `db/directory.sql`, and a KV namespace solely for this Worker. Configure `APP_ORIGIN`, `AUTH_DB_ID` and `KV_ID`. Provide a private `AUTH_SECRET` through Cloudflare. Provision fictional members with hashed passwords and distinct memberships. Public registration is disabled. No credentials belong in this repository.
+
+## Run locally
+
+From the fork root, run `node stockroom.mjs start 4` and open [the local console](http://127.0.0.1:4504/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 4` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
+
+Use Alex, choose Cedar and save a private note. Sign out through Switch company. Try reading its ID as Sam.
+
+## Student evidence
+
+- [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing signing in and using your own notes in **Claude** and **ChatGPT**
+
+- [ ] Complete the [required defence](../SUBMITTING.md) for this checkpoint.
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:

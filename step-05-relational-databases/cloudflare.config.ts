@@ -1,0 +1,43 @@
+import { defineConfig, bindings, exports, triggers } from "cf/config";
+import * as entrypoint from "./src/worker.ts" with { type: "cf-worker" };
+import type { Message } from "./src/tenant.ts";
+export default defineConfig(({ mode }) => {
+  const stage =
+    process.env.STOCKROOM_STAGE ??
+    (["dev", "staging", "production"].includes(mode ?? "") ? mode! : "local");
+  if (!["local", "dev", "staging", "production"].includes(stage))
+    throw Error("Invalid stage");
+  const local = stage === "local";
+  const name =
+    "learn-mcp-step-05" +
+    (stage === "staging" || stage === "dev" ? "-" + stage : "");
+  const site = process.env.APP_ORIGIN ?? "http://localhost:8787";
+  if (!local && (!site.startsWith("https://") || new URL(site).origin !== site))
+    throw Error("Supply the exact stage APP_ORIGIN");
+  function required(key: string) {
+    if (!local && !process.env[key]) throw Error("Missing " + key);
+    return process.env[key];
+  }
+  return {
+    worker: {
+      entrypoint,
+      name,
+      compatibilityDate: "2026-12-16",
+      observability: {
+        enabled: true,
+        redactQueryString: true,
+        traces: { enabled: true, headSamplingRate: 0.1 },
+      },
+      env: {
+        APP_ORIGIN: bindings.text(site),
+        CACHE: bindings.kv({ id: required("KV_ID") }),
+        AUTH_DB: bindings.d1({
+          name: name + "-auth",
+          id: required("AUTH_DB_ID"),
+        }),
+        AUTH_SECRET: bindings.secret(),
+        DATABASE_URL: bindings.secret(),
+      },
+    },
+  };
+});

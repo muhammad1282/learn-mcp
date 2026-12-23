@@ -1,8 +1,0 @@
-.cloudflare/
-.wrangler/
-.dev.vars*
-*.private.sql
-*.private.json
-preview/
-.vite/
-worker-configuration.d.ts

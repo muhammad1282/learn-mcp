@@ -1,0 +1,50 @@
+import { tenantKey } from "../src/tenant.ts";
+import { it, expect, beforeAll } from "vitest";
+import { exports, env } from "cloudflare:workers";
+import schema from "../db/auth.sql?raw";
+import directory from "../db/directory.sql?raw";
+beforeAll(async () => {
+  await env.AUTH_DB.exec(
+    (schema + "\n" + directory)
+      .split(";")
+      .map((s) => s.trim().replace(/\s+/g, " "))
+      .filter(Boolean)
+      .join(";\n") + ";",
+  );
+});
+it("challenges anonymous connections", async () => {
+  const res = await exports.default.fetch("http://localhost:8787/mcp");
+  expect(res.status).toBe(401);
+  expect(res.headers.get("www-authenticate")).toContain("resource_metadata");
+  expect(
+    (await exports.default.fetch("http://localhost:8787/tools")).status,
+  ).toBe(401);
+});
+it("exposes a local health probe", async () => {
+  const r = await exports.default.fetch("http://localhost:8787/health");
+  expect(await r.json()).toMatchObject({ step: 14 });
+});
+it("round trips a KV value", async () => {
+  await env.CACHE.put("test", "yes");
+  expect(await env.CACHE.get("test")).toBe("yes");
+});
+it("serializes concurrent costs per actor", async () => {
+  const s = exports.UserState.getByName("cedar:test");
+  const actions = await Promise.all(
+    Array.from({ length: 21 }, () => s.consume(20, 1, "A")),
+  );
+  expect(actions.filter((x) => x.ok)).toHaveLength(20);
+  expect(
+    await exports.UserState.getByName("river:test").consume(20, 1, "A"),
+  ).toEqual({ ok: true, used: 1 });
+});
+
+it("maintains cross-tenant KV isolation even with separator-like data", async () => {
+  const left = tenantKey({ orgId: "cedar:staff" }, "profile", "A");
+  const right = tenantKey({ orgId: "cedar" }, "staff:profile", "A");
+  const third = tenantKey({ orgId: "river" }, "profile", "A");
+  await env.CACHE.put(left, "private");
+  expect(await env.CACHE.get(right)).toBeNull();
+  expect(await env.CACHE.get(third)).toBeNull();
+  expect(await env.CACHE.get(left)).toBe("private");
+});

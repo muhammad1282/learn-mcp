@@ -1,0 +1,262 @@
+[
+  {
+    "id": "choices-1",
+    "prompt": "Show the last five sales.",
+    "tool": "list_orders",
+    "args": {
+      "limit": 5
+    },
+    "widget": "orders"
+  },
+  {
+    "id": "choices-2",
+    "prompt": "List sales from January 2026.",
+    "tool": "list_orders",
+    "args": {
+      "from": "2026-01-01",
+      "to": "2026-01-31"
+    },
+    "widget": "orders"
+  },
+  {
+    "id": "choices-3",
+    "prompt": "Find purchases for C1.",
+    "tool": "list_orders",
+    "args": {
+      "customer": "C1"
+    },
+    "widget": "orders"
+  },
+  {
+    "id": "choices-4",
+    "prompt": "Give me every order containing P3.",
+    "tool": "list_orders",
+    "args": {
+      "product": "P3"
+    },
+    "widget": "orders"
+  },
+  {
+    "id": "choices-5",
+    "prompt": "Show my customer list and current prices.",
+    "tool": "list_catalog",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-6",
+    "prompt": "Plot revenue by month for 2026.",
+    "tool": "get_sales_summary",
+    "args": {
+      "group": "month",
+      "year": 2026
+    },
+    "widget": "chart"
+  },
+  {
+    "id": "choices-7",
+    "prompt": "Chart revenue by product.",
+    "tool": "get_sales_summary",
+    "args": {
+      "group": "product"
+    },
+    "widget": "chart"
+  },
+  {
+    "id": "choices-8",
+    "prompt": "Compare customer sales in a chart.",
+    "tool": "get_sales_summary",
+    "args": {
+      "group": "customer"
+    },
+    "widget": "chart"
+  },
+  {
+    "id": "choices-9",
+    "prompt": "Give me an empty new order form.",
+    "tool": "open_order_form",
+    "args": {},
+    "widget": "form"
+  },
+  {
+    "id": "choices-10",
+    "prompt": "Record two P2 items for C1.",
+    "tool": "create_order",
+    "args": {
+      "customer": "C1",
+      "items": [
+        {
+          "product": "P2",
+          "quantity": 2
+        }
+      ]
+    },
+    "widget": "text"
+  },
+  {
+    "id": "choices-11",
+    "prompt": "How are the sales tables linked?",
+    "tool": "describe_schema",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-12",
+    "prompt": "What did the old spreadsheet count incorrectly?",
+    "tool": "compare_designs",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-13",
+    "prompt": "Total revenues by city for 2026?",
+    "tool": "answer_business_question",
+    "args": {
+      "question": "sales_by_city",
+      "year": 2026
+    },
+    "widget": "text"
+  },
+  {
+    "id": "choices-14",
+    "prompt": "Break down sales by quarter.",
+    "tool": "answer_business_question",
+    "args": {
+      "question": "quarterly_sales"
+    },
+    "widget": "text"
+  },
+  {
+    "id": "choices-15",
+    "prompt": "Which companies can I switch to?",
+    "tool": "list_my_companies",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-16",
+    "prompt": "What currency is this company using?",
+    "tool": "get_company_settings",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-17",
+    "prompt": "Show my staff and their roles.",
+    "tool": "list_company_members",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-18",
+    "prompt": "What is the refund policy?",
+    "tool": "search_sales_policy",
+    "args": {
+      "query": "refund policy"
+    },
+    "widget": "text"
+  },
+  {
+    "id": "choices-19",
+    "prompt": "What is the biggest discount I can offer?",
+    "tool": "search_sales_policy",
+    "args": {
+      "query": "discount"
+    },
+    "widget": "text"
+  },
+  {
+    "id": "choices-20",
+    "prompt": "Find an item to read in the dark.",
+    "tool": "find_products",
+    "args": {
+      "query": "reading in the dark"
+    },
+    "widget": "text"
+  },
+  {
+    "id": "choices-21",
+    "prompt": "Put three units of P1 in my C1 draft.",
+    "tool": "add_to_draft",
+    "args": {
+      "customer": "C1",
+      "product": "P1",
+      "quantity": 3
+    },
+    "widget": "text"
+  },
+  {
+    "id": "choices-22",
+    "prompt": "What is in my draft?",
+    "tool": "view_draft",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-23",
+    "prompt": "Discard my private draft.",
+    "tool": "clear_draft",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-24",
+    "prompt": "Convert my draft into an order.",
+    "tool": "submit_draft",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-25",
+    "prompt": "Start a 2026 annual report for approval.",
+    "tool": "start_sales_report",
+    "args": {
+      "year": 2026
+    },
+    "widget": "report"
+  },
+  {
+    "id": "choices-26",
+    "prompt": "Prepare a background report covering 2025 and 2026.",
+    "tool": "generate_sales_report",
+    "args": {
+      "startYear": 2025,
+      "endYear": 2026
+    },
+    "widget": "report"
+  },
+  {
+    "id": "choices-27",
+    "prompt": "Which company events just occurred?",
+    "tool": "list_recent_events",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-28",
+    "prompt": "Show only my personal notifications.",
+    "tool": "my_alerts",
+    "args": {},
+    "widget": "text"
+  },
+  {
+    "id": "choices-29",
+    "prompt": "Watch for new orders.",
+    "tool": "watch_sales",
+    "args": {
+      "kind": "order.created",
+      "watch": true
+    },
+    "widget": "text"
+  },
+  {
+    "id": "choices-30",
+    "prompt": "Stop my monthly target alerts.",
+    "tool": "watch_sales",
+    "args": {
+      "kind": "sales.threshold_reached",
+      "watch": false
+    },
+    "widget": "text"
+  }
+]

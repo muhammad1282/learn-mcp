@@ -1,0 +1,62 @@
+{
+  "name": "learn-mcp-step-20",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.22.1 || ^26.12.0"
+  },
+  "scripts": {
+    "start": "node bundle.mjs && node local/server.mjs",
+    "test": "node bundle.mjs && node test/run.mjs",
+    "build": "node bundle.mjs && cf build --mode local",
+    "dev": "node bundle.mjs && cf dev",
+    "typecheck": "node bundle.mjs && cf workers types && tsc",
+    "test:worker": "node bundle.mjs && vitest run",
+    "migrate": "node scripts/migrate.mjs",
+    "seed": "node scripts/migrate.mjs",
+    "eval:retrieval": "node test/run.mjs --retrieval",
+    "embed": "node scripts/embed.mjs",
+    "build:widgets": "node bundle.mjs",
+    "evals": "node bundle.mjs && node scripts/evals.mjs",
+    "architecture": "node scripts/check-architecture.mjs",
+    "deploy:dev": "node bundle.mjs && cf deploy --mode dev",
+    "deploy:staging": "node bundle.mjs && cf deploy --mode staging",
+    "deploy:production": "node bundle.mjs && cf deploy --mode production",
+    "deploy": "node bundle.mjs && cf deploy --mode production"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "1.7.30",
+    "@better-auth/mcp": "1.7.30",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/core": "2.4.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "@modelcontextprotocol/server": "2.4.0",
+    "agents": "0.37.0",
+    "better-auth": "1.7.30",
+    "pg": "8.23.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "4.6.7",
+    "@better-auth/sso": "1.7.30",
+    "stripe": "latest",
+    "@opentelemetry/api": "^1.9.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
+    "@cloudflare/vitest-plugin": "1.11.3",
+    "@electric-sql/pglite": "0.6.3",
+    "@types/node": "^24.0.0",
+    "@types/pg": "8.23.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "auth": "1.7.30",
+    "cf": "1.1.0",
+    "esbuild": "^0.27.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "@electric-sql/pglite-pgvector": "latest"
+  }
+}

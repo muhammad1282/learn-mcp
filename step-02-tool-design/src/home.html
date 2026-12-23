@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>Stockroom · Step 02</title>
+<style>body{margin:6% auto;max-width:750px;padding:18px;background:#f4f4ed;font:16px/1.6 system-ui;color:#123932}main{padding:5%;background:white;box-shadow:0 3px 20px #12393212;border-radius:16px}input,select,textarea,button{font:inherit;padding:10px;border:1px solid #bdcec6;border-radius:8px}textarea,pre{font:15px/1.45 monospace;white-space:pre-wrap;overflow-wrap:anywhere;width:100%;box-sizing:border-box}button{color:white;background:#175746;cursor:pointer}a{color:#286753;float:right}</style>
+<main><p role="note">Public practice space. Anyone can read or delete these notes. Use fictional data only. Hosted notes expire in 24 hours.</p><a href=/choose hidden>Switch company</a>STOCKROOM &nbsp; / &nbsp; STEP 02<h1>Tool explorer</h1><h3></h3><select></select><p></p><textarea rows=6 aria-label="Arguments"></textarea><button>Run tool</button><pre aria-live=polite></pre></main>
+<script type=module>
+const $=q=>document.querySelector(q),s=$('select'),args=$('textarea'),out=$('pre');
+const {company,role,tools}=await fetch('/tools').then(r=>r.json());
+$('a').hidden=company==='practice';$('h3').textContent=company+' · '+role;
+tools.forEach(t=>s.add(new Option(t.name,t.name)));
+s.onchange=()=>{const t=tools[s.selectedIndex];$('p').textContent=t.description;args.value=JSON.stringify(Object.fromEntries((t.schema.required||[]).map(k=>[k,({title:"Restock",body:"Check tea",query:"morning drink",content:"Check tea",year:2026,month:1})[k]??t.schema.properties[k].enum?.[0]??""])),null,2)};s.onchange();
+$('button').onclick=async()=>{try{let r=await fetch('/call',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:s.value,args:JSON.parse(args.value)})}).then(r=>r.json());out.textContent=JSON.stringify(r.structuredContent??r.content??r,null,2)}catch{out.textContent="Please check your JSON arguments."}};
+</script></html>

@@ -1,0 +1,111 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { lab } from "../local/app.mjs";
+import { flow } from "./flow.mjs";
+import { controls } from "./tenancy/controls.mjs";
+const step = 6;
+let l;
+async function run() {
+  l = await lab();
+  const a = await l.actor(),
+    f = flow(l);
+  const invoke = (name, args = {}, user = a) => l.call(user, name, args);
+  async function ok(name, args = {}, user = a) {
+    let r = await invoke(name, args, user);
+    if (r.structuredContent?.pending) {
+      const { confirmation, expected } = r.structuredContent;
+      r = await invoke(name, { ...args, confirmation, word: expected }, user);
+    }
+    assert.ok(r.structuredContent, name + " " + r.content[0].text);
+    return r.structuredContent;
+  }
+  const denied = async (...args) =>
+    assert.equal(
+      (await invoke(...args)).isError,
+      true,
+      args[0] + " should fail",
+    );
+  assert.equal((await f.req("/health")).status, 200);
+  assert.equal((await f.req("/call", { method: "POST" })).status, 403);
+  let token = "",
+    cookie = "";
+  assert.equal((await f.req("/mcp")).status, 401);
+  assert.equal((await f.req("/tools")).status, 401);
+  cookie = await f.login(0);
+  assert.equal(
+    (await f.post("/company", { id: "summit" }, cookie)).status,
+    403,
+  );
+  assert.equal((await f.post("/company", { id: "cedar" }, cookie)).status, 200);
+  token = await f.access();
+  const staff = await l.actor("cedar", "sam");
+  await denied("list_company_members", {}, staff);
+  assert.equal((await ok("list_company_members")).members.length, 2);
+  const all = await f.rpc(token, "tools/list");
+  assert.ok(all.tools.length >= 4);
+  const call = async (name, args = {}) =>
+    f.rpc(token, "tools/call", { name, arguments: args });
+  assert.equal((await f.req("/", { headers: { cookie } })).status, 200);
+  const http = await f.post(
+    "/call",
+    { name: all.tools[0].name, args: {} },
+    cookie,
+  );
+  assert.equal(http.status, 200);
+  assert.ok((await call("describe_schema")).structuredContent.tables.length);
+  for (const question of [
+    "monthly_revenue",
+    "top_products",
+    "top_customers",
+    "sales_by_city",
+    "sales_by_category",
+    "daily_revenue",
+    "quarterly_sales",
+    "weekday_sales",
+    "orders_by_year",
+    "price_bands",
+  ])
+    assert.ok(
+      (await ok("answer_business_question", { question, year: 2026 })).rows
+        .length,
+      question,
+    );
+  const comparison = await ok("compare_designs");
+  assert.equal(comparison.spreadsheet.rows, 365);
+  assert.ok(comparison.normalized.rows > 365);
+  await denied("answer_business_question", { question: "custom SQL" });
+  await controls(l, a, all.tools);
+  const lines = { customer: "C1", items: [{ product: "P1", quantity: 2 }] };
+  const sale = await ok("create_order", lines);
+  assert.ok(sale.total > 0);
+  assert.equal(
+    (await ok("get_order", { id: sale.id })).rows[0].order_id,
+    sale.id,
+  );
+  const page = await ok("list_orders", { limit: 2 }),
+    next = await ok("list_orders", { cursor: page.next, limit: 2 });
+  assert.ok(next.rows.every((r) => !page.rows.some((x) => x.id === r.id)));
+  await denied("create_order", { customer: "C1", items: [] });
+  l.sqlite.prepare("DELETE FROM member WHERE id='cedar-alex'").run();
+  const old = await f.req("/mcp", {
+    headers: { authorization: "Bearer " + token },
+  });
+  assert.equal(old.status, 403);
+  console.log(
+    "PASS step 06 · " + all.tools.length + " tools · local simulation",
+  );
+}
+try {
+  await run();
+} catch (e) {
+  console.error(
+    e.message,
+    e.stack
+      ?.split("\n")
+      .filter((l) => l.includes("test/") || l.includes("src/"))
+      .slice(-4),
+  );
+  process.exitCode = 1;
+} finally {
+  await l?.close();
+}

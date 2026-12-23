@@ -1,0 +1,28 @@
+**Live MCP URL pending.** Replace this line after checking your own deployment.
+
+Route: FDE Hackathon
+Hours: in class ___ · at home ___ · total ___
+
+# Step 14 · Report tasks
+
+This is a technical draft for the student to review. Rewrite the explanation in your own words and record your own results before submitting.
+
+The client can keep a task ID and poll for progress. Long ranges wait for an answer. Authorizing a response, stopping a run and reading a result all check ownership. Use the ordinary report tools if a client has no Tasks extension. Verify native extension negotiation separately.
+
+## Run locally
+
+From the fork root, run `node stockroom.mjs start 14` and open [the local console](http://127.0.0.1:4514/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 14` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
+
+Use generate_sales_report for 2025 to 2026. Confirm the range. Try cancellation on another run.
+
+## Student evidence
+
+- [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a report task running and finishing (or a note on client support if it isn't available yet) in **Claude** and **ChatGPT**
+- [ ] Authority at run time: a test removes the user while the task waits in `input_required`, and the task is cancelled instead of continuing
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:

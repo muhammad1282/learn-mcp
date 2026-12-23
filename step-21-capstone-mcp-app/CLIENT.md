@@ -23,3 +23,17 @@ Review one assistant and up to 25 fictional booking cases. Deliver a failure rep
 | 5 pending | | | Unrun |
 
 After the demo record the client's feedback, the change requested, what changed and the retest outcome.
+
+## Pilot budget and handover
+
+The proposed USD 49 monthly fee covers one assisted review per company, up to 25 fictional cases. At 20 minutes per review and USD 15 per hour the estimated operator time costs USD 5. The USD 44 balance must cover infrastructure, support and any retries. The initial assumption is zero incremental hosting cost while covered by the account allowances. No paid model call, external booking or charge is part of the pilot.
+
+| Cost to verify | Measure before agreeing a price |
+| --- | --- |
+| Cloudflare | Worker requests and CPU, D1 reads and writes, Durable Object requests and storage, Hyperdrive queries and logs |
+| Neon | Compute hours, storage, branch retention and transfer |
+| Host and support | Who supplies the chat subscription, actual review minutes and number of retries |
+
+Record a baseline and an end-of-pilot reading for both vendors. Calculate the monthly incremental cost per company at the measured volume. Get approval before changing the scope or using paid capacity.
+
+The client receives the coaching checklist, the approved instruction changes, test results for the original and revised replies, and the [operator handover](ARCHITECTURE.md). The client decides whether the revision prevents an unwanted promise. Record their decision and any unresolved case below each test before sign-off.

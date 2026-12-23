@@ -1,0 +1,71 @@
+import { z } from "zod";
+import { ResourceTemplate, type McpServer } from "@modelcontextprotocol/server";
+import { tenantObjectName, need, type Session } from "./tenant.ts";
+import type { Register } from "./register.ts";
+export function notes(server: McpServer, s: Session, add: Register) {
+  const { io, a } = s;
+  const base = tenantObjectName(a) + ":note:";
+  const id = z.uuid(),
+    tag = z.enum(["sales", "follow-up", "general"]);
+  const read = async (key: string) => {
+    const raw = await io.kv.get(base + id.parse(key));
+    need(raw, "Note unavailable. Choose a current note from list_notes.");
+    return JSON.parse(raw) as {
+      id: string;
+      title: string;
+      body: string;
+      tag: string;
+    };
+  };
+  const list = async () => {
+    const keys = await io.kv.keys(base);
+    const raw = await Promise.all(keys.slice(0, 50).map((k) => io.kv.get(k)));
+    return raw.flatMap((r) =>
+      r ? [JSON.parse(r) as Awaited<ReturnType<typeof read>>] : [],
+    );
+  };
+  add(
+    "list_notes",
+    "List up to 50 note titles and IDs. Optionally filter by tag.",
+    { tag: tag.optional() },
+    async (p) => ({
+      notes: (await list())
+        .filter((n) => !p.tag || p.tag === n.tag)
+        .map(({ id, title, tag }) => ({ id, title, tag })),
+    }),
+  );
+  add(
+    "get_note",
+    "Read the full body of one note using an ID from list_notes.",
+    { id },
+    async (p) => read(p.id),
+  );
+  add(
+    "create_note",
+    "Save a public practice note for 24 hours. Use fictional data only. Other visitors can read or delete notes.",
+    {
+      title: z.string().trim().min(1).max(90),
+      body: z.string().trim().min(1).max(2000),
+      tag: tag.default("general"),
+    },
+    async (p) => {
+      const note = { ...p, id: crypto.randomUUID() };
+      await io.kv.put(base + note.id, JSON.stringify(note));
+      io.changed();
+      return note;
+    },
+    { write: true },
+  );
+  add(
+    "delete_note",
+    "Delete a specific note only after the user has approved its ID.",
+    { id },
+    async (p) => {
+      await read(p.id);
+      await io.kv.delete(base + p.id);
+      io.changed();
+      return { removed: p.id };
+    },
+    { write: true, destructive: true },
+  );
+}

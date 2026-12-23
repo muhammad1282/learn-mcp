@@ -14,7 +14,7 @@ Both branches matched at `e7aa8c0` when connected. The readiness checks and pers
 | Node.js | System v24.18.0 is below the required 24.22.1. A workspace copy of 24.24.0 is available separately. |
 | npm | 11.16.0 |
 | Git | 2.54.0.windows.1 |
-| Cloudflare CLI | Pending in the step folder |
+| Cloudflare CLI | 1.1.0 verified in the review checkout on 23 December 2026 |
 
 ## Readiness
 

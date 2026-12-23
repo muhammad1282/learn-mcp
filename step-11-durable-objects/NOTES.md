@@ -1,0 +1,27 @@
+**Live MCP URL pending.** Replace this line after checking your own deployment.
+
+Route: FDE Hackathon
+Hours: in class ___ · at home ___ · total ___
+
+# Step 11 · Drafts and limits
+
+This is a technical draft for the student to review. Rewrite the explanation in your own words and record your own results before submitting.
+
+A user and company pair owns the draft. Editing renews its one-day deadline. The order ID includes the draft version so retries do not create duplicate sales. Cloudflare stores the timer in a Durable Object. The lab tests expiry with a fake clock.
+
+## Run locally
+
+From the fork root, run `node stockroom.mjs start 11` and open [the local console](http://127.0.0.1:4511/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 11` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
+
+Add P1 to a C1 draft twice. View it as Sam, return as Alex and submit. Test 21 quick edits in a fresh minute.
+
+## Student evidence
+
+- [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a draft order built over several messages and submitted, plus the rate-limit error, in **Claude** and **ChatGPT**
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:

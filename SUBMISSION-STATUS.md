@@ -1,0 +1,31 @@
+# Part I review · 23 December 2026
+
+The code passed local checks in Steps 01–21. Five Workers answered live tests. None of the 21 steps has both real client screenshots on this branch. The [grading rules](SUBMITTING.md) apply to the evidence in each published step tag. This snapshot is for review.
+
+## Start with a real client
+
+1. Connect [Step 01](https://learn-mcp-step-01.umar050710.workers.dev/mcp) in Claude and ChatGPT. Ask for a greeting and the time in Lahore. Inspect which tools each host selected. Save separate cropped captures as `claude.png` and `chatgpt.png` inside [Step 01](step-01-hello-world/). Keep credentials and private chat content out of the images.
+2. Follow the [exercise table](STOCKROOM-GUIDE.md) for Steps 02–20. Each step has its own checklist. Use fictional data. The early notes servers share public data, so delete only the test records you created.
+3. For every step record real hours, actual outcomes, a failure and its fix, and three personal reflections in NOTES.md. Review [Step 00](step-00-readiness-check/NOTES.md) yourself. Do not fill in practice scores unless actually taken.
+
+## What passed and what to test next
+
+| Steps | Evidence so far | Next check |
+| --- | --- | --- |
+| [01](step-01-hello-world/NOTES.md) | Four Worker tests and live discovery, greeting and local time | Capture both clients |
+| [02](step-02-tool-design/NOTES.md) and [03](step-03-resources-and-prompts/NOTES.md) | Live note creation, listing, reading and deletion. Resource and prompt checks on 03 | Record tool choice, resource attachment and prompt support |
+| [04](step-04-auth/NOTES.md) | Hosted OAuth, consent, denied company selection, staff restrictions and private notes | Exercise browser login in both hosts and demonstrate isolation |
+| 05–07 | Local relational migrations, transactions and isolation tests | Use isolated Neon data, verify restricted runtime roles, hosted authentication, Hyperdrive from 06 and cross-company denial |
+| 08–10 | Local retrieval fixtures, widget and skills checks | Compare hosted embeddings, citations and abstentions. Capture the widget and skill in both clients |
+| 11–15 | Local state and job tests | Verify persistence, retries, permission changes during a job, tasks and events on the actual services |
+| 16–18 | Local security checks, architecture controls and offline cases | Collect host evaluations, traces, CI results and a verified staging rollback. Follow [release preparation](step-18-deploy-and-test/RELEASE.md) |
+| 19–20 | Local dashboard and simulated billing | Run the dashboard cases in real clients. Complete a Stripe test checkout and check signed webhooks and company quotas |
+| [21](step-21-capstone-mcp-app/VERIFICATION.md) | Staging sign-in for three users, seven tools discovered, forbidden actions denied and one synthetic lesson approved | Verify rendering, model routing, client acceptance, recovery and final production deployment |
+
+Steps 05–20 have no verified live URL here. Check resource quotas before provisioning. Keep the Rehearsal database separate. Local Cloudflare sign-in worked for staging. The GitHub release credential still needs independent verification before a manual release.
+
+## Final evidence
+
+- Record a defence in your own voice for 04, 08, 10, 15, 18 and 21. Explain a real change and trace the request in your code. The first five allow up to five minutes each and the capstone allows up to ten.
+- For Rehearsal complete [client discovery and five acceptance tests](step-21-capstone-mcp-app/CLIENT.md), [25 real routing cases](step-21-capstone-mcp-app/eval/prompts.csv), four verification levels, the handover, cost measurements, personal reading response and a separate three-minute client demo.
+- Check every URL, screenshot, video permission and secret scan before tagging an evidence commit. Keep published tags fixed. Use the [submission instructions](SUBMITTING.md) once the evidence is ready.

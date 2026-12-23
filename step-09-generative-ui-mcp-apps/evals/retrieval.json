@@ -1,0 +1,92 @@
+[
+  {
+    "org": "cedar",
+    "query": "What rebate can I offer?",
+    "expected": {
+      "document": "handbook",
+      "line": 1
+    }
+  },
+  {
+    "org": "cedar",
+    "query": "Can I send back an item?",
+    "expected": {
+      "document": "handbook",
+      "line": 2
+    }
+  },
+  {
+    "org": "cedar",
+    "query": "When is my invoice due?",
+    "expected": {
+      "document": "handbook",
+      "line": 3
+    }
+  },
+  {
+    "org": "cedar",
+    "query": "How soon do you dispatch?",
+    "expected": {
+      "document": "handbook",
+      "line": 4
+    }
+  },
+  {
+    "org": "cedar",
+    "query": "Is there a guarantee?",
+    "expected": {
+      "document": "handbook",
+      "line": 5
+    }
+  },
+  {
+    "org": "cedar",
+    "query": "Do you sell train tickets?",
+    "expected": "abstain"
+  },
+  {
+    "org": "river",
+    "query": "What rebate can I offer?",
+    "expected": {
+      "document": "handbook",
+      "line": 1
+    }
+  },
+  {
+    "org": "river",
+    "query": "Can I send back an item?",
+    "expected": {
+      "document": "handbook",
+      "line": 2
+    }
+  },
+  {
+    "org": "river",
+    "query": "When is my invoice due?",
+    "expected": {
+      "document": "handbook",
+      "line": 3
+    }
+  },
+  {
+    "org": "river",
+    "query": "How soon do you dispatch?",
+    "expected": {
+      "document": "handbook",
+      "line": 4
+    }
+  },
+  {
+    "org": "river",
+    "query": "Is there a guarantee?",
+    "expected": {
+      "document": "handbook",
+      "line": 5
+    }
+  },
+  {
+    "org": "river",
+    "query": "Do you sell train tickets?",
+    "expected": "abstain"
+  }
+]

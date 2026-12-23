@@ -1,0 +1,9 @@
+# Reference only. Do not commit real values. The local lab needs no secrets.
+# For Cloudflare builds set stage, origins and IDs in the shell or CI environment.
+STOCKROOM_STAGE=local
+APP_ORIGIN=http://localhost:8787
+KV_ID=
+AUTH_DB_ID=
+AUTH_SECRET=
+SHARED_ID=
+ENTERPRISE_ID=

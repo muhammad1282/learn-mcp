@@ -1,0 +1,175 @@
+[
+  {
+    "id": "widgets-1",
+    "prompt": "Give me the 2026 executive dashboard.",
+    "tool": "sales_dashboard",
+    "args": {
+      "year": 2026
+    },
+    "widget": "dashboard"
+  },
+  {
+    "id": "widgets-2",
+    "prompt": "How is the business doing overall in 2026?",
+    "tool": "sales_dashboard",
+    "args": {
+      "year": 2026
+    },
+    "widget": "dashboard"
+  },
+  {
+    "id": "widgets-3",
+    "prompt": "Put revenue, order counts and our product ranking together.",
+    "tool": "sales_dashboard",
+    "args": {},
+    "widget": "dashboard"
+  },
+  {
+    "id": "widgets-4",
+    "prompt": "Show AOV and sales in the same view.",
+    "tool": "sales_dashboard",
+    "args": {},
+    "widget": "dashboard"
+  },
+  {
+    "id": "widgets-5",
+    "prompt": "Open an overview for 2025.",
+    "tool": "sales_dashboard",
+    "args": {
+      "year": 2025
+    },
+    "widget": "dashboard"
+  },
+  {
+    "id": "widgets-6",
+    "prompt": "Plot our monthly trend.",
+    "tool": "get_sales_summary",
+    "args": {
+      "group": "month"
+    },
+    "widget": "chart"
+  },
+  {
+    "id": "widgets-7",
+    "prompt": "Graph product revenue for 2026.",
+    "tool": "get_sales_summary",
+    "args": {
+      "year": 2026,
+      "group": "product"
+    },
+    "widget": "chart"
+  },
+  {
+    "id": "widgets-8",
+    "prompt": "Compare buyers by revenue for 2026.",
+    "tool": "get_sales_summary",
+    "args": {
+      "group": "customer",
+      "year": 2026
+    },
+    "widget": "chart"
+  },
+  {
+    "id": "widgets-9",
+    "prompt": "Which products made money? I want a graph.",
+    "tool": "get_sales_summary",
+    "args": {
+      "group": "product"
+    },
+    "widget": "chart"
+  },
+  {
+    "id": "widgets-10",
+    "prompt": "Show a month by month chart of 2025.",
+    "tool": "get_sales_summary",
+    "args": {
+      "group": "month",
+      "year": 2025
+    },
+    "widget": "chart"
+  },
+  {
+    "id": "widgets-11",
+    "prompt": "Show orders for C2 in a table.",
+    "tool": "list_orders",
+    "args": {
+      "customer": "C2"
+    },
+    "widget": "orders"
+  },
+  {
+    "id": "widgets-12",
+    "prompt": "Show my most recent six sales.",
+    "tool": "list_orders",
+    "args": {
+      "limit": 6
+    },
+    "widget": "orders"
+  },
+  {
+    "id": "widgets-13",
+    "prompt": "Show orders that include P1.",
+    "tool": "list_orders",
+    "args": {
+      "product": "P1"
+    },
+    "widget": "orders"
+  },
+  {
+    "id": "widgets-14",
+    "prompt": "Give me a sortable list of purchases.",
+    "tool": "list_orders",
+    "args": {},
+    "widget": "orders"
+  },
+  {
+    "id": "widgets-15",
+    "prompt": "Show March 2026 orders.",
+    "tool": "list_orders",
+    "args": {
+      "from": "2026-03-01",
+      "to": "2026-03-31"
+    },
+    "widget": "orders"
+  },
+  {
+    "id": "widgets-16",
+    "prompt": "I want to fill in a sale myself.",
+    "tool": "open_order_form",
+    "args": {},
+    "widget": "form"
+  },
+  {
+    "id": "widgets-17",
+    "prompt": "Open the form to review quantities before I save.",
+    "tool": "open_order_form",
+    "args": {},
+    "widget": "form"
+  },
+  {
+    "id": "widgets-18",
+    "prompt": "Let me pick a buyer and an item.",
+    "tool": "open_order_form",
+    "args": {},
+    "widget": "form"
+  },
+  {
+    "id": "widgets-19",
+    "prompt": "Start the 2026 annual sales report for approval.",
+    "tool": "start_sales_report",
+    "args": {
+      "year": 2026
+    },
+    "widget": "report"
+  },
+  {
+    "id": "widgets-20",
+    "prompt": "Start a report for the years 2024 through 2026.",
+    "tool": "generate_sales_report",
+    "args": {
+      "startYear": 2024,
+      "endYear": 2026
+    },
+    "widget": "report"
+  }
+]

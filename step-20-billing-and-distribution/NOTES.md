@@ -1,0 +1,31 @@
+**Live MCP URL pending.** Replace this line after checking your own deployment.
+
+Route: FDE Hackathon
+Hours: in class ___ · at home ___ · total ___
+
+# Step 20 · Test billing
+
+This is a technical draft for the student to review. Rewrite the explanation in your own words and record your own results before submitting.
+
+Units belong to the whole company and reset by UTC month. Signed, deduplicated checkout events select the plan through a stored session mapping. An old event cannot undo cancellation. Local checkout never charges money and a redirect never grants access. For hosted proof use Stripe test mode only. No real customer or directory submission is needed.
+
+## Run locally
+
+From the fork root, run `node stockroom.mjs start 20` and open [the local console](http://127.0.0.1:4520/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 20` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
+
+Open Plan. Check usage after calling a tool. Review the simulated upgrade and run the automated cancellation and quota checks.
+
+## Student evidence
+
+- [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
+- [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing a usage limit being reached and of get_my_plan after a test-mode upgrade in **Claude** and **ChatGPT**
+- [ ] Stripe runs in test mode only, and the webhook verifies signatures
+- [ ] Billing tests pass: a non-admin upgrade is refused, a session for one company can't change another's plan, duplicate and out-of-order events are handled, concurrent calls can't pass the limit, and a cancellation stops queued work
+- [ ] An upgrade from the chat goes through a URL-mode elicitation to Stripe Checkout (or the link fallback), and a costly action asks for confirmation first
+- [ ] DISTRIBUTION.md has the directory checklist and submission materials (you don't have to actually submit)
+
+## Reflection
+
+- What I learned:
+- What was hard, and how I got past it:
+- What I will learn next on my own:

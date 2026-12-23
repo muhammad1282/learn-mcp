@@ -1,0 +1,160 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { lab } from "../local/app.mjs";
+import { flow } from "./flow.mjs";
+import { controls } from "./tenancy/controls.mjs";
+import { isolation } from "./tenancy/isolation.mjs";
+const step = 8;
+let l;
+async function run() {
+  l = await lab();
+  const a = await l.actor(),
+    f = flow(l);
+  const invoke = (name, args = {}, user = a) => l.call(user, name, args);
+  async function ok(name, args = {}, user = a) {
+    let r = await invoke(name, args, user);
+    if (r.structuredContent?.pending) {
+      const { confirmation, expected } = r.structuredContent;
+      r = await invoke(name, { ...args, confirmation, word: expected }, user);
+    }
+    assert.ok(r.structuredContent, name + " " + r.content[0].text);
+    return r.structuredContent;
+  }
+  const denied = async (...args) =>
+    assert.equal(
+      (await invoke(...args)).isError,
+      true,
+      args[0] + " should fail",
+    );
+  assert.equal((await f.req("/health")).status, 200);
+  assert.equal((await f.req("/call", { method: "POST" })).status, 403);
+  let token = "",
+    cookie = "";
+  assert.equal((await f.req("/mcp")).status, 401);
+  assert.equal((await f.req("/tools")).status, 401);
+  cookie = await f.login(0);
+  assert.equal(
+    (await f.post("/company", { id: "summit" }, cookie)).status,
+    403,
+  );
+  assert.equal((await f.post("/company", { id: "cedar" }, cookie)).status, 200);
+  token = await f.access();
+  const staff = await l.actor("cedar", "sam");
+  await denied("list_company_members", {}, staff);
+  assert.equal((await ok("list_company_members")).members.length, 2);
+  const all = await f.rpc(token, "tools/list");
+  assert.ok(all.tools.length >= 4);
+  const call = async (name, args = {}) =>
+    f.rpc(token, "tools/call", { name, arguments: args });
+  assert.equal((await f.req("/", { headers: { cookie } })).status, 200);
+  const http = await f.post(
+    "/call",
+    { name: all.tools[0].name, args: {} },
+    cookie,
+  );
+  assert.equal(http.status, 200);
+  assert.ok((await call("describe_schema")).structuredContent.tables.length);
+  for (const question of [
+    "monthly_revenue",
+    "top_products",
+    "top_customers",
+    "sales_by_city",
+    "sales_by_category",
+    "daily_revenue",
+    "quarterly_sales",
+    "weekday_sales",
+    "orders_by_year",
+    "price_bands",
+  ])
+    assert.ok(
+      (await ok("answer_business_question", { question, year: 2026 })).rows
+        .length,
+      question,
+    );
+  const comparison = await ok("compare_designs");
+  assert.equal(comparison.spreadsheet.rows, 365);
+  assert.ok(comparison.normalized.rows > 365);
+  await denied("answer_business_question", { question: "custom SQL" });
+  await controls(l, a, all.tools);
+  const river = await l.actor("river", "rida");
+  await isolation(l, a, river);
+  assert.equal((await ok("list_my_companies")).companies.length, 2);
+  await denied("get_company_settings", { orgId: "river" });
+  await denied(
+    "update_company_settings",
+    { currency: "PKR", threshold: 3000, fiscalStart: 1 },
+    staff,
+  );
+  const lines = { customer: "C1", items: [{ product: "P1", quantity: 2 }] };
+  const sale = await ok("create_order", lines);
+  assert.ok(sale.total > 0);
+  assert.equal(
+    (await ok("get_order", { id: sale.id })).rows[0].order_id,
+    sale.id,
+  );
+  const page = await ok("list_orders", { limit: 2 }),
+    next = await ok("list_orders", { cursor: page.next, limit: 2 });
+  assert.ok(next.rows.every((r) => !page.rows.some((x) => x.id === r.id)));
+  await denied("create_order", { customer: "C1", items: [] });
+  await denied("get_order", { id: sale.id }, river);
+  const explain = await l.io.work(a, (tx) =>
+    tx.query(
+      "EXPLAIN SELECT content FROM policy_passages WHERE org_id=$1 ORDER BY embedding <=> $2::vector LIMIT 3",
+      [
+        a.orgId,
+        JSON.stringify(Array.from({ length: 1024 }, (_, i) => Number(i === 0))),
+      ],
+    ),
+  );
+  console.log(
+    "PASS retrieval plan · " +
+      explain.rows
+        .map((row) => row["QUERY PLAN"].trim().split("  (")[0])
+        .filter((part) => part.includes("Scan") || part === "->  Sort")
+        .join(" / "),
+  );
+  const cases = JSON.parse(await readFile("evals/retrieval.json", "utf8"));
+  for (const t of cases) {
+    const r = await ok(
+      "search_sales_policy",
+      { query: t.query },
+      t.org === "river" ? river : a,
+    );
+    if (t.expected === "abstain") assert.ok(r.abstained);
+    else {
+      assert.equal(r.passages[0].document_id, t.expected.document);
+      assert.equal(r.passages[0].line, t.expected.line);
+      if (t.expected.line === 1)
+        assert.ok(
+          r.passages[0].content.includes(t.org === "river" ? "3" : "8"),
+        );
+    }
+  }
+  console.log(cases.length + " deterministic retrieval cases");
+  assert.equal(
+    (await ok("find_products", { query: "write notes" })).rows[0].product_id,
+    "P1",
+  );
+  l.sqlite.prepare("DELETE FROM member WHERE id='cedar-alex'").run();
+  const old = await f.req("/mcp", {
+    headers: { authorization: "Bearer " + token },
+  });
+  assert.equal(old.status, 403);
+  console.log(
+    "PASS step 08 · " + all.tools.length + " tools · local simulation",
+  );
+}
+try {
+  await run();
+} catch (e) {
+  console.error(
+    e.message,
+    e.stack
+      ?.split("\n")
+      .filter((l) => l.includes("test/") || l.includes("src/"))
+      .slice(-4),
+  );
+  process.exitCode = 1;
+} finally {
+  await l?.close();
+}

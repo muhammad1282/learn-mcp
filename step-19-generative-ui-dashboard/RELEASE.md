@@ -1,0 +1,25 @@
+# Release checklist · Step 19
+
+Status is local. Each step stands alone. The development demo uses synthetic accounts and in-memory databases. Only the Worker entrypoint belongs in a hosted environment.
+
+## Prepare separate environments later
+
+- [ ] Review this step's [README](README.md) and [client matrix](MANUAL-TEST.md). Record the commit, dependency lock, smoke results, migration version and change log.
+- [ ] Run `npm ci` in the step folder when working standalone. Run `npm test`, `npm run typecheck`, `npm run test:worker` and `npm run build`. The root runner also works from the fork with shared dependencies.
+- [ ] Use a distinct Cloudflare Worker, KV, D1, queue set, two Hyperdrive connections and dedicated Neon branches for each stage and step. Use the corresponding APP_ORIGIN, KV_ID, AUTH_DB_ID, SHARED_ID and ENTERPRISE_ID. CUSTOM_DOMAIN is optional for a verified production domain. Never recycle a client issuer or stage secret.
+- [ ] Apply db/auth.sql then db/directory.sql to the matching fresh D1. Provision authorized users and organization memberships through a reviewed admin process. Configure and test a verified company identity provider and reviewed client metadata where needed. The demo accounts are created in the local runner only.
+- [ ] Apply SQL as a migration owner on isolated database branches. Run `node scripts/migrate.mjs river` with only OWNER_DATABASE_URL set for the shared branch. Run `node scripts/migrate.mjs summit` with only OWNER_ENTERPRISE_URL set for the separate database. Cedar is seeded by the base migrations. Remove unneeded training fixtures before any non-demo use. Grant the actual application login permission to SET ROLE stockroom_connector and verify no owner or bypass rights. Disable query caching for context-dependent reads.
+- [ ] Check pgvector availability, set INDEX_DATABASE_URL, WORKERS_AI_ACCOUNT and WORKERS_AI_API_TOKEN in a secure operator shell and run `node scripts/embed.mjs cedar` for the sample database. Repeat per company against its own connection. Review any cost first. Measure retrieval again using real vectors.
+- [ ] Supply private AUTH_SECRET and CONFIRM_SECRET with independent high-entropy values through the appropriate environment's secret store. Use HTTPS. Confirm queue names ending in -import, -failed and -events, Durable Object migrations and the SalesReport workflow. Test first on staging.
+
+## Roll out and recover
+
+1. Keep the stockroom CI deploy switch disabled until all environments exist and are reviewed. Require approval for the production environment in GitHub. Configure environment-specific variables. Secrets must be provisioned on the Worker before deployment.
+2. Build once for each target with its mode and deploy that prebuilt artifact. Verify /health and a 401 challenge on /mcp. Confirm the issuer and repeat the host worksheet. Record first and final evals with the deployed version. Use the full manual route for a zero-cost run.
+3. Approve only after staging passes. Start with a test company. Check traces, errors, rejection rate, queue backlog and p95 latency before increasing exposure. Stop on an isolation failure.
+4. For a rollback drill on staging, note the current version, introduce an innocuous version label, deploy and restore the previous Worker version using the version history. Re-run health, sign-in, a sales read and one reversible write. Confirm no duplicate events. Reverting a Worker does not roll back data. Prefer backward-compatible additive migrations and a reviewed forward fix.
+5. Save version IDs, timestamps, outcome, operator and redacted evidence. Leave this unchecked until the drill occurs.
+
+- [ ] Staging deployment and real client tests passed.
+- [ ] Rollback rehearsal recorded.
+- [ ] Production manually approved and verified.
