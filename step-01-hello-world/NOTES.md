@@ -24,9 +24,9 @@ The public Worker returned both names from `tools/list`. The greeting for Muhamm
 
 MCP Inspector discovered both tools. The greeting for Alex was "Hello, Alex! Welcome to Stockroom." The time call for Asia/Karachi returned 18:33:50 GMT+5 at 13:33:50 UTC.
 
-[Claude called greet](claude.png) with Alex and returned the same greeting.
+[Claude](claude.png) greeted Muhammad with “Hello, Muhammad! Welcome to Stockroom.” The get_time request for Asia/Karachi returned 11:15 PM on 23 December 2026 (GMT+5).
 
-[ChatGPT](chatgpt.png) displayed “Welcomed Alex to Stockroom” and returned the same greeting with a wave emoji.
+[ChatGPT](chatgpt.png) greeted Muhammad and reported 11:15:17 PM for the same date and time zone. The live clock had advanced to 11:16 PM when the screenshot was taken.
 
 ## Pending evidence
 

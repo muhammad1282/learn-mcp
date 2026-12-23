@@ -4,7 +4,7 @@ The code passed local checks in Steps 01–21. Five Workers answered live tests.
 
 ## Start with a real client
 
-1. Review [the Claude greeting](step-01-hello-world/claude.png) and [ChatGPT greeting](step-01-hello-world/chatgpt.png). Try the time in Lahore next. Keep credentials and private chat content out of the images.
+1. Compare the greeting for Muhammad and the Karachi time lookup in [Claude](step-01-hello-world/claude.png) and [ChatGPT](step-01-hello-world/chatgpt.png). Keep credentials and private chat content out of the images.
 2. Follow the [exercise table](STOCKROOM-GUIDE.md) for Steps 02–20. Each step has its own checklist. Use fictional data. The early notes servers share public data, so delete only the test records you created.
 3. For every step record real hours, actual outcomes, a failure and its fix, and three personal reflections in NOTES.md. Review [Step 00](step-00-readiness-check/NOTES.md) yourself. Do not fill in practice scores unless actually taken.
 
