@@ -11,6 +11,14 @@ Demo video: pending
 
 A supervisor wants to catch premature booking promises before customers see them. The manager defines instructions and required and forbidden phrases, checks a recorded answer, and approves a lesson. The assistant can use the revised playbook when drafting in chat. The employee's original code and model weights stay unchanged.
 
+## Claude on staging
+
+| Request | Tool | Screenshot |
+| --- | --- | --- |
+| Test a project with recorded answers | `open_employee_import` | [Import](claude.png) |
+| Design a booking assistant | `open_employee_builder` | [Builder](claude-2.png) |
+| Review the team | `open_rehearsal` | [Roster](claude-3.png) |
+
 ## Local app screenshots
 
 [Performance dashboard](rehearsal-home.png) · [Booking review and updated playbook](rehearsal-coaching.png)

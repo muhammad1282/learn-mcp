@@ -2,7 +2,7 @@
 
 ## Claude and ChatGPT authorization
 
-Staging version `3c8899c3-2b42-4216-b97d-4fab641ef480` passed the health, anonymous challenge and protected resource checks. Both browser authorization requests reached the Rehearsal staff sign-in form. This checks the start of OAuth only.
+Staging version `3c8899c3-2b42-4216-b97d-4fab641ef480` passed the health, anonymous challenge and protected resource checks. Both browser authorization requests reached the Rehearsal staff sign-in form. Claude completed authorization and rendered [three interactive views](NOTES.md#claude-on-staging). ChatGPT reached the callback but continued to request a connection. Its first chat could not open the import tool.
 
 The original metadata lookup returned HTTP 404 for both clients. [The authorization configuration](src/auth.ts) now pins the public documents for [Claude](https://claude.ai/oauth/mcp-oauth-client-metadata) and [ChatGPT](https://chatgpt.com/oauth/client.json). Review the exact callbacks and authentication methods against these sources when they change. Do not fetch arbitrary client URLs from the Worker.
 
