@@ -28,6 +28,10 @@ Steps 05–20 have no verified live URL here. Check resource quotas before provi
 
 The [Stockroom checks](https://github.com/muhammad1282/learn-mcp/actions/runs/51339837239) and [Rehearsal checks](https://github.com/muhammad1282/learn-mcp/actions/runs/51339837024) passed on commit `49c945b`. The manual release jobs were skipped.
 
+## Release verification
+
+The local suites for 05–20 compare the monthly results with [independent sample calculations](step-05-relational-databases/NOTES.md). For 18–20 the release workflow now runs [two-company checks](step-18-deploy-and-test/scripts/verify-isolation.mjs) on staging before promotion. Local OAuth sessions passed both directions of the test and the negative controls. The live gate still requires [staging fixtures](step-18-deploy-and-test/RELEASE.md) and a real release run.
+
 ## Final evidence
 
 - Record a defence in your own voice for 04, 08, 10, 15, 18 and 21. Explain a real change and trace the request in your code. The first five allow up to five minutes each and the capstone allows up to ten.

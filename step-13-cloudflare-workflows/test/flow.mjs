@@ -25,7 +25,7 @@ export function flow(lab) {
       .join("; ");
   }
 
-  async function access(cookie) {
+  async function access(cookie, company = "cedar") {
     const redirect_uri = "https://client.example/callback";
     const registration = await post("/api/auth/oauth2/register", {
       client_name: "Stockroom lab",
@@ -57,9 +57,19 @@ export function flow(lab) {
     const auth = await req("/api/auth/oauth2/authorize?" + params, {
       headers: { cookie: cookie || "", accept: "text/html" },
     });
-    const location = auth.headers.get("location");
+    // A fetch client can receive a JSON redirect where a browser gets 302.
+    let location = auth.headers.get("location");
+    if (
+      !location &&
+      auth.ok &&
+      auth.headers.get("content-type")?.includes("application/json")
+    ) {
+      const result = await auth.json();
+      location = result.url ?? result.redirect_uri;
+    }
     assert.ok(location, "no consent location " + auth.status);
     let consent = new URL(location, origin);
+    assert.equal(consent.origin, origin);
     if (!cookie) {
       assert.equal(consent.pathname, "/login");
       const { email, password } = lab.accounts[0];
@@ -79,8 +89,9 @@ export function flow(lab) {
         .map((s) => s.split(";")[0])
         .join("; ");
     }
+    assert.equal(consent.origin, origin);
     assert.equal(consent.pathname, "/choose");
-    const chosen = await post("/company", { id: "cedar" }, cookie);
+    const chosen = await post("/company", { id: company }, cookie);
     assert.equal(chosen.status, 200, "company");
     const next = await post(
       "/api/auth/oauth2/continue",
@@ -90,9 +101,10 @@ export function flow(lab) {
     const value = await next.json();
     assert.ok(
       value.url || value.redirect_uri,
-      JSON.stringify(value).slice(0, 160),
+      "company selection HTTP " + next.status,
     );
     consent = new URL(value.url || value.redirect_uri, origin);
+    assert.equal(consent.origin, origin);
     assert.equal(consent.pathname, "/consent");
     const allow = await post(
       "/api/auth/oauth2/consent",
@@ -104,9 +116,10 @@ export function flow(lab) {
       reply.url || reply.redirect_uri,
       "consent " + allow.status + " " + Object.keys(reply),
     );
-    const code = new URL(reply.url || reply.redirect_uri).searchParams.get(
-      "code",
-    );
+    const callback = new URL(reply.url || reply.redirect_uri);
+    assert.equal(callback.origin + callback.pathname, redirect_uri);
+    assert.equal(callback.searchParams.get("state"), params.get("state"));
+    const code = callback.searchParams.get("code");
     assert.ok(code);
     const exchange = await req("/api/auth/oauth2/token", {
       method: "POST",

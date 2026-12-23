@@ -74,8 +74,41 @@ async function run() {
       question,
     );
   const comparison = await ok("compare_designs");
-  assert.equal(comparison.spreadsheet.rows, 365);
-  assert.ok(comparison.normalized.rows > 365);
+  // The seven split orders add 19 pen sets at $12 each. The latest
+  // customer record resolves one inconsistent city in the source sheet.
+  assert.deepEqual(comparison.spreadsheet, {
+    rows: 365,
+    cities: 5,
+    revenue: 24499,
+  });
+  assert.deepEqual(comparison.normalized, {
+    rows: 372,
+    cities: 4,
+    revenue: 24727,
+  });
+  const monthly = (
+    await call("answer_business_question", {
+      question: "monthly_revenue",
+      year: 2026,
+    })
+  ).structuredContent.rows;
+  assert.deepEqual(
+    monthly.map((r) => r.amount),
+    [2037, 1793, 2193, 2149, 2037, 1993, 2065, 2196, 2039, 2183, 1927, 2115],
+  );
+  assert.equal(
+    monthly.reduce((sum, row) => sum + row.orders, 0),
+    365,
+  );
+  assert.deepEqual(
+    (
+      await ok("answer_business_question", {
+        question: "monthly_revenue",
+        year: 2025,
+      })
+    ).rows,
+    [],
+  );
   await denied("answer_business_question", { question: "custom SQL" });
   await controls(l, a, all.tools);
   const river = await l.actor("river", "rida");

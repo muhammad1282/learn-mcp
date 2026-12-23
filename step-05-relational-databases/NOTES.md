@@ -29,7 +29,19 @@ erDiagram
   categories ||--o{ products : groups
 ```
 
-Every key includes the company. Confirm the same migration sequence against a new Neon branch later.
+Each business key includes the company. The first order, SO-1000, has P1 and P2 on one spreadsheet row with quantity 1 and a single price of 8. After splitting, the notebook keeps its price of 8 and the pen set takes its own price of 12. The customer C1 has Karachi on the earliest row and Lahore on later rows. The migration keeps the latest city per company and customer. It preserves sale prices on order lines.
+
+## Independent check of the sample data
+
+The source generator uses 365 dates. Days 0, 60, 120, 180, 240, 300 and 360 each contain two products. The seven extra lines have quantities 1, 5, 1, 5, 1, 5 and 1. That adds 19 pen sets at 12 each. The raw total of 24,499 increases by 228 to 24,727, while the number of orders stays at 365. The local test checks the 372 lines, the change from five to four cities, all twelve monthly amounts and the empty 2025 result. Repeat on the fresh Neon branch before claiming hosted results.
+
+| Ask in each client with the untouched Cedar data | Expected observation |
+| --- | --- |
+| How do customers, orders and order items fit together? | Composite keys include the company. An order can have several items. |
+| Which month in 2026 earned the most revenue? | August, 2,196 |
+| Which product earned the most in 2026? | Desk lamp, 13,575 |
+| What was the total revenue in 2026? | 24,727 from 365 orders |
+| Why did Atlas Market have two cities on the old sheet? | Repeated customer details allowed conflicting values. The latest row supplies Lahore. |
 
 ## Student evidence
 

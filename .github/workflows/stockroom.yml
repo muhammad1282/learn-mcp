@@ -87,6 +87,16 @@ jobs:
           npx --no-install cf build --mode staging
           npx --no-install cf deploy --prebuilt --mode staging
           node scripts/staging-smoke.mjs
+      - name: Verify both directions of tenant isolation on staging
+        env:
+          RELEASE_STEP: ${{ vars.STOCKROOM_RELEASE_STEP }}
+          STAGING_CEDAR_TOKEN: ${{ secrets.STAGING_CEDAR_TOKEN }}
+          STAGING_RIVER_TOKEN: ${{ secrets.STAGING_RIVER_TOKEN }}
+          CEDAR_TEST_ORDER: ${{ vars.CEDAR_TEST_ORDER }}
+          RIVER_TEST_ORDER: ${{ vars.RIVER_TEST_ORDER }}
+        run: |
+          cd step-"$RELEASE_STEP"-*/
+          node scripts/verify-isolation.mjs
       - name: Check recorded manual approval or run the paid staging evaluation
         env:
           RELEASE_STEP: ${{ vars.STOCKROOM_RELEASE_STEP }}

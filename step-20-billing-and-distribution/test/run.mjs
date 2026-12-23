@@ -1,3 +1,4 @@
+import { verifyIsolation } from "../scripts/verify-isolation.mjs";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { lab } from "../local/app.mjs";
@@ -76,8 +77,41 @@ async function run() {
       question,
     );
   const comparison = await ok("compare_designs");
-  assert.equal(comparison.spreadsheet.rows, 365);
-  assert.ok(comparison.normalized.rows > 365);
+  // The seven split orders add 19 pen sets at $12 each. The latest
+  // customer record resolves one inconsistent city in the source sheet.
+  assert.deepEqual(comparison.spreadsheet, {
+    rows: 365,
+    cities: 5,
+    revenue: 24499,
+  });
+  assert.deepEqual(comparison.normalized, {
+    rows: 372,
+    cities: 4,
+    revenue: 24727,
+  });
+  const monthly = (
+    await call("answer_business_question", {
+      question: "monthly_revenue",
+      year: 2026,
+    })
+  ).structuredContent.rows;
+  assert.deepEqual(
+    monthly.map((r) => r.amount),
+    [2037, 1793, 2193, 2149, 2037, 1993, 2065, 2196, 2039, 2183, 1927, 2115],
+  );
+  assert.equal(
+    monthly.reduce((sum, row) => sum + row.orders, 0),
+    365,
+  );
+  assert.deepEqual(
+    (
+      await ok("answer_business_question", {
+        question: "monthly_revenue",
+        year: 2025,
+      })
+    ).rows,
+    [],
+  );
   await denied("answer_business_question", { question: "custom SQL" });
   await controls(l, a, all.tools);
   const river = await l.actor("river", "rida");
@@ -101,6 +135,23 @@ async function run() {
   assert.ok(next.rows.every((r) => !page.rows.some((x) => x.id === r.id)));
   await denied("create_order", { customer: "C1", items: [] });
   await denied("get_order", { id: sale.id }, river);
+  // Run the release gate using real local OAuth sessions and SQL data.
+  const riverSale = await ok("create_order", lines, river);
+  const riverToken = await f.access(await f.login(2), "river");
+  const one = { token, order: sale.id };
+  const two = { token: riverToken, order: riverSale.id };
+  await verifyIsolation(f.rpc, one, two);
+  await assert.rejects(verifyIsolation(f.rpc, one, one), /distinct/);
+  // A temporary failure in the second read cannot count as a refusal.
+  for (const result of [
+    { isError: true, content: [{ type: "text", text: "Unavailable" }] },
+    { structuredContent: { rows: [{ order_id: sale.id }] } },
+  ]) {
+    const broken = async (t, ...args) =>
+      t === token ? f.rpc(t, ...args) : result;
+    await assert.rejects(verifyIsolation(broken, one, two), /cross-company/);
+  }
+  console.log("PASS two-company release gate and negative controls");
   const explain = await l.io.work(a, (tx) =>
     tx.query(
       "EXPLAIN SELECT content FROM policy_passages WHERE org_id=$1 ORDER BY embedding <=> $2::vector LIMIT 3",
