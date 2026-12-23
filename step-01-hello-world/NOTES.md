@@ -26,9 +26,11 @@ MCP Inspector discovered both tools. The greeting for Alex was "Hello, Alex! Wel
 
 [Claude called greet](claude.png) with Alex and returned the same greeting.
 
+[ChatGPT](chatgpt.png) displayed “Welcomed Alex to Stockroom” and returned the same greeting with a wave emoji.
+
 ## Pending evidence
 
-- Capture the actual ChatGPT greet call as chatgpt.png.
+- Record actual hours and reflections.
 - Review the code and explain it yourself before committing. After all evidence is present, tag this step's commit `step-01-done` and push the tag.
 
 ## Reflection

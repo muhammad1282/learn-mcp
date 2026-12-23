@@ -1,10 +1,10 @@
 # Part I review · 23 December 2026
 
-The code passed local checks in Steps 01–21. Five Workers answered live tests. None of the 21 steps has both real client screenshots on this branch. The [grading rules](SUBMITTING.md) apply to the evidence in each published step tag. This snapshot is for review.
+The code passed local checks in Steps 01–21. Five Workers answered live tests. Step 01 has both client screenshots. Steps 02–21 still need client evidence. The [grading rules](SUBMITTING.md) apply to the evidence in each published step tag. This snapshot is for review.
 
 ## Start with a real client
 
-1. Connect [Step 01](https://learn-mcp-step-01.umar050710.workers.dev/mcp) in Claude and ChatGPT. Ask for a greeting and the time in Lahore. Inspect which tools each host selected. Save separate cropped captures as `claude.png` and `chatgpt.png` inside [Step 01](step-01-hello-world/). Keep credentials and private chat content out of the images.
+1. Review [the Claude greeting](step-01-hello-world/claude.png) and [ChatGPT greeting](step-01-hello-world/chatgpt.png). Try the time in Lahore next. Keep credentials and private chat content out of the images.
 2. Follow the [exercise table](STOCKROOM-GUIDE.md) for Steps 02–20. Each step has its own checklist. Use fictional data. The early notes servers share public data, so delete only the test records you created.
 3. For every step record real hours, actual outcomes, a failure and its fix, and three personal reflections in NOTES.md. Review [Step 00](step-00-readiness-check/NOTES.md) yourself. Do not fill in practice scores unless actually taken.
 
@@ -12,7 +12,7 @@ The code passed local checks in Steps 01–21. Five Workers answered live tests.
 
 | Steps | Evidence so far | Next check |
 | --- | --- | --- |
-| [01](step-01-hello-world/NOTES.md) | Four Worker tests and live discovery, greeting and local time | Capture both clients |
+| [01](step-01-hello-world/NOTES.md) | Four Worker tests and live discovery, greeting and local time | Record actual hours and personal reflections |
 | [02](step-02-tool-design/NOTES.md) and [03](step-03-resources-and-prompts/NOTES.md) | Live note creation, listing, reading and deletion. Resource and prompt checks on 03 | Record tool choice, resource attachment and prompt support |
 | [04](step-04-auth/NOTES.md) | Hosted OAuth, consent, denied company selection, staff restrictions and private notes | Exercise browser login in both hosts and demonstrate isolation |
 | 05–07 | Local relational migrations, transactions and isolation tests | Use isolated Neon data, verify restricted runtime roles, hosted authentication, Hyperdrive from 06 and cross-company denial |
@@ -25,6 +25,8 @@ The code passed local checks in Steps 01–21. Five Workers answered live tests.
 Steps 05–20 have no verified live URL here. Check resource quotas before provisioning. Keep the Rehearsal database separate. Local Cloudflare sign-in worked for staging. The GitHub release credential still needs independent verification before a manual release.
 
 ## GitHub checks
+
+The [Stockroom checks for 501a527](https://github.com/muhammad1282/learn-mcp/actions/runs/51400450880) passed. This commit records the Claude greeting and tightens the response schemas for Steps 02–04.
 
 The [Stockroom checks](https://github.com/muhammad1282/learn-mcp/actions/runs/51339837239) and [Rehearsal checks](https://github.com/muhammad1282/learn-mcp/actions/runs/51339837024) passed on commit `49c945b`. The manual release jobs were skipped.
 

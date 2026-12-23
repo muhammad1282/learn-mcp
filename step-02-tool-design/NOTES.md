@@ -35,3 +35,7 @@ Connect using the URL above. To repeat deployment, use `npm ci` here. Set `KV_ID
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## Output validation
+
+MCP Inspector reported four warnings against the hosted server because each output allowed arbitrary fields. The review branch defines separate shapes for a list of at most 50 summaries, a full note and a deletion receipt. Running tools/list with --strict against http://127.0.0.1:4502/mcp returned all four tools without schema warnings. The hosted version still needs a fresh deployment and check.
