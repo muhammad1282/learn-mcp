@@ -116,7 +116,16 @@
           " · Scopes: " +
           params.get("scope");
       }
+      const expired = () =>
+        params.has("sig") && params.has("exp") &&
+        Number(params.get("exp")) <= Date.now() / 1000;
+      const restart = "This sign-in link expired. Return to Claude or ChatGPT and click Connect again.";
+      if (expired()) $("error").textContent = restart;
       async function send(path, body) {
+        if (expired()) {
+          $("error").textContent = restart;
+          return;
+        }
         if (params.has("sig")) body.oauth_query = params.toString();
         $("error").textContent = "";
         try {
@@ -125,14 +134,24 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(body),
           });
+          if (!r.ok) {
+            $("error").textContent = r.status === 429
+              ? "Too many attempts. Wait a minute before trying again."
+              : r.status === 401 && !consent
+                ? "Sign-in failed. Check your staff email and password."
+                : "Rehearsal could not continue (HTTP " + r.status + "). Reopen the connector.";
+            return;
+          }
           const result = await r.json();
-          if (!r.ok) throw Error();
           const target = result.url || result.redirect_uri;
-          if (params.has("sig") && !target) throw Error();
+          if (params.has("sig") && !target) {
+            $("error").textContent = "No redirect received. Reopen the connector in Claude or ChatGPT.";
+            return;
+          }
           location.assign(target || "/");
         } catch {
           $("error").textContent =
-            "Could not continue. Check your login or reopen the connector.";
+            "Rehearsal did not return a readable response. Check your connection and try again.";
         }
       }
       $("login").onsubmit = (e) => {
