@@ -11,6 +11,12 @@ Demo video: pending
 
 A supervisor wants to catch premature booking promises before customers see them. The manager defines instructions and required and forbidden phrases, checks a recorded answer, and approves a lesson. The assistant can use the revised playbook when drafting in chat. The employee's original code and model weights stay unchanged.
 
+## Local app screenshots
+
+[Performance dashboard](rehearsal-home.png) · [Booking review and updated playbook](rehearsal-coaching.png)
+
+These browser captures use fictional data from the local Rehearsal app. See the [walkthrough](rehearsal/README.md) for the sample and steps.
+
 ## Reproduce
 
 Use Node 24.24.0. From rehearsal run `npm ci` and `npm run check`. Use `npm start` for the single-owner browser demo at http://127.0.0.1:4737/?import=1. Then in the Step 21 root run `npm ci` and `npm run check` for the separate authenticated Worker, test database and emulator. See [release steps](DEPLOY.md).

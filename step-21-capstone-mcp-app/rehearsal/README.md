@@ -2,6 +2,16 @@
 
 An MCP App for reviewing, building and coaching AI employees. Open the project screen with the MCP tool `open_employee_import`. The app runs without Ollama or API keys. Use your MCP host for drafting through `prepare_employee_task`, checking outputs through `check_employee_answer` and inspecting supplied excerpts through `review_employee_project`. The browser alone can copy a review prompt for chat.
 
+## Rehearsal in local mode
+
+Mira’s dashboard shows which support decisions need review. The numbers come from the built-in practice scenarios.
+
+![Rehearsal dashboard with Mira’s performance chart and review queue](../rehearsal-home.png)
+
+The [booking example](examples/rehearsal-results.json) shows what happens when an assistant promises a meeting before checking the customer’s time zone. After **Teach employee**, the new instruction appears in the playbook.
+
+![Rehearsal flags a premature booking and adds a time zone check to the playbook](../rehearsal-coaching.png)
+
 ## Review a project
 
 Drop a Python file, other source, recorded answers or a ZIP onto [the project screen](http://127.0.0.1:4737/?import=1). Use [the example](examples/rehearsal-results.json) to see a failing booking answer. Confirm what the employee should do. Choose **Teach employee** then **Save lessons & tests**. The browser keeps this review in memory until you replace the files or leave. To test the revised instructions with your own trusted Python function, run `python rehearsal_test.py agent:reply --playbook rehearsal-lessons.json` in the test setup below. For permanent changes, integrate the approved instructions into your own agent.
