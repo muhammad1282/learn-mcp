@@ -20,10 +20,15 @@ The four local Workers tests cover discovery, invalid inputs, twenty concurrent 
 
 The public Worker returned both names from `tools/list`. The greeting for Muhammad was “Hello, Muhammad! Welcome to Stockroom.” The Lahore call returned 17:49:02 GMT+5 at 12:49:02 UTC. These were direct MCP calls. Client screenshots are still needed.
 
+## Verified calls
+
+MCP Inspector discovered both tools. The greeting for Alex was "Hello, Alex! Welcome to Stockroom." The time call for Asia/Karachi returned 18:33:50 GMT+5 at 13:33:50 UTC.
+
+[Claude called greet](claude.png) with Alex and returned the same greeting.
+
 ## Pending evidence
 
-- Repeat tool discovery and calls with the MCP Inspector.
-- Ask Claude and ChatGPT to greet Muhammad with Stockroom, then ask for the time in Lahore. Capture each client's actual greet call, remove private material and save as `claude.png` and `chatgpt.png`.
+- Capture the actual ChatGPT greet call as chatgpt.png.
 - Review the code and explain it yourself before committing. After all evidence is present, tag this step's commit `step-01-done` and push the tag.
 
 ## Reflection

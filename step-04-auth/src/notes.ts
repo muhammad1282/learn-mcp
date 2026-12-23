@@ -2,11 +2,30 @@ import { z } from "zod";
 import { ResourceTemplate, type McpServer } from "@modelcontextprotocol/server";
 import { tenantObjectName, need, type Session } from "./tenant.ts";
 import type { Register } from "./register.ts";
+const id = z.uuid();
+const tag = z.enum(["sales", "follow-up", "general"]);
+const fields = {
+  title: z.string().trim().min(1).max(90),
+  body: z.string().trim().min(1).max(2000),
+  tag: tag.default("general"),
+};
+const summary = z.strictObject({ id, title: fields.title, tag });
+const noteOutput = summary.extend({
+  body: fields.body,
+  untrustedData: z.literal(true),
+});
+export const noteOutputs = {
+  list_notes: z.strictObject({
+    notes: z.array(summary).max(50),
+    untrustedData: z.literal(true),
+  }),
+  get_note: noteOutput,
+  create_note: noteOutput,
+  delete_note: z.strictObject({ removed: id, untrustedData: z.literal(true) }),
+};
 export function notes(server: McpServer, s: Session, add: Register) {
   const { io, a } = s;
   const base = tenantObjectName(a) + ":note:";
-  const id = z.uuid(),
-    tag = z.enum(["sales", "follow-up", "general"]);
   const read = async (key: string) => {
     const raw = await io.kv.get(base + id.parse(key));
     need(raw, "Note unavailable. Choose a current note from list_notes.");
@@ -43,11 +62,7 @@ export function notes(server: McpServer, s: Session, add: Register) {
   add(
     "create_note",
     "Save one short note. Give it a title, body and optional tag.",
-    {
-      title: z.string().trim().min(1).max(90),
-      body: z.string().trim().min(1).max(2000),
-      tag: tag.default("general"),
-    },
+    fields,
     async (p) => {
       const note = { ...p, id: crypto.randomUUID() };
       await io.kv.put(base + note.id, JSON.stringify(note));

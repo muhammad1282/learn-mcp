@@ -15,7 +15,20 @@ import {
   type Row,
   type Session,
 } from "./tenant.ts";
-import { notes } from "./notes.ts";
+import { notes, noteOutputs } from "./notes.ts";
+const outputs: Record<string, z.ZodObject> = {
+  ...noteOutputs,
+  list_company_members: z.strictObject({
+    members: z.array(
+      z.strictObject({
+        id: z.string(),
+        name: z.string(),
+        role: z.string(),
+      }),
+    ),
+    untrustedData: z.literal(true),
+  }),
+};
 type Hints = {
   write?: boolean;
   destructive?: boolean;
@@ -221,7 +234,7 @@ export async function build(s: Session) {
       {
         description,
         inputSchema,
-        outputSchema: z.looseObject({}),
+        outputSchema: outputs[name],
         annotations: {
           readOnlyHint: !hints.write,
           destructiveHint: !!hints.destructive,

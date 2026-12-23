@@ -30,6 +30,18 @@ async function run() {
     cookie = "";
   const all = await f.rpc(token, "tools/list");
   assert.ok(all.tools.length >= 4);
+  for (const tool of all.tools) {
+    assert.equal(tool.outputSchema.additionalProperties, false, tool.name);
+    assert.ok(tool.outputSchema.required.includes("untrustedData"), tool.name);
+  }
+  const noteList = all.tools.find((t) => t.name === "list_notes").outputSchema
+    .properties.notes;
+  assert.equal(noteList.maxItems, 50);
+  assert.deepEqual(Object.keys(noteList.items.properties).sort(), [
+    "id",
+    "tag",
+    "title",
+  ]);
   const call = async (name, args = {}) =>
     f.rpc(token, "tools/call", { name, arguments: args });
   assert.equal((await f.req("/", { headers: { cookie } })).status, 200);
