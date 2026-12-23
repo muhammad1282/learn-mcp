@@ -1,5 +1,15 @@
 # Rehearsal verification · 23 December 2026
 
+## Claude and ChatGPT authorization
+
+Staging version `3c8899c3-2b42-4216-b97d-4fab641ef480` passed the health, anonymous challenge and protected resource checks. Both browser authorization requests reached the Rehearsal staff sign-in form. This checks the start of OAuth only.
+
+The original metadata lookup returned HTTP 404 for both clients. [The authorization configuration](src/auth.ts) now pins the public documents for [Claude](https://claude.ai/oauth/mcp-oauth-client-metadata) and [ChatGPT](https://chatgpt.com/oauth/client.json). Review the exact callbacks and authentication methods against these sources when they change. Do not fetch arbitrary client URLs from the Worker.
+
+The full local check passed seven Node tests and four Worker tests. [Client tests](test/clients.test.mjs) cover both login redirects, wrong callbacks and an unlisted metadata URL.
+
+## Earlier staging checks
+
 Staging Worker version `ecc665c9-7191-4c8c-8609-1ffa30224cb7` at [the staging endpoint](https://learn-mcp-step-21-staging.umar050710.workers.dev/mcp). This is a progress record. Repeat at the final reviewed commit with client-approved cases, the production version and links to the CI run and recordings.
 
 | Level | Evidence | Status |
