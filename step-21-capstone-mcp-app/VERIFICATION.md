@@ -6,7 +6,7 @@ Staging Worker version `ecc665c9-7191-4c8c-8609-1ffa30224cb7` at [the staging en
 | --- | --- | --- |
 | Source | [Architecture](ARCHITECTURE.md), [source controls](scripts/check-architecture.mjs), typecheck and build. The scanner also rejects a synthetic driver import and identity field. | Local checks passed. Learner review outstanding. |
 | Automated | [OAuth integration](test/access.test.mjs), [row isolation](test/tenant.test.mjs), [Worker tests](test/boot.worker.test.ts), [release checks](test/smoke.test.mjs). The separate loopback prototype ran 25 tests. | Seven original hosted-code tests plus the new smoke-test case passed locally. See live probes below. |
-| Browser | Use the two fictional companies in separate sessions. Open file review, builder and team from natural prompts. Capture displayed figures, consent behavior, browser errors and the role-specific controls. | Actual host screenshots and the browser driver choice remain outstanding. |
+| Browser | [Chromium test](verification/browser.mjs) with the staging resource in an isolated frame. [Manager capture](verification/staging-chromium.png). | Three fictional sessions passed. Browser sign-in and actual Claude and ChatGPT evidence remain outstanding. |
 | Domain | [Client acceptance record](CLIENT.md) and [comparison sheet](verification/oracle.md). | Requires client-authored tests, independent expected answers and measured results. |
 
 ## What actually ran on staging
@@ -15,7 +15,18 @@ A direct HTTP client checked health, the anonymous 401 challenge, protected reso
 
 A North manager created one fictional employee and approved one lesson. North staff could see the employee and could neither create an employee nor approve a lesson. A South manager could not list that employee, prepare its task or teach it using a copied ID. The reply “Confirmed.” produced two phrase violations. “Which time zone?” produced zero.
 
+## Browser observations
+
+Playwright drove Chromium 153.0.8010.12 so the same steps could run in a fresh browser context for each fixture. A private test adapter handled OAuth outside the page. The [test host](verification/browser.mjs) forwarded the real staging tool result and the resource returned by the server to a sandboxed iframe. The only business actions enabled in this host were listing employees and checking two fixed answers.
+
+Both North users saw the approved time-zone lesson. Each saw two issues for “Confirmed.” and a pass for “Which time zone?”. The staff user had no save-employee or lesson controls. The South manager saw an empty team. The two North sessions each made two list and two check calls. South made two list calls. No page errors, console errors or unexpected external browser requests occurred in the successful runs.
+
+For a repeat run import `checkWorkspace` with a Playwright browser, an authenticated `rpc(method, params)` callback, the expected role, and the fictional coach record from `list_employees` or null for an empty company. The optional final callback receives the page for a private screenshot. Use the same test data described above. Inspect images for private information before sharing them.
+
 ## Failures and changes
+
+The first test frame blocked form submission. Enabling forms inside the sandbox let the widget handle its submit event. The manager capture revealed that the generic hover style made white button text difficult to read. The review build overrides the hover background on action and selected navigation buttons. The [local retest capture](verification/local-hover.png) shows the button with its darker background. All three sessions passed again with the locally built widget and staging data. The hosted version listed above still contains the earlier styles.
+
 
 The GitHub token failed its Workers probe. This staging release used a separate interactive Cloudflare CLI login. The first health check failed after upload. An early discovery request returned 404. Subsequent health and discovery probes succeeded three consecutive times. The [smoke script](scripts/smoke.mjs) now retries a bounded set of transient responses and still rejects an open MCP endpoint or a mismatched resource.
 
@@ -23,4 +34,4 @@ The hosted authorization request returned a JSON redirect where the original tes
 
 ## Limits
 
-The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. Host selection accuracy is unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). Production, model behavior, operator costs, backup recovery, browser rendering and client sign-off remain unverified.
+The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. Host selection accuracy is unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). Production, model behavior, operator costs, backup recovery, rendering in native MCP clients and client sign-off remain unverified.
