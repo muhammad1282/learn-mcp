@@ -68,8 +68,14 @@ export function authFor(
       }),
       cimd({
         metadataProfile: "mcp-2026-07-28",
-        async fetchClientMetadataResource(input) {
+        async fetchClientMetadataResource(input, init) {
           const url = input instanceof Request ? input.url : String(input);
+          // Better Auth also uses this hook to verify signed ChatGPT requests.
+          if (url === "https://chatgpt.com/oauth/jwks.json")
+            return fetch("https://chatgpt.com/oauth/jwks.json", {
+              redirect: "error",
+              signal: init?.signal,
+            });
           if (!url.startsWith("https://") || !Object.hasOwn(pinned, url))
             return new Response(null, { status: 404 });
           return Response.json(pinned[url]);
