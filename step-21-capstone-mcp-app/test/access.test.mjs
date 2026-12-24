@@ -1,3 +1,4 @@
+import { record, saveReport } from "./protocol-report.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
@@ -164,7 +165,9 @@ test("OAuth login, PKCE, three MCP views, staff access and isolated companies", 
           c.prompt,
         );
       else assert.ok(result.content[0].text.includes(c.result), c.prompt);
+      record(c, result);
     }
+    saveReport();
     assert.equal(
       (await rpc(north, "prompts/get", { name: "review_employee" })).messages[0]
         .role,

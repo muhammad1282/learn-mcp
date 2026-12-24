@@ -45,3 +45,23 @@ The hosted authorization request returned a JSON redirect where the original tes
 ## Limits
 
 The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. Host selection accuracy is unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). Production, model behavior, operator costs, backup recovery, full host routing evaluations and client sign-off remain unverified.
+
+## Rehearsal review on 24 December 2026
+
+The [local protocol report](eval/protocol.md) records the observed output for each of 25 explicit tool calls. From this folder in PowerShell, run the following to regenerate it.
+
+~~~powershell
+$env:REHEARSAL_REPORT = '1'
+try { node test/access.test.mjs } finally { Remove-Item Env:REHEARSAL_REPORT }
+~~~
+
+Staging passed the health, anonymous authorization challenge and resource metadata checks. The production path at `https://learn-mcp-step-21.umar050710.workers.dev/mcp` returned HTTP 404. Keep staging labelled as staging.
+
+### Preparing the host evaluation
+
+The connected Rehearsal workspace did not list Lina when checked. Use an isolated demo company and confirm the same company is selected in each host. Match the fixture in test/access.test.mjs before starting.
+
+1. As a manager, create Lina with instructions “Ask before booking”, required phrase “time zone” and forbidden phrase “confirmed”. Approve the lesson “Ask for a time zone.”
+2. Confirm Lina appears once. Check “Confirmed.” for two issues and “Which time zone?” for zero. Reset the demo if a different lesson or phrase policy is active.
+3. In a fresh conversation for each row of eval/prompts.csv, send only the prompt, without the expected tool name. Record the actual tool, visible output and evidence link per host. Mark unsupported features separately. Never infer a host pass from the local report.
+4. For client acceptance, have the reviewer define their five tests before the demo. Record their actual verdict and any requested changes in CLIENT.md with permission.
