@@ -1,6 +1,6 @@
 # Part I review · 24 December 2026
 
-The code passed local checks in Steps 01–21. Five Workers answered live tests. Step 01 has both client screenshots. Steps 02–20 still need client evidence. Step 21 has three staging screenshots each in Claude and ChatGPT. The [grading rules](SUBMITTING.md) apply to the evidence in each published step tag. This snapshot is for review.
+The code passed local checks in Steps 01–21. Five Workers answered live tests. Step 01 has both client screenshots. Steps 02–03 have ChatGPT captures and need Claude evidence. Steps 04–20 need both clients. Step 21 has three staging screenshots each in Claude and ChatGPT. The [grading rules](SUBMITTING.md) apply to the evidence in each published step tag. This snapshot is for review.
 
 ## Submission decision
 
@@ -34,7 +34,7 @@ Each standalone authenticated exercise pins client metadata. When ChatGPT rotate
 | Steps | Evidence so far | Next check |
 | --- | --- | --- |
 | [01](step-01-hello-world/NOTES.md) | Four Worker tests and live discovery, greeting and local time | Record actual hours and personal reflections |
-| [02](step-02-tool-design/NOTES.md) and [03](step-03-resources-and-prompts/NOTES.md) | Live note creation, listing, reading and deletion. Resource and prompt checks on 03 | Record tool choice, resource attachment and prompt support |
+| [02](step-02-tool-design/NOTES.md) and [03](step-03-resources-and-prompts/NOTES.md) | Live note creation, listing, reading and deletion. Resource and prompt checks on 03 | Capture Claude. Review [Step 02 in ChatGPT](step-02-tool-design/chatgpt.png) and [Step 03 fallback and Inspector results](step-03-resources-and-prompts/NOTES.md) |
 | [04](step-04-auth/NOTES.md) | Hosted OAuth, consent, denied company selection, staff restrictions and private notes | Exercise browser login in both hosts and demonstrate isolation |
 | 05–07 | Local relational migrations, transactions and isolation tests | Use isolated Neon data, verify restricted runtime roles, hosted authentication, Hyperdrive from 06 and cross-company denial |
 | 08–10 | Local retrieval fixtures, widget and skills checks | Compare hosted embeddings, citations and abstentions. Capture the widget and skill in both clients |
@@ -43,7 +43,7 @@ Each standalone authenticated exercise pins client metadata. When ChatGPT rotate
 | 19–20 | Local dashboard and simulated billing | Run the dashboard cases in real clients. Complete a Stripe test checkout and check signed webhooks and company quotas |
 | [21](step-21-capstone-mcp-app/VERIFICATION.md) | Staging sign-in for three users, seven tools discovered, forbidden actions denied, one synthetic lesson approved and Chromium checks passed | Verify model routing, client acceptance, recovery and final production deployment |
 
-Steps 05–20 have no verified live URL here. Check resource quotas before provisioning. Keep the Rehearsal database separate. Local Cloudflare sign-in worked for staging. The GitHub release credential still needs independent verification before a manual release.
+Steps 05–20 have no verified live URL here. For one environment per step, the current configuration calls for 16 D1 databases and 29 Hyperdrive configurations (one for 06 and two each for 07–20). Check [D1 capacity](https://developers.cloudflare.com/d1/platform/limits/) and [Hyperdrive capacity](https://developers.cloudflare.com/hyperdrive/platform/limits/) before provisioning. The Free limits of ten each cannot fit that layout. Keep the Rehearsal database separate. Local Cloudflare sign-in worked for staging. The GitHub release credential still needs independent verification before a manual release.
 
 ## GitHub checks
 

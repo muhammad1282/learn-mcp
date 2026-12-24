@@ -17,7 +17,7 @@ Save a sales note. In the client attach its note:// resource and run summarize_n
 
 ## Live MCP test on 23 December 2026
 
-A direct client discovered four tools, created a fictional follow-up, read it by ID, found it in the filtered list and deleted it. The resource list and `note://` read returned the saved note. The first prompt request returned HTTP 404. Separate prompt calls with no filter, general and follow-up succeeded, then a second full run passed including `summarize_notes`. Screenshots from actual client sessions are still needed.
+A direct client discovered four tools, created a fictional follow-up, read it by ID, found it in the filtered list and deleted it. The resource list and `note://` read returned the saved note. The first prompt request returned HTTP 404. Separate prompt calls with no filter, general and follow-up succeeded, then a second full run passed including `summarize_notes`. [ChatGPT](chatgpt.png) created Box check 31K. This client session reported that native note resources and summarize_notes were unavailable. It used get_note and summarized the follow-up manually. MCP Inspector separately retrieved [the same resource](inspector-resource.json) and [the follow-up prompt](inspector-prompt.json). The note was deleted after verifying its title and body. Claude evidence is pending.
 
 Only use fictional data. Visitors share the public practice namespace. Any visitor can read or delete notes. The hosted Worker sets a 24-hour expiry on writes. Later steps add private accounts.
 

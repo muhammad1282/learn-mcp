@@ -17,7 +17,7 @@ Save a note called Restock with the body Check paper. List notes, read it by ID,
 
 ## Live MCP test on 23 December 2026
 
-A direct client discovered four tools, created a fictional follow-up, read it by ID, found it in the filtered list and deleted it. Screenshots from actual client sessions are still needed.
+A direct client discovered four tools, created a fictional follow-up, read it by ID, found it in the filtered list and deleted it. [ChatGPT](chatgpt.png) created the fictional follow-up Paper check 24K and read it back by ID. The saved title and body were verified before removing the temporary record. Claude evidence is pending.
 
 Only use fictional data. Visitors share the public practice namespace. Any visitor can read or delete notes. The hosted Worker sets a 24-hour expiry on writes. Later steps add private accounts.
 
