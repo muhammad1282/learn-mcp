@@ -4,6 +4,8 @@ The code passed local checks in Steps 01–21. Five Workers answered live tests.
 
 ## Submission decision
 
+[Prepare the six milestone recordings](DEFENCE-PREP.md) with the tool and source links for each step.
+
 **Hold submission.** The review branch contains the current work. The fork's main branch is older and no step completion tags were published at this check. The [hackathon](docs/fde-hackathon.md) excludes exam practice in Steps 22–24. Step 00 is a personal readiness check. It remains incomplete.
 
 The first step has a working server and both client images. Before tagging, review the explanation, enter actual hours and write the three reflections. Steps 02–20 each need client evidence and personal notes. Steps 05–20 also need working hosted endpoints. Step 21 has [six client images](step-21-capstone-mcp-app/NOTES.md#claude-on-staging) from staging. The remaining milestone evidence is listed below.

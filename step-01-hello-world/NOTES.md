@@ -18,13 +18,15 @@ The four local Workers tests cover discovery, invalid inputs, twenty concurrent 
 
 ## Live check on 23 December 2026
 
-The public Worker returned both names from `tools/list`. The greeting for Muhammad was “Hello, Muhammad! Welcome to Stockroom.” The Lahore call returned 17:49:02 GMT+5 at 12:49:02 UTC. These were direct MCP calls. Client screenshots are still needed.
+The public Worker returned both names from `tools/list`. The greeting for Muhammad was “Hello, Muhammad! Welcome to Stockroom.” The Lahore call returned 17:49:02 GMT+5 at 12:49:02 UTC. These were direct MCP calls. The client captures below show separate calls.
 
 ## Verified calls
 
 MCP Inspector discovered both tools. The greeting for Alex was "Hello, Alex! Welcome to Stockroom." The time call for Asia/Karachi returned 18:33:50 GMT+5 at 13:33:50 UTC.
 
-[Claude](claude.png) greeted Muhammad with “Hello, Muhammad! Welcome to Stockroom.” The get_time request for Asia/Karachi returned 11:15 PM on 23 December 2026 (GMT+5).
+[Claude](claude.png) shows both tool panels expanded in the original conversation. The `greet` request supplied Muhammad and returned “Hello, Muhammad! Welcome to Stockroom.” The `get_time` request supplied Asia/Karachi and returned 23:15:20 GMT+5 on 23 December 2026.
+
+The [hosted check](../scripts/check-hosted.mjs) also verified that the greeting trims whitespace, the returned UTC instant is current and an invalid time zone returns a tool error.
 
 [ChatGPT](chatgpt.png) greeted Muhammad and reported 11:15:17 PM for the same date and time zone. The live clock had advanced to 11:16 PM when the screenshot was taken.
 
