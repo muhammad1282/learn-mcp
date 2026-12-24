@@ -1,7 +1,7 @@
 // Read-only checks of this fork's public endpoints. Never send login data.
 import assert from "node:assert/strict";
 
-for (const step of ["01", "02", "03", "04", "21-staging"]) {
+for (const step of ["01", "02", "03", "04", "21-staging", "21"]) {
   const origin = "https://learn-mcp-step-" + step + ".umar050710.workers.dev";
   async function rpc(method, params = {}) {
     const res = await fetch(origin + "/mcp", {
@@ -14,7 +14,7 @@ for (const step of ["01", "02", "03", "04", "21-staging"]) {
       },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
     });
-    if (step === "04" || step === "21-staging") {
+    if (step === "04" || step === "21-staging" || step === "21") {
       assert.equal(res.status, 401, "Anonymous request must be denied");
       assert.match(res.headers.get("www-authenticate") ?? "", /Bearer/i);
       await res.body?.cancel();

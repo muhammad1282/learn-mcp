@@ -1,4 +1,10 @@
-# Rehearsal verification · 23 December 2026
+# Rehearsal verification
+
+## Production release
+
+[Run 30](https://github.com/muhammad1282/learn-mcp/actions/runs/51652809131/job/159670048846) deployed commit `aaf11793e9ad8bf3976e4d78a681d5ed3cb3fc47` to [production](https://learn-mcp-step-21.umar050710.workers.dev/mcp). Health, the anonymous challenge and OAuth resource discovery passed. Three fictional users completed OAuth and read their rosters. The North administrator discovered seven tools and opened the import, builder and team screens via MCP. These checks did not test production writes, cross-company denial or rendering in either chat client.
+
+## Earlier staging and setup records · starting 23 December 2026
 
 ## Claude and ChatGPT authorization
 

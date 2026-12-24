@@ -1,6 +1,6 @@
-https://learn-mcp-step-21-staging.umar050710.workers.dev/mcp
+https://learn-mcp-step-21.umar050710.workers.dev/mcp
 
-Staging only. Production release and client acceptance are pending.
+[Production release](https://github.com/muhammad1282/learn-mcp/actions/runs/51652809131/job/159670048846) passed. The screenshots below document [staging](https://learn-mcp-step-21-staging.umar050710.workers.dev/mcp). Client acceptance is pending.
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -58,7 +58,7 @@ Proposed pilot fee of USD 49 per company per month for one assisted review of up
 
 ## Remaining evidence
 
-Retain the six staging images above. Add the final production URL, production screenshots and tenant checks, monthly measurements, host evaluation results, client acceptance, demo link and separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
+Retain the six staging images above. Add production screenshots and tenant checks, monthly measurements, host evaluation results, client acceptance, demo link and separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
 
 See [verification results and outstanding evidence](VERIFICATION.md).
 
