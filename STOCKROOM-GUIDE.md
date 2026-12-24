@@ -14,7 +14,7 @@
 
 ## Run a particular step
 
-Open PowerShell in the root of the **codex/grading-review** checkout. These commands use the private Node installation already beside this folder on your PC. Step 02 opens on port 4502. Replace the step number with any number from 2 to 20. The address is printed when ready. For a different step, stop your previous practice server first or use a separate browser profile. Cookies on the same host can be shared between ports.
+Open PowerShell in the root of the **grading-review** checkout. These commands use the private Node installation already beside this folder on your PC. Step 02 opens on port 4502. Replace the step number with any number from 2 to 20. The address is printed when ready. For a different step, stop your previous practice server first or use a separate browser profile. Cookies on the same host can be shared between ports.
 
 ```powershell
 $env:Path = (Resolve-Path '..\.tools\node_modules\node-win-x64\bin').Path + ';' + $env:Path
