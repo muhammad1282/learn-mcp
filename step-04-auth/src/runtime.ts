@@ -101,7 +101,12 @@ export async function serve(req: Request, opts: Routes) {
           if (!a) return json({ error: "Membership unavailable." }, 403);
           return withActor(a);
         },
-        { resource: io.site + "/mcp", requiredScopes: ["sales:read"] },
+        {
+          resource: io.site + "/mcp",
+          requiredScopes: ["sales:read"],
+          // Clients use this challenge to request consent before discovering tools.
+          challengeScopes: ["sales:read", "sales:write"],
+        },
       )(req);
     if (
       req.method !== "GET" &&

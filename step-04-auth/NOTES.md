@@ -30,6 +30,10 @@ Use Alex, choose Cedar and save a private note. Sign out through Switch company.
 
 The client metadata registry was empty. Version 23a413ae-7d88-40b0-bfac-98e58cc0cbed includes reviewed metadata for Claude and ChatGPT. Anonymous access returned a Bearer challenge and both authorization requests led to the correct login page. The [local tests](../scripts/stockroom-clients.test.mjs) also reject incorrect callbacks and unknown clients. Real client sign-in and the private note exercise still require evidence.
 
+## ChatGPT scope check
+
+[ChatGPT read test](chatgpt-read.png) shows an authenticated list of zero notes. The same connection received a 403 when creating a fictional note, so there was no note to retrieve. The initial challenge advertised read access only. Worker version `e960a4f1-f5cc-482c-b206-6050c3a39185` now advertises both `sales:read` and `sales:write`. The server still checks permissions per tool. The live anonymous challenge and the local regression test confirm both scopes are advertised. A new authorization and successful create and read-back in ChatGPT are still needed.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

@@ -28,7 +28,9 @@ async function run() {
   assert.equal((await f.req("/call", { method: "POST" })).status, 403);
   let token = "",
     cookie = "";
-  assert.equal((await f.req("/mcp")).status, 401);
+  const challenge = await f.req("/mcp");
+  assert.equal(challenge.status, 401);
+  assert.match(challenge.headers.get("www-authenticate") ?? "", /scope="sales:read sales:write"/);
   assert.equal((await f.req("/tools")).status, 401);
   cookie = await f.login(0);
   assert.equal(
