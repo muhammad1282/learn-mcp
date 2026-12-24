@@ -65,3 +65,7 @@ The connected Rehearsal workspace did not list Lina when checked. Use an isolate
 2. Confirm Lina appears once. Check “Confirmed.” for two issues and “Which time zone?” for zero. Reset the demo if a different lesson or phrase policy is active.
 3. In a fresh conversation for each row of eval/prompts.csv, send only the prompt, without the expected tool name. Record the actual tool, visible output and evidence link per host. Mark unsupported features separately. Never infer a host pass from the local report.
 4. For client acceptance, have the reviewer define their five tests before the demo. Record their actual verdict and any requested changes in CLIENT.md with permission.
+
+## Production preparation on 24 December 2026
+
+Cloudflare D1 database `learn-mcp-step-21-auth` was created separately from staging. The empty database received `db/auth.sql`. A follow-up query listed 15 application tables and zero users. Do not apply the initial schema twice. No production sign-in, business data connection or deployment is implied by this check.

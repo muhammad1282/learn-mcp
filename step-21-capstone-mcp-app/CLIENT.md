@@ -37,3 +37,7 @@ The proposed USD 49 monthly fee covers one assisted review per company, up to 25
 Record a baseline and an end-of-pilot reading for both vendors. Calculate the monthly incremental cost per company at the measured volume. Get approval before changing the scope or using paid capacity.
 
 The client receives the coaching checklist, the approved instruction changes, test results for the original and revised replies, and the [operator handover](ARCHITECTURE.md). The client decides whether the revision prevents an unwanted promise. Record their decision and any unresolved case below each test before sign-off.
+
+## Recording the five decisions
+
+Download [the offline review worksheet](eval/client-review.html) and open it in a browser. Ask the reviewer to enter their five situations and expected outcomes before the demonstration. Use fictional examples. Enter each observed result to enable the verdict field. Download the notes before closing the page. Keep the export private until the reviewer grants permission, then transfer only the approved, anonymized findings into the table above.

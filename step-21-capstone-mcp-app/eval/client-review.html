@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rehearsal | Client review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6fb;color:#20223f;font:16px/1.5 system-ui}main{max-width:880px;margin:auto;padding:32px 4%}strong{color:#5343bb}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:8px 0}fieldset,section{background:white;border:1px solid #d9daea;border-radius:16px;padding:22px;margin:22px 0}legend{font-weight:700;color:#5343bb}label{display:block;margin:10px 0;font-weight:600}input,select,textarea,button{font:inherit;border-radius:8px;padding:10px;border:1px solid #a8abc3}input,textarea,select{display:block;width:100%;margin-top:5px;color:inherit;background:white}textarea{min-height:76px;resize:vertical}button{background:#503fb8;color:white;cursor:pointer}footer{position:sticky;bottom:0;background:#f5f6fb;padding:14px 0;display:flex;gap:12px;flex-wrap:wrap;align-items:center}small{display:block}output{margin-left:auto}
+</style>
+<main>
+<strong>Rehearsal / Client review</strong>
+<h1>Would you trust this reply?</h1>
+<p>Before the demo, describe five booking situations and what a good answer must do. After the demo, record the actual replies and decide whether each meets your criteria.</p>
+<small>Use fictional examples only. This page sends nothing and does not save your entries. Download your notes before closing. Review them before sharing.</small>
+<section>
+<label>Review date<input type="date" id="day"></label>
+<label>Reviewer role (no names)<input id="role" placeholder="Scheduling manager"></label>
+<label>Review type<select id="kind"><option>Not specified</option><option>Volunteer role-play</option><option>Client review</option></select></label>
+<label>Permission to share anonymized findings<select id="permission"><option>Not established</option><option>Granted</option><option>Declined</option></select></label>
+</section>
+<div id="tests"></div>
+<section>
+<label>Feedback and requested changes<textarea id="feedback"></textarea></label>
+<label>Change made and retest outcome<textarea id="retest"></textarea></label>
+<label>Reviewer's final decision<textarea id="decision"></textarea></label>
+</section>
+<footer><button id="save">Download review notes</button><output id="count"></output></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+for(let i=1;i<=5;i++){
+ const box=document.createElement('fieldset');
+ box.innerHTML='<legend>Case '+i+' of 5</legend><label>Situation or client request<textarea></textarea></label><label>What must the reply include or avoid?<textarea></textarea></label><label>Actual result after the demo<textarea></textarea></label><label>Reviewer verdict<select><option>Unrun</option><option>Pass</option><option>Fail</option><option>Inconclusive</option></select></label>';
+ byId('tests').append(box);
+}
+const cases=[...document.querySelectorAll('fieldset')];
+function update(){
+ let n=0;
+ for(const box of cases){
+  const filled=[...box.querySelectorAll('textarea')].every(t=>t.value.trim());
+  const verdict=box.querySelector('select');
+  if(!filled)verdict.value='Unrun';
+  verdict.disabled=!filled;
+  if(verdict.value!=='Unrun')n++;
+ }
+ byId('count').textContent=n+' / 5 reviewed';
+}
+document.addEventListener('input',update);update();
+function cell(value){return value.trim().replaceAll('|','&#124;').replaceAll('<','&lt;').replaceAll('>','&gt;').replace(/\r?\n/g,' ')||'Pending'}
+byId('save').onclick=()=>{
+ update();
+ const lines=['# Rehearsal review','',...['day','role','kind','permission'].map(id=>byId(id).parentElement.firstChild.textContent+' — '+cell(byId(id).value)),'','| Client-authored test | Expected result | Observed result | Client verdict |','|---|---|---|---|'];
+ for(const box of cases)lines.push('| '+[...box.querySelectorAll('textarea,select')].map(t=>cell(t.value)).join(' | ')+' |');
+ for(const id of ['feedback','retest','decision'])lines.push('','## '+byId(id).parentElement.firstChild.textContent,'',cell(byId(id).value));
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/markdown;charset=utf-8'}));
+ link.download='rehearsal-review.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+</script>
+</html>
