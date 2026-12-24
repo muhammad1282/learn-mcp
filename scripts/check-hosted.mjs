@@ -16,7 +16,14 @@ for (const step of ["01", "02", "03", "04", "21-staging", "21"]) {
     });
     if (step === "04" || step === "21-staging" || step === "21") {
       assert.equal(res.status, 401, "Anonymous request must be denied");
-      assert.match(res.headers.get("www-authenticate") ?? "", /Bearer/i);
+      const challenge = res.headers.get("www-authenticate") ?? "";
+      assert.match(challenge, /Bearer/i);
+      if (step === "04") {
+        const scopes = challenge.match(/\bscope="([^"]+)"/i)?.[1].split(/\s+/) ?? [];
+        for (const required of ["sales:read", "sales:write"]) {
+          assert.ok(scopes.includes(required), "Missing advertised scope " + required);
+        }
+      }
       await res.body?.cancel();
       for (const [client_id, redirect_uri] of [
         [
@@ -34,7 +41,7 @@ for (const step of ["01", "02", "03", "04", "21-staging", "21"]) {
           response_type: "code",
           scope:
             step === "04"
-              ? "openid offline_access sales:read"
+              ? "openid offline_access sales:read sales:write"
               : "openid offline_access rehearsal",
           resource: origin + "/mcp",
           state: crypto.randomUUID(),
