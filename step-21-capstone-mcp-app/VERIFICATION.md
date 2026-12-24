@@ -69,3 +69,9 @@ The connected Rehearsal workspace did not list Lina when checked. Use an isolate
 ## Production preparation on 24 December 2026
 
 Cloudflare D1 database `learn-mcp-step-21-auth` was created separately from staging. The empty database received `db/auth.sql`. A follow-up query listed 15 application tables and zero users. Do not apply the initial schema twice. No production sign-in, business data connection or deployment is implied by this check.
+
+### Production inventory follow-up
+
+A separate Neon Free project named `rehearsal-production` was created in Singapore on PostgreSQL 17. The application schema, runtime role and production Hyperdrive connection remain pending. The staging project is separate.
+
+After the empty D1 check, the demo fixture created one North administrator, one North member and one South administrator. A grouped membership query verified all three roles. The passwords are stored only in a Windows user-encrypted credential file outside the repository. Skip the initial D1 schema and user seeding steps on this database. End-to-end production sign-in still needs a deployed Worker.
