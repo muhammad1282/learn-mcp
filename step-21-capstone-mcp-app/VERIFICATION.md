@@ -72,6 +72,6 @@ Cloudflare D1 database `learn-mcp-step-21-auth` was created separately from stag
 
 ### Production inventory follow-up
 
-A separate Neon Free project named `rehearsal-production` was created in Singapore on PostgreSQL 17. The application schema, runtime role and production Hyperdrive connection remain pending. The staging project is separate.
+A separate Neon Free project named `rehearsal-production` was created in Singapore on PostgreSQL 17. The application schema has been applied. All three tables enforce row-level security. A transaction using the restricted rehearsal_app role returned only North with the north tenant setting and only South with the south setting. Temporary test membership was rolled back before commit. The runtime login and production Hyperdrive connection still need verification. The staging project is separate.
 
 After the empty D1 check, the demo fixture created one North administrator, one North member and one South administrator. A grouped membership query verified all three roles. The passwords are stored only in a Windows user-encrypted credential file outside the repository. Skip the initial D1 schema and user seeding steps on this database. End-to-end production sign-in still needs a deployed Worker.
