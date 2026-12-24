@@ -4,9 +4,21 @@
 <section id="choices"></section><form><input type="email" required placeholder="Staff email" autocomplete="username"><input required type="password" placeholder="Password" autocomplete="current-password"><button>Sign in</button></form>
 <form id="companyLogin"><input required autocomplete="organization" placeholder="Company SSO provider ID" pattern="[a-zA-Z0-9_-]+"><button>Company sign-in</button></form><div id="status" role="alert"></div></main><script>
 const el=s=>document.querySelector(s), path=location.pathname, q=new URLSearchParams(location.search), form=el('form');
+function checkConnection(){
+ if(q.has("sig") && Number(q.get("exp"))*1000 < Date.now())
+  throw Error("Connection expired. Close this tab and click Connect again in the app that opened it.");
+}
 async function api(route,data){
+ if(route!=="/api/auth/sign-out")checkConnection();
  const r=await fetch(route,data?{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}:{});
- if(!r.ok)throw Error("Access unavailable. Sign in again and check your membership.");
+ if(!r.ok){
+  const detail=await r.json().catch(()=>null);
+  if(r.status===429)throw Error("Too many attempts. Wait a few minutes before trying again.");
+  if(detail?.code==="INVALID_EMAIL_OR_PASSWORD")throw Error("Email or password rejected. Paste the saved demo password without spaces.");
+  if(route==="/company" && r.status===403)throw Error("Company access denied. Check your staff membership.");
+  if(r.status===401 && route==="/staff")throw Error("Session unavailable. Reconnect and sign in again.");
+  throw Error("Request failed ("+r.status+"). "+(q.has("sig")?"Reopen the connector to start a fresh sign-in.":"Try signing in again."));
+ }
  return r.json();
 }
 function button(text,fn){const b=document.createElement("button");b.textContent=text;b.onclick=()=>Promise.resolve(fn()).catch(error);el("#choices").append(b)}
@@ -17,6 +29,7 @@ const sso=el("#companyLogin");
 sso.hidden=path!=="/login";
 sso.onsubmit=e=>{e.preventDefault();send("sign-in/sso",{providerId:sso[0].value,callbackURL:location.origin+"/choose"+location.search}).catch(error)};
 async function init(){
+ checkConnection();
  if(path==="/login"){
  // LOCAL_BUTTONS
  return;
