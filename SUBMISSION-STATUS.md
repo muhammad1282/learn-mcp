@@ -1,6 +1,6 @@
 # Part I review · 23 December 2026
 
-The code passed local checks in Steps 01–21. Five Workers answered live tests. Step 01 has both client screenshots. Steps 02–20 still need client evidence. Step 21 has three Claude screenshots and needs ChatGPT verification. The [grading rules](SUBMITTING.md) apply to the evidence in each published step tag. This snapshot is for review.
+The code passed local checks in Steps 01–21. Five Workers answered live tests. Step 01 has both client screenshots. Steps 02–20 still need client evidence. Step 21 has three staging screenshots each in Claude and ChatGPT. The [grading rules](SUBMITTING.md) apply to the evidence in each published step tag. This snapshot is for review.
 
 ## Start with a real client
 
@@ -20,7 +20,7 @@ The code passed local checks in Steps 01–21. Five Workers answered live tests.
 | 11–15 | Local state and job tests | Verify persistence, retries, permission changes during a job, tasks and events on the actual services |
 | 16–18 | Local security checks, architecture controls and offline cases | Collect host evaluations, traces, CI results and a verified staging rollback. Follow [release preparation](step-18-deploy-and-test/RELEASE.md) |
 | 19–20 | Local dashboard and simulated billing | Run the dashboard cases in real clients. Complete a Stripe test checkout and check signed webhooks and company quotas |
-| [21](step-21-capstone-mcp-app/VERIFICATION.md) | Staging sign-in for three users, seven tools discovered, forbidden actions denied, one synthetic lesson approved and Chromium checks passed | Verify ChatGPT rendering, model routing, client acceptance, recovery and final production deployment |
+| [21](step-21-capstone-mcp-app/VERIFICATION.md) | Staging sign-in for three users, seven tools discovered, forbidden actions denied, one synthetic lesson approved and Chromium checks passed | Verify model routing, client acceptance, recovery and final production deployment |
 
 Steps 05–20 have no verified live URL here. Check resource quotas before provisioning. Keep the Rehearsal database separate. Local Cloudflare sign-in worked for staging. The GitHub release credential still needs independent verification before a manual release.
 

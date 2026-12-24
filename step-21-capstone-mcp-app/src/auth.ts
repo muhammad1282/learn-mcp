@@ -2,6 +2,7 @@ import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { organization, jwt } from "better-auth/plugins";
 import { mcp } from "@better-auth/mcp";
 import { cimd } from "@better-auth/cimd";
+import { chatgptKeys } from "./chatgpt-keys.ts";
 
 // Public metadata reviewed at the two client IDs below. Keep exact callbacks.
 const grants = [
@@ -33,7 +34,7 @@ const clients = {
     token_endpoint_auth_method: "private_key_jwt",
     token_endpoint_auth_methods_supported: ["none", "private_key_jwt"],
     token_endpoint_auth_signing_alg: "RS256",
-    jwks_uri: "https://chatgpt.com/oauth/jwks.json",
+    jwks: chatgptKeys,
   },
 };
 // Operators may pin reviewed client metadata by exact URL. Never perform a
@@ -68,14 +69,8 @@ export function authFor(
       }),
       cimd({
         metadataProfile: "mcp-2026-07-28",
-        async fetchClientMetadataResource(input, init) {
+        async fetchClientMetadataResource(input) {
           const url = input instanceof Request ? input.url : String(input);
-          // Better Auth also uses this hook to verify signed ChatGPT requests.
-          if (url === "https://chatgpt.com/oauth/jwks.json")
-            return fetch("https://chatgpt.com/oauth/jwks.json", {
-              redirect: "error",
-              signal: init?.signal,
-            });
           if (!url.startsWith("https://") || !Object.hasOwn(pinned, url))
             return new Response(null, { status: 404 });
           return Response.json(pinned[url]);

@@ -12,6 +12,16 @@ export default {
     } catch {
       r = new Response("Service unavailable", { status: 503 });
     }
+    if (
+      env.APP_ORIGIN === "https://learn-mcp-step-21-staging.umar050710.workers.dev" &&
+      new URL(req.url).pathname === "/api/auth/oauth2/token" &&
+      r.status === 400
+    ) {
+      const data = await r.clone().json<{error?: string; error_description?: string}>().catch(() => null);
+      const category = ["invalid_client", "invalid_grant", "invalid_request", "invalid_scope", "invalid_target", "unauthorized_client", "unsupported_grant_type"].find(code => code === data?.error);
+      const reason = ["audience", "issuer", "signature", "jwks", "assertion", "verifier", "redirect", "resource", "expired", "client_id", "client secret", "scope", "authorization code", "algorithm", "challenge"].find(word => String(data?.error_description).toLowerCase().includes(word));
+      console.info("Rehearsal OAuth " + (category ?? "other") + " " + (reason ?? "other"));
+    }
     console.info(
       JSON.stringify({
         id,

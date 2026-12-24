@@ -19,6 +19,10 @@ A supervisor wants to catch premature booking promises before customers see them
 | Design a booking assistant | `open_employee_builder` | [Builder](claude-2.png) |
 | Review the team | `open_rehearsal` | [Roster](claude-3.png) |
 
+## ChatGPT on staging
+
+The same three requests opened the [project import screen](chatgpt.png), [booking assistant builder](chatgpt-2.png) and [team roster](chatgpt-3.png). No files were uploaded and no employees or lessons were saved during this check.
+
 ## Local app screenshots
 
 [Performance dashboard](rehearsal-home.png) · [Booking review and updated playbook](rehearsal-coaching.png)

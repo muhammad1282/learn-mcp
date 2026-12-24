@@ -2,7 +2,7 @@
 
 ## Claude and ChatGPT authorization
 
-Staging version `3c8899c3-2b42-4216-b97d-4fab641ef480` passed the health, anonymous challenge and protected resource checks. Both browser authorization requests reached the Rehearsal staff sign-in form. Claude completed authorization and rendered [three interactive views](NOTES.md#claude-on-staging). ChatGPT reached the callback but continued to request a connection. Its first chat could not open the import tool.
+Staging version `3c8899c3-2b42-4216-b97d-4fab641ef480` passed the health, anonymous challenge and protected resource checks. Both browser authorization requests reached the Rehearsal staff sign-in form. Claude completed authorization and rendered [three interactive views](NOTES.md#claude-on-staging). ChatGPT initially failed at token exchange with invalid_client (JWKS). Staging version 969d99e6-edf4-47f3-990a-b7ed594df98f verified the client with the pinned [public signing key](src/chatgpt-keys.ts) and rendered [all three views](NOTES.md#chatgpt-on-staging). On key rotation, review the [ChatGPT key set](https://chatgpt.com/oauth/jwks.json), update the pinned public keys and retest a fresh connection before release.
 
 The original metadata lookup returned HTTP 404 for both clients. [The authorization configuration](src/auth.ts) now pins the public documents for [Claude](https://claude.ai/oauth/mcp-oauth-client-metadata) and [ChatGPT](https://chatgpt.com/oauth/client.json). Review the exact callbacks and authentication methods against these sources when they change. Do not fetch arbitrary client URLs from the Worker.
 
