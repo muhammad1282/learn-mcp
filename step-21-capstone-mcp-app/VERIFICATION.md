@@ -6,7 +6,7 @@ Staging version `3c8899c3-2b42-4216-b97d-4fab641ef480` passed the health, anonym
 
 The original metadata lookup returned HTTP 404 for both clients. [The authorization configuration](src/auth.ts) now pins the public documents for [Claude](https://claude.ai/oauth/mcp-oauth-client-metadata) and [ChatGPT](https://chatgpt.com/oauth/client.json). Review the exact callbacks and authentication methods against these sources when they change. Do not fetch arbitrary client URLs from the Worker.
 
-The full local check passed seven Node tests and four Worker tests. [Client tests](test/clients.test.mjs) cover both login redirects, wrong callbacks and an unlisted metadata URL.
+The full local check passed 12 Node tests and four Worker tests. [Client tests](test/clients.test.mjs) cover both login redirects, wrong callbacks and an unlisted metadata URL.
 
 ## Earlier staging checks
 
@@ -16,7 +16,7 @@ Staging Worker version `ecc665c9-7191-4c8c-8609-1ffa30224cb7` at [the staging en
 | --- | --- | --- |
 | Source | [Architecture](ARCHITECTURE.md), [source controls](scripts/check-architecture.mjs), typecheck and build. The scanner also rejects a synthetic driver import and identity field. | Local checks passed. Learner review outstanding. |
 | Automated | [OAuth integration](test/access.test.mjs), [row isolation](test/tenant.test.mjs), [Worker tests](test/boot.worker.test.ts), [release checks](test/smoke.test.mjs). The separate loopback prototype ran 25 tests. | Seven original hosted-code tests plus the new smoke-test case passed locally. See live probes below. |
-| Browser | [Chromium test](verification/browser.mjs) with the staging resource in an isolated frame. [Manager capture](verification/staging-chromium.png). | Three fictional sessions passed. Browser sign-in and actual Claude and ChatGPT evidence remain outstanding. |
+| Browser | [Chromium test](verification/browser.mjs) with the staging resource in an isolated frame. [Manager capture](verification/staging-chromium.png). | Three fictional sessions passed. The later staging check above covers Claude and ChatGPT sign-in and rendering. |
 | Domain | [Client acceptance record](CLIENT.md) and [comparison sheet](verification/oracle.md). | Requires client-authored tests, independent expected answers and measured results. |
 
 ## What actually ran on staging
@@ -40,8 +40,8 @@ The first test frame blocked form submission. Enabling forms inside the sandbox 
 
 The GitHub token failed its Workers probe. This staging release used a separate interactive Cloudflare CLI login. The first health check failed after upload. An early discovery request returned 404. Subsequent health and discovery probes succeeded three consecutive times. The [smoke script](scripts/smoke.mjs) now retries a bounded set of transient responses and still rejects an open MCP endpoint or a mismatched resource.
 
-The hosted authorization request returned a JSON redirect where the original test client expected a Location header. The test client now checks the destination origin and accepts either response. An actual browser sign-in still needs testing.
+The hosted authorization request returned a JSON redirect where the original test client expected a Location header. The test client now checks the destination origin and accepts either response. The subsequent browser sign-ins are documented above.
 
 ## Limits
 
-The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. Host selection accuracy is unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). Production, model behavior, operator costs, backup recovery, rendering in native MCP clients and client sign-off remain unverified.
+The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. Host selection accuracy is unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). Production, model behavior, operator costs, backup recovery, full host routing evaluations and client sign-off remain unverified.

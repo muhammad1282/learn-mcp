@@ -1,3 +1,4 @@
+import { clients } from "./clients.ts";
 import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { sso } from "@better-auth/sso";
 import { organization, jwt } from "better-auth/plugins";
@@ -10,7 +11,7 @@ export function authFor(
   database: BetterAuthOptions["database"],
   origin: string,
   secret: string,
-  pinned: Record<string, object> = {},
+  pinned: Record<string, object> = clients,
 ) {
   if (!database || secret.length < 32)
     throw Error("Authentication configuration missing");

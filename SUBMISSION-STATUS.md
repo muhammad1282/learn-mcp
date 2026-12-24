@@ -1,6 +1,25 @@
-# Part I review · 23 December 2026
+# Part I review · 24 December 2026
 
 The code passed local checks in Steps 01–21. Five Workers answered live tests. Step 01 has both client screenshots. Steps 02–20 still need client evidence. Step 21 has three staging screenshots each in Claude and ChatGPT. The [grading rules](SUBMITTING.md) apply to the evidence in each published step tag. This snapshot is for review.
+
+## Submission decision
+
+**Hold submission.** The review branch contains the current work. The fork's main branch is older and no step completion tags were published at this check. The [hackathon](docs/fde-hackathon.md) excludes exam practice in Steps 22–24. Step 00 is a personal readiness check. It remains incomplete.
+
+The first step has a working server and both client images. Before tagging, review the explanation, enter actual hours and write the three reflections. Steps 02–20 each need client evidence and personal notes. Steps 05–20 also need working hosted endpoints. Step 21 has [six client images](step-21-capstone-mcp-app/NOTES.md#claude-on-staging) from staging. The remaining milestone evidence is listed below.
+
+## Repeatable checks
+
+| Command from the fork root | Observed result |
+| --- | --- |
+| `node stockroom.mjs verify` | Steps 02–20 passed local checks, tests and builds including 79 Worker tests. The OAuth changes were made during this run. Step 04 was rebuilt and retested separately. |
+| `node --test scripts/stockroom-clients.test.mjs` | All 51 cases across Steps 04–20 passed after the change. Valid Claude and ChatGPT requests reached login. Unlisted clients and incorrect callbacks were denied. |
+| `node scripts/check-hosted.mjs` | All five URLs passed. Checks include greeting, time, invalid time zone, closed note output schemas, prompt discovery, anonymous denial and login redirects as applicable. This does not exercise private sessions. |
+| `npm run check --prefix step-21-capstone-mcp-app` | Rehearsal passed architecture, build, typecheck, 12 Node tests and 4 Worker tests. |
+
+Step 01 also passed typecheck, four Worker tests and build. Offline evaluations checked 30, 30, 50 and 50 fixtures in Steps 17–20 respectively. These are fixture counts, not client accuracy scores. The bootcamp checker flagged missing evidence and personal entries. It found no secret matches in the graded step files. Review the history separately before publishing final tags.
+
+Each standalone authenticated exercise pins client metadata. When ChatGPT rotates keys, compare the [published key set](https://chatgpt.com/oauth/jwks.json) with each `src/clients.ts` and the capstone's `src/chatgpt-keys.ts`. Refresh the public keys, rerun tests and verify a fresh sign-in.
 
 ## Start with a real client
 
@@ -25,6 +44,8 @@ The code passed local checks in Steps 01–21. Five Workers answered live tests.
 Steps 05–20 have no verified live URL here. Check resource quotas before provisioning. Keep the Rehearsal database separate. Local Cloudflare sign-in worked for staging. The GitHub release credential still needs independent verification before a manual release.
 
 ## GitHub checks
+
+The [Rehearsal workflow](https://github.com/muhammad1282/learn-mcp/actions/runs/51591188323) passed on `3d45b92`. The staging deployment used the interactive CLI.
 
 The [Stockroom checks for 501a527](https://github.com/muhammad1282/learn-mcp/actions/runs/51400450880) passed. This commit records the Claude greeting and tightens the response schemas for Steps 02–04.
 

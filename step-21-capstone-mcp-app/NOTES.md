@@ -45,7 +45,7 @@ The pilot does not require enterprise SSO, a dedicated database, document retrie
 
 ## Evaluation and demo
 
-The local suite passed 25 tests. The Worker suite passed four Node tests and four emulator tests. On staging the three fictional accounts completed the OAuth flow. The live checks covered staff denial, cross-company isolation, one approved lesson and two replies. See [the evidence record](VERIFICATION.md). The Node integration test includes 25 explicitly selected tool calls. It checks returned values, not model routing. Real host results in [the evaluation sheet](eval/prompts.csv) remain unrun. Log the observed tool, screen, outcome, failure and evidence per host. Measure successful routes out of 25 for each host separately.
+The local suite passed 25 tests. The latest staging code passed 12 Node tests and four emulator tests. On staging the three fictional accounts completed the OAuth flow. The live checks covered staff denial, cross-company isolation, one approved lesson and two replies. See [the evidence record](VERIFICATION.md). The Node integration test includes 25 explicitly selected tool calls. It checks returned values, not model routing. Real host results in [the evaluation sheet](eval/prompts.csv) remain unrun. Log the observed tool, screen, outcome, failure and evidence per host. Measure successful routes out of 25 for each host separately.
 
 1. In the import screen inspect rehearsal/examples/rehearsal-results.json. Explain why the first reply is premature.
 2. As North manager build Lina with instructions to ask before booking, required phrase "time zone" and forbidden phrase "confirmed".
@@ -58,7 +58,7 @@ Proposed pilot fee of USD 49 per company per month for one assisted review of up
 
 ## Remaining evidence
 
-Add the final production URL, screenshots, production tenant checks, monthly measurements, host evaluation results, client acceptance, demo link and separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
+Retain the six staging images above. Add the final production URL, production screenshots and tenant checks, monthly measurements, host evaluation results, client acceptance, demo link and separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
 
 See [verification results and outstanding evidence](VERIFICATION.md).
 

@@ -6,6 +6,7 @@ on:
       - "step-1[0-9]-*/**"
       - "step-20-*/**"
       - "stockroom.mjs"
+      - "scripts/stockroom-clients.test.mjs"
       - "package*.json"
       - ".github/workflows/stockroom.yml"
   pull_request:
@@ -46,6 +47,8 @@ jobs:
           node-version: "24.24.0"
           cache: npm
       - run: npm ci
+      - if: matrix.step == 4
+        run: node --test scripts/stockroom-clients.test.mjs
       - run: node stockroom.mjs verify ${{ matrix.step }}
       - if: matrix.step >= 17
         run: |

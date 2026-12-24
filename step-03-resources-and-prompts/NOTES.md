@@ -25,6 +25,10 @@ Only use fictional data. Visitors share the public practice namespace. Any visit
 
 Connect using the URL above. To repeat deployment, use `npm ci` here. Set `KV_ID` for this step alone and `APP_ORIGIN` to the HTTPS origin without `/mcp`. Run `npm run deploy` after checking the target.
 
+## Hosted follow-up · 24 December 2026
+
+The published list_notes schema initially allowed arbitrary fields. Version 68acd1b2-377f-44e6-9d67-695f8edb5e40 closed the outputs of all four note tools. A fresh fictional note appeared in the filtered list and the resource list. Reading its URI returned the original body. The summarize_notes prompt returned messages and the temporary note was deleted.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

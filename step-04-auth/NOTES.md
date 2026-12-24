@@ -26,6 +26,10 @@ From the fork root, run `node stockroom.mjs start 4` and open [the local console
 
 Use Alex, choose Cedar and save a private note. Sign out through Switch company. Try reading its ID as Sam.
 
+## Hosted follow-up · 24 December 2026
+
+The client metadata registry was empty. Version 23a413ae-7d88-40b0-bfac-98e58cc0cbed includes reviewed metadata for Claude and ChatGPT. Anonymous access returned a Bearer challenge and both authorization requests led to the correct login page. The [local tests](../scripts/stockroom-clients.test.mjs) also reject incorrect callbacks and unknown clients. Real client sign-in and the private note exercise still require evidence.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
