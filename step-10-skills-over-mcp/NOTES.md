@@ -16,6 +16,10 @@ From the fork root, run `node stockroom.mjs start 10` and open [the local consol
 
 Ask the client for a monthly sales review following the company playbook. Change a target as Alex and compare River.
 
+## ChatGPT client support
+
+The [August 2026 review](chatgpt.png) reported that neither monthly-sales-review nor company-playbook was available as a SKILL.md file in this session. ChatGPT used the live sales and settings tools instead. Cedar revenue was USD 2,196, or 43.92% of the USD 5,000 settings threshold. The difference was USD 2,804. The playbook target was unavailable, so the threshold comparison does not establish that the company playbook ran.
+
 ## Hosted API checks
 
 Authenticated checks with fictional accounts returned separate Cedar, River and Summit order lists and non-overlapping pages. The handbook search returned 8% for Cedar and 3% for River. The workspace resource and order form passed API checks. Tool discovery included update_company_playbook.
