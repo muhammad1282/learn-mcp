@@ -32,6 +32,10 @@ The client metadata registry was empty. Version 23a413ae-7d88-40b0-bfac-98e58cc0
 
 ## ChatGPT scope check
 
+A subsequent ChatGPT reconnect requested sales:read alone. Worker 26c2ca63-858e-4a18-9601-9a8defd2123a now declares OAuth scopes on each tool. A local regression and a hosted client test confirmed a read-only token cannot create a note and receives an insufficient_scope challenge requesting sales:read and sales:write. ChatGPT write access still needs verification.
+
+### Earlier results
+
 [ChatGPT read test](chatgpt-read.png) shows an authenticated list of zero notes. The same connection received a 403 when creating a fictional note, so there was no note to retrieve. The initial challenge advertised read access only. Worker version `e960a4f1-f5cc-482c-b206-6050c3a39185` now advertises both `sales:read` and `sales:write`. The server still checks permissions per tool. The live anonymous challenge and the local regression test confirm both scopes are advertised. A new authorization and successful create and read-back in ChatGPT are still needed.
 
 ## Student evidence

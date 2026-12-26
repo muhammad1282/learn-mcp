@@ -25,7 +25,7 @@ export function flow(lab) {
       .join("; ");
   }
 
-  async function access(cookie) {
+  async function access(cookie, scope = "sales:read sales:write") {
     const redirect_uri = "https://client.example/callback";
     const registration = await post("/api/auth/oauth2/register", {
       client_name: "Stockroom lab",
@@ -33,7 +33,7 @@ export function flow(lab) {
       token_endpoint_auth_method: "none",
       grant_types: ["authorization_code"],
       response_types: ["code"],
-      scope: "sales:read sales:write",
+      scope,
     });
     const client = await registration.json();
     assert.ok(
@@ -47,7 +47,7 @@ export function flow(lab) {
     const params = new URLSearchParams({
       client_id: client.client_id,
       response_type: "code",
-      scope: "sales:read sales:write",
+      scope,
       resource: origin + "/mcp",
       redirect_uri,
       state: crypto.randomUUID(),

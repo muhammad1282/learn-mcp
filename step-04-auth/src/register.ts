@@ -90,6 +90,7 @@ export async function build(s: Session) {
   >();
   const add: Register = (name, description, shape, run, hints = {}) => {
     const schema = z.strictObject(shape);
+    const scopes = hints.write ? ["sales:read", "sales:write"] : ["sales:read"];
     const confirm = step >= 16 && (hints.destructive || hints.costly);
     const inputSchema = confirm
       ? schema.extend({
@@ -109,10 +110,18 @@ export async function build(s: Session) {
         const parsed = inputSchema.parse(raw) as Row;
         const { confirmation, word, ...args } = parsed;
         const clean = schema.parse(args);
-        need(
-          a.scopes.includes(hints.write ? "sales:write" : "sales:read"),
-          "403 • Reconnect and allow the required sales scope.",
-        );
+        if (!scopes.every((scope) => a.scopes.includes(scope))) {
+          failure = "refused";
+          return {
+            isError: true,
+            content: [{ type: "text" as const, text: "403 • Reconnect and allow the required sales scope." }],
+            _meta: {
+              "mcp/www_authenticate": [
+                `Bearer resource_metadata="${io.site}/.well-known/oauth-protected-resource/mcp", error="insufficient_scope", scope="${scopes.join(" ")}"`,
+              ],
+            },
+          };
+        }
         const state = io.state(tenantObjectName(a));
         const elicits = (
           ctx ? server.server.getClientCapabilities() : undefined
@@ -241,7 +250,10 @@ export async function build(s: Session) {
           idempotentHint: !hints.write,
           openWorldHint: !!hints.external,
         },
-        _meta: screen ? { ui: { resourceUri: viewUri } } : {},
+        _meta: {
+          securitySchemes: [{ type: "oauth2", scopes }],
+          ...(screen ? { ui: { resourceUri: viewUri } } : {}),
+        },
       },
       (args: unknown, ctx: ServerContext) => invoke(args, ctx),
     );

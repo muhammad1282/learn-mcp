@@ -44,6 +44,15 @@ async function run() {
   assert.equal((await ok("list_company_members")).members.length, 2);
   const all = await f.rpc(token, "tools/list");
   assert.ok(all.tools.length >= 4);
+  const scopesFor = name => all.tools.find(t => t.name === name)._meta.securitySchemes[0].scopes;
+  assert.deepEqual(scopesFor("list_notes"), ["sales:read"]);
+  assert.deepEqual(scopesFor("create_note"), ["sales:read", "sales:write"]);
+  const reader = await f.access(undefined, "sales:read");
+  const deniedWrite = await f.rpc(reader, "tools/call", {
+    name: "create_note", arguments: { title: "Denied", body: "Must never be saved" },
+  });
+  assert.equal(deniedWrite.isError, true);
+  assert.match(deniedWrite._meta["mcp/www_authenticate"][0], /insufficient_scope.*sales:read sales:write/);
   for (const tool of all.tools) {
     assert.equal(tool.outputSchema.additionalProperties, false, tool.name);
     assert.ok(tool.outputSchema.required.includes("untrustedData"), tool.name);
