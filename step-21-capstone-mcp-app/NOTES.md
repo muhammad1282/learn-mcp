@@ -5,7 +5,9 @@ https://learn-mcp-step-21.umar050710.workers.dev/mcp
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
 Defence video: pending
-Demo video: pending
+Demo video: https://raw.githubusercontent.com/muhammad1282/learn-mcp/grading-review/step-21-capstone-mcp-app/eval/rehearsal-demo.mp4
+
+The [captioned walkthrough](eval/rehearsal-demo.mp4) shows the staging widget in an automated Chromium test with fictional data. It shows why “Confirmed.” fails and “Which time zone?” passes the two phrase rules. The client still needs to assess the answer and sign off.
 
 # Rehearsal | AI employee review and coaching
 
@@ -58,7 +60,7 @@ Proposed pilot fee of USD 49 per company per month for one assisted review of up
 
 ## Remaining evidence
 
-Retain the six staging images above. Add production screenshots and tenant checks, monthly measurements, host evaluation results, client acceptance, demo link and separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
+Retain the six staging images above. Add production screenshots and tenant checks, monthly measurements, host evaluation results, client acceptance and a separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
 
 See [verification results and outstanding evidence](VERIFICATION.md).
 

@@ -4,6 +4,12 @@
 
 [Run 30](https://github.com/muhammad1282/learn-mcp/actions/runs/51652809131/job/159670048846) deployed commit `aaf11793e9ad8bf3976e4d78a681d5ed3cb3fc47` to [production](https://learn-mcp-step-21.umar050710.workers.dev/mcp). Health, the anonymous challenge and OAuth resource discovery passed. Three fictional users completed OAuth and read their rosters. The North administrator discovered seven tools and opened the import, builder and team screens via MCP. These checks did not test production writes, cross-company denial or rendering in either chat client.
 
+## Production resource checks and staging walkthrough
+
+The [production probe](scripts/verify-demo.mjs) passed on 26 December 2026. It verified seven expected tool names, three screen identifiers, the 863,580-byte HTML widget, the approval checklist and the user role in the review prompt. It receives one fictional administrator's email and password as JSON through standard input. Run it only with private credentials. It creates an OAuth client and a session and leaves employee records unchanged.
+
+The [staging recording](eval/rehearsal-demo.mp4) uses the [browser test](verification/browser.mjs) with pauses for readability. Chromium made two list calls and two reply checks with zero browser errors. This run used a test host. Claude and ChatGPT tool selection still require independent observation.
+
 ## Earlier staging and setup records · starting 23 December 2026
 
 ## Claude and ChatGPT authorization
