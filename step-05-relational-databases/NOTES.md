@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-05.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -42,6 +42,12 @@ The source generator uses 365 dates. Days 0, 60, 120, 180, 240, 300 and 360 each
 | Which product earned the most in 2026? | Desk lamp, 13,575 |
 | What was the total revenue in 2026? | 24,727 from 365 orders |
 | Why did Atlas Market have two cities on the old sheet? | Repeated customer details allowed conflicting values. The latest row supplies Lahore. |
+
+## Hosted Worker verification
+
+Cloudflare version `56a0c58f-1048-4e3b-b243-f9b8d7779c8c` passed a direct MCP test using fictional accounts. The anonymous endpoint returned 401 and published its OAuth metadata. Cedar’s administrator could list two members. The member could not list them, and the River user received 403 when selecting Cedar.
+
+The hosted `compare_designs` call returned 372 normalized lines, four cities and 24,727 in revenue. The monthly revenue query returned 12 rows for 2026. These checks used an OAuth test client. The two chat screenshots remain outstanding.
 
 ## Hosted database verification
 
