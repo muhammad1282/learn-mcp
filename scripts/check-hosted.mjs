@@ -1,7 +1,7 @@
 // Read-only checks of this fork's public endpoints. Never send login data.
 import assert from "node:assert/strict";
 
-for (const step of ["01", "02", "03", "04", "05", "21-staging", "21"]) {
+for (const step of ["01", "02", "03", "04", "05", "06", "21-staging", "21"]) {
   const origin = "https://learn-mcp-step-" + step + ".umar050710.workers.dev";
   async function rpc(method, params = {}) {
     const res = await fetch(origin + "/mcp", {
@@ -14,11 +14,11 @@ for (const step of ["01", "02", "03", "04", "05", "21-staging", "21"]) {
       },
       body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
     });
-    if (["04", "05"].includes(step) || step === "21-staging" || step === "21") {
+    if (["04", "05", "06"].includes(step) || step === "21-staging" || step === "21") {
       assert.equal(res.status, 401, "Anonymous request must be denied");
       const challenge = res.headers.get("www-authenticate") ?? "";
       assert.match(challenge, /Bearer/i);
-      if (["04", "05"].includes(step)) {
+      if (["04", "05", "06"].includes(step)) {
         const scopes = challenge.match(/\bscope="([^"]+)"/i)?.[1].split(/\s+/) ?? [];
         for (const required of (step === "05" ? ["sales:read"] : ["sales:read", "sales:write"])) {
           assert.ok(scopes.includes(required), "Missing advertised scope " + required);
@@ -40,7 +40,7 @@ for (const step of ["01", "02", "03", "04", "05", "21-staging", "21"]) {
           redirect_uri,
           response_type: "code",
           scope:
-            ["04", "05"].includes(step)
+            ["04", "05", "06"].includes(step)
               ? (step === "05" ? "openid offline_access sales:read" : "openid offline_access sales:read sales:write")
               : "openid offline_access rehearsal",
           resource: origin + "/mcp",

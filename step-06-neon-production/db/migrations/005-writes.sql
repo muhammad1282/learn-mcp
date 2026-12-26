@@ -1,2 +1,2 @@
-GRANT INSERT ON orders,order_items TO stockroom_connector;
+GRANT INSERT ON orders,order_items TO stockroom06_connector;
 CREATE INDEX orders_page ON orders(org_id, sold DESC,order_id DESC);

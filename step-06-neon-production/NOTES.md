@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-06.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -18,6 +18,12 @@ Run list_orders with limit 2. Put next into cursor. Create a sale for C1 and two
 ## Which check detects the problem?
 
 A permissive WITH CHECK allows a forbidden insert. The write test catches that. A transaction missing the tenant setting returns no data even for an authorized user. A positive read test catches that. A missing WHERE predicate can still pass a read test under row security. A separate SQL text check catches the missing explicit filter. The negative controls run only on the test database, and the changed policy rolls back before the next check.
+
+## Hosted verification
+
+Cloudflare version `a615ac1c-a693-4b74-87a3-ff091cacb5c4` connects to a separate Neon database through Hyperdrive. Step 05 cannot connect to that database or assume its `stockroom06_connector` role. The new role can insert orders and order items. The OAuth challenge advertises both sales scopes.
+
+An authenticated MCP test loaded two pages of two orders with no repeated IDs. It created one fictional order for two units of P1 and retrieved the same order by ID. The River user could not select Cedar. Only the administrator could list Cedar members. The local nine-tool simulation and all three isolation controls also passed. The chat-client evidence is still outstanding.
 
 ## Student evidence
 
