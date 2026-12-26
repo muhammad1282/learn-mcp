@@ -43,11 +43,22 @@ The source generator uses 365 dates. Days 0, 60, 120, 180, 240, 300 and 360 each
 | What was the total revenue in 2026? | 24,727 from 365 orders |
 | Why did Atlas Market have two cities on the old sheet? | Repeated customer details allowed conflicting values. The latest row supplies Lahore. |
 
+## Hosted database verification
+
+All four [migrations](db/migrations) ran in order on the new Neon project's empty default branch. Before committing, the setup switched to the restricted `stockroom_connector` role and counted rows in `orders` twice.
+
+| Transaction-local tenant | Orders visible |
+| --- | ---: |
+| `cedar` | 365 |
+| `other` | 0 |
+
+The second query had no tenant filter. Row security hid Cedar's orders when the tenant changed. Only Cedar had sample orders, so this test covers one direction. The setup rolled back the temporary role test to a savepoint before committing the schema and fictional records. To repeat the counts with an account allowed to assume the connector role, run [the read-only check](db/check-order-visibility.sql).
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
 - [ ] Screenshots are committed in this step's folder as `claude.png` and `chatgpt.png` (add more files if you need them, and crop out anything private), showing the model explaining your schema and answering a business question in **Claude** and **ChatGPT**
-- [ ] The migrations run cleanly on a fresh Neon branch
+- [x] The migrations run cleanly on a fresh Neon branch
 - [x] NOTES.md has the 1NF, 2NF and 3NF walkthrough and the ER diagram
 
 ## Reflection
