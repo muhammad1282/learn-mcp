@@ -25,6 +25,10 @@ A supervisor wants to catch premature booking promises before customers see them
 
 The same three requests opened the [project import screen](chatgpt.png), [booking assistant builder](chatgpt-2.png) and [team roster](chatgpt-3.png). No files were uploaded and no employees or lessons were saved during this check.
 
+## Production widget checks
+
+Chromium loaded the production MCP widget in a test host. The North manager opened [import](verification/production-0-import.png) and saw [Save employee](verification/production-0-builder.png). North staff saw [a manager requirement](verification/production-2-builder.png) and no save button. The South manager saw [an empty roster](verification/production-1-empty-team.png). Each account made two list calls with no browser errors. Both companies were empty, so these observations alone cannot prove cross-company denial. No employee data was written.
+
 ## Local app screenshots
 
 [Performance dashboard](rehearsal-home.png) · [Booking review and updated playbook](rehearsal-coaching.png)
@@ -60,7 +64,7 @@ Proposed pilot fee of USD 49 per company per month for one assisted review of up
 
 ## Remaining evidence
 
-Retain the six staging images above. Add production screenshots and tenant checks, monthly measurements, host evaluation results, client acceptance and a separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
+Retain the six staging images above. Add a production cross-company denial test with a known record, monthly measurements, host evaluation results, client acceptance and a separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.
 
 See [verification results and outstanding evidence](VERIFICATION.md).
 

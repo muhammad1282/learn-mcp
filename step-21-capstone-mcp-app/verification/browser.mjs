@@ -2,7 +2,7 @@
 // MCP request function for a fictional user. No credentials enter the iframe.
 import assert from "node:assert/strict";
 
-export async function checkWorkspace(browser, rpc, role, coach, capture) {
+export async function checkWorkspace(browser, rpc, role, coach, capture, captureScreen) {
   const page = await browser.newPage({ viewport: { width: 900, height: 800 } });
   const faults = [];
   const seen = [];
@@ -84,6 +84,7 @@ export async function checkWorkspace(browser, rpc, role, coach, capture) {
     const f = page.frameLocator("iframe");
     const button = (name) => f.getByRole("button", { name, exact: true });
     await f.getByText("Test your AI employee", { exact: true }).waitFor();
+    await captureScreen?.(page, "import");
     await button("Build").click();
     await f.getByText("Build an employee").waitFor();
     if (role === "manager") await button("Save employee").waitFor();
@@ -91,10 +92,12 @@ export async function checkWorkspace(browser, rpc, role, coach, capture) {
       await f.getByText("A manager account is required.").waitFor();
       assert.equal(await button("Save employee").count(), 0);
     }
+    await captureScreen?.(page, "builder");
     await button("My team").click();
     if (!coach) {
       await f.getByText("No employees yet.", { exact: false }).waitFor();
       assert.equal(await f.locator("option").count(), 0);
+      await captureScreen?.(page, "empty-team");
     } else {
       await f.getByLabel("Employee", { exact: true }).selectOption(coach.id);
       await f.getByText("Ask for a time zone.", { exact: true }).waitFor();
