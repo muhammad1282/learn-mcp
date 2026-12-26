@@ -33,6 +33,8 @@ Each business key includes the company. The first order, SO-1000, has P1 and P2 
 
 ## Independent check of the sample data
 
+The [hosted ChatGPT test](chatgpt.png) used `describe_schema` and `answer_business_question`. The order and product tables join through `order_items` with the company key `org_id`. The monthly amounts totaled 24,727 for 2026. August had the highest revenue at 2,196. Both figures match the Cedar sample. This test covers the deployed connector. Rebuilding a fresh database is a separate check.
+
 The source generator uses 365 dates. Days 0, 60, 120, 180, 240, 300 and 360 each contain two products. The seven extra lines have quantities 1, 5, 1, 5, 1, 5 and 1. That adds 19 pen sets at 12 each. The raw total of 24,499 increases by 228 to 24,727, while the number of orders stays at 365. The local test checks the 372 lines, the change from five to four cities, all twelve monthly amounts and the empty 2025 result. Repeat on the fresh Neon branch before claiming hosted results.
 
 | Ask in each client with the untouched Cedar data | Expected observation |
