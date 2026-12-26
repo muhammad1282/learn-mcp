@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-16.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -14,6 +14,10 @@ The server validates inputs and scopes before actions. A confirmation binds comp
 From the fork root, run `node stockroom.mjs start 16` and open [the local console](http://127.0.0.1:4516/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 16` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Try a different company’s order and a changed confirmation. Save harmless instruction-like text in a playbook, read it and verify no action runs.
+
+## Hosted API checks
+
+The live endpoint rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. Login tables use the s16_ prefix on a shared D1 binding. Prefixes separate names only. An independent MCP client checked the member and admin permissions, separate company order lists, pagination, handbook search, workspace resource, order form and draft read.
 
 ## Student evidence
 

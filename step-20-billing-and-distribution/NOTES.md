@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-20.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -14,6 +14,10 @@ Units belong to the whole company and reset by UTC month. Signed, deduplicated c
 From the fork root, run `node stockroom.mjs start 20` and open [the local console](http://127.0.0.1:4520/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 20` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Open Plan. Check usage after calling a tool. Review the simulated upgrade and run the automated cancellation and quota checks.
+
+## Hosted API checks
+
+The live endpoint rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. Login tables use the s20_ prefix on a shared D1 binding. Prefixes separate names only. The hosted get_my_plan call returned the starter plan. The deployment uses STOCKROOM_BILLING=disabled. Checkout and signed webhook delivery still need a Stripe test account. To enable test billing, unset STOCKROOM_BILLING, configure PRICE_MAP for the test plans, supply STRIPE_KEY and STRIPE_WEBHOOK through Worker secrets, and redeploy. Use the /stripe webhook path. Keep all secret values out of Git.
 
 ## Student evidence
 

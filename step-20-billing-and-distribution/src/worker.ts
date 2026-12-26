@@ -1,3 +1,4 @@
+import { scopedLogin } from "./scoped-login.ts";
 import { createMcpHandler } from "agents/mcp/server";
 import { serve, type Routes } from "./runtime.ts";
 import { factory } from "./register.ts";
@@ -96,9 +97,10 @@ const unavailable = (): never => {
 function setup(env: Env, ctx: ExecutionContext): Routes {
   const site = env.APP_ORIGIN,
     cache = env.CACHE;
-  const auth = authFor(env.AUTH_DB, site, env.AUTH_SECRET);
+  const authDB = env.AUTH_TABLES === "scoped" ? scopedLogin(env.AUTH_DB) : env.AUTH_DB;
+  const auth = authFor(authDB, site, env.AUTH_SECRET);
   const tiers = async (org: string) =>
-    (await env.AUTH_DB.prepare(
+    (await authDB.prepare(
       "SELECT tier,binding_name FROM tenants WHERE org_id=?",
     )
       .bind(org)
@@ -163,19 +165,19 @@ function setup(env: Env, ctx: ExecutionContext): Routes {
     },
     billLookup: async (id, org) => {
       if (org)
-        await env.AUTH_DB.prepare(
+        await authDB.prepare(
           "INSERT OR IGNORE INTO billing_lookup(session_id,org_id) VALUES(?,?)",
         )
           .bind(id, org)
           .run();
-      return env.AUTH_DB.prepare(
+      return authDB.prepare(
         "SELECT org_id FROM billing_lookup WHERE session_id=?",
       )
         .bind(id)
         .first<string>("org_id");
     },
     checkout: async (a, plan) => {
-      need(env.STRIPE_KEY.startsWith("sk_test_"));
+      need(env.STRIPE_KEY && env.STRIPE_KEY.startsWith("sk_test_"), "Stripe test checkout is not configured.");
       const price = JSON.parse(env.PRICES)[plan];
       need(typeof price === "string" && price.startsWith("price_"));
       const { default: Stripe } = await import("stripe");
@@ -200,8 +202,8 @@ function setup(env: Env, ctx: ExecutionContext): Routes {
     login,
     webhook: async (req) => {
       need(
-        env.STRIPE_KEY.startsWith("sk_test_") &&
-          env.STRIPE_WEBHOOK.startsWith("whsec_"),
+        env.STRIPE_KEY && env.STRIPE_KEY.startsWith("sk_test_") &&
+          env.STRIPE_WEBHOOK && env.STRIPE_WEBHOOK.startsWith("whsec_"),
       );
       const { default: Stripe } = await import("stripe");
       const stripe = new Stripe(env.STRIPE_KEY);

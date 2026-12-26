@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-19.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -14,6 +14,10 @@ An overview combines KPIs, trend and rankings. A precise query should use a sing
 From the fork root, run `node stockroom.mjs start 19` and open [the local console](http://127.0.0.1:4519/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 19` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Ask for the 2026 overview, then only the March orders. Select a month to drill into that period. Run all 20 widget prompts.
+
+## Hosted API checks
+
+The live endpoint rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. Login tables use the s19_ prefix on a shared D1 binding. Prefixes separate names only. An independent MCP client checked the member and admin permissions, separate company order lists, pagination, handbook search, workspace resource, order form and draft read.
 
 ## Student evidence
 

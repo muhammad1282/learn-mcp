@@ -115,7 +115,7 @@ export async function forTenant<T>(
   fn: (db: Db) => Promise<T>,
 ) {
   need(a.orgId && a.userId, "Sign in and choose a company.");
-  await db.query("SET LOCAL ROLE stockroom_connector");
+  await db.query("SET LOCAL ROLE stockroom12_connector");
   await db.query("SELECT set_config('app.tenant_id',$1,true)", [a.orgId]);
   return fn(db);
 }

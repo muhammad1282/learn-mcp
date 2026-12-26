@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-17.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -20,6 +20,10 @@ Run the architecture check and 30 practice cases. Record first and final client 
 The Worker build and five emulator tests passed. The local integration suite exercised 34 tools, checked 18 tenant tables, rejected attempts to supply the user or company, and ran 12 deterministic retrieval cases. From this step folder, run `node scripts/check-architecture.mjs`. The deliberate driver-import control, `node scripts/check-architecture.mjs --negative-control`, exited 1 and printed `database driver | src/sales.ts:1`. It injects the sample in memory and leaves the source unchanged.
 
 The 30 cases passed the local tool, argument and view checks in `node scripts/evals.mjs`. This measures fixture consistency. Record the first and final choices in [the host worksheet](evals/choices-manual.csv) after running the prompts in Claude and ChatGPT. No paid model calls were made here.
+
+## Hosted API checks
+
+The live endpoint rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. Login tables use the s17_ prefix on a shared D1 binding. Prefixes separate names only. An independent MCP client checked the member and admin permissions, separate company order lists, pagination, handbook search, workspace resource, order form and draft read.
 
 ## Student evidence
 

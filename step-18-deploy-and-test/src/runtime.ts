@@ -104,7 +104,11 @@ export async function serve(req: Request, opts: Routes) {
           if (!a) return json({ error: "Membership unavailable." }, 403);
           return withActor(a);
         },
-        { resource: io.site + "/mcp", requiredScopes: ["sales:read"] },
+        {
+          resource: io.site + "/mcp",
+          requiredScopes: ["sales:read"],
+          challengeScopes: ["sales:read", "sales:write"],
+        },
       )(req);
     if (
       req.method !== "GET" &&
