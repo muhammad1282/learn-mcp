@@ -19,6 +19,10 @@ Open Orders, sort Amount, filter the visible page, then try By month and + New o
 
 Authenticated checks with fictional accounts returned separate Cedar, River and Summit order lists and non-overlapping pages. The handbook search returned 8% for Cedar and 3% for River. The workspace resource and order form passed API checks.
 
+## ChatGPT widget check
+
+The [orders widget](chatgpt.png) rendered inside the chat. Selecting Amount changed the first three visible amounts from 60, 32, 75 to 20, 24, 32 and displayed an ascending arrow. This checks sorting on the visible page. No order was created.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
