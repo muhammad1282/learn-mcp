@@ -43,7 +43,7 @@ export async function isolation(l, a, other) {
     /row-level security/,
   );
   await db.transaction(async (tx) => {
-    await tx.query("SET LOCAL ROLE stockroom_connector");
+    await tx.query("SET LOCAL ROLE stockroom07_connector");
     assert.deepEqual((await tx.query("SELECT * FROM orders")).rows, []);
   });
   assert.equal((await l.actor("summit", "nora")).tier, "dedicated");

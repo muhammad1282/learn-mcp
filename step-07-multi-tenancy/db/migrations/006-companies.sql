@@ -2,7 +2,7 @@ CREATE TABLE settings(org_id text PRIMARY KEY,currency text NOT NULL DEFAULT 'US
 ALTER TABLE settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE settings FORCE ROW LEVEL SECURITY;
 CREATE POLICY tenant_rows ON settings USING (org_id = current_setting('app.tenant_id',true)) WITH CHECK (org_id = current_setting('app.tenant_id',true));
-REVOKE TRUNCATE ON settings FROM PUBLIC,CURRENT_USER,stockroom_connector;
-GRANT SELECT ON settings TO stockroom_connector;
-GRANT INSERT, UPDATE ON settings TO stockroom_connector;
+REVOKE TRUNCATE ON settings FROM PUBLIC,CURRENT_USER,stockroom07_connector;
+GRANT SELECT ON settings TO stockroom07_connector;
+GRANT INSERT, UPDATE ON settings TO stockroom07_connector;
 INSERT INTO settings(org_id) VALUES ('cedar');
