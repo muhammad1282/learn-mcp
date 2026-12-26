@@ -43,6 +43,27 @@ createServer(async(req,res)=>{
     res.writeHead(303,{Location:"http://127.0.0.1:45"+id+"/"}).end();
   }catch{active=undefined;res.writeHead(503).end("Exercise unavailable. Check dependencies and port, then retry.")}
   finally{busy=false}
+}).on("error", async error => {
+  if (error.code === "EADDRINUSE") {
+    try {
+      const response = await fetch(base, {
+        redirect: "error",
+        signal: AbortSignal.timeout(2500),
+      });
+      const html = await response.text();
+      if (response.ok && html.includes("<title>Rehearsal • Instructor demo</title>") &&
+          html.includes('action="/start/20"')) {
+        console.log("Instructor demo already running. Open " + base);
+        return;
+      }
+    } catch {
+      // Leave an unknown listener untouched.
+    }
+    console.error("Port 4499 is busy. Could not verify the instructor demo. Close the app using this port and retry.");
+  } else {
+    console.error("Could not start instructor demo:", error.message);
+  }
+  process.exitCode = 1;
 }).listen(4499,"127.0.0.1",()=>console.log(base));
 process.on("exit",()=>active?.child.kill());
 process.once("SIGINT",()=>process.exit());
