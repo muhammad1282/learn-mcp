@@ -19,7 +19,7 @@ Create an order as Alex in Cedar. Switch to River, use get_order with that ID an
 
 Cloudflare version `e14c5e01-292f-43c0-a556-94b156df13b5` uses two Hyperdrive bindings. Cedar and River share one Neon database. Summit uses a second database with a separate login. The Step 07 connector role is `stockroom07_connector`.
 
-Four fictional accounts signed in through a direct OAuth test client. The Cedar administrator listed two members and the regular member was denied. A River user could not select Cedar. The test read two pages of two Cedar orders with no duplicate IDs. It created one fictional order, then retrieved it in Cedar. River and Summit each retrieved their own order lists but neither could retrieve the new Cedar order. This test covered the shared and dedicated routes. The two chat screenshots still need to be collected.
+Four fictional accounts signed in through a direct OAuth test client. The Cedar administrator listed two members and the regular member was denied. A River user could not select Cedar. The test read two pages of two Cedar orders with no duplicate IDs. It created one fictional order, then retrieved it in Cedar. River and Summit each retrieved their own order lists but neither could retrieve the new Cedar order. This test covered the shared and dedicated routes. In ChatGPT, [Cedar](chatgpt-cedar.png) created and retrieved order SO-9cf706d1-1213-4ea1-be5d-d543e69ed669. The separate [River account](chatgpt.png) listed its own SO-1364 but received “Record unavailable. Check the ID in this company.” for the Cedar order. Claude evidence remains pending.
 
 ## Student evidence
 
