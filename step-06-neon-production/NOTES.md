@@ -23,7 +23,7 @@ A permissive WITH CHECK allows a forbidden insert. The write test catches that. 
 
 Cloudflare version `a615ac1c-a693-4b74-87a3-ff091cacb5c4` connects to a separate Neon database through Hyperdrive. Step 05 cannot connect to that database or assume its `stockroom06_connector` role. The new role can insert orders and order items. The OAuth challenge advertises both sales scopes.
 
-An authenticated MCP test loaded two pages of two orders with no repeated IDs. It created one fictional order for two units of P1 and retrieved the same order by ID. The River user could not select Cedar. Only the administrator could list Cedar members. The local nine-tool simulation and all three isolation controls also passed. The chat-client evidence is still outstanding.
+An authenticated MCP test loaded two pages of two orders with no repeated IDs. It created one fictional order for two units of P1 and retrieved the same order by ID. The River user could not select Cedar. Only the administrator could list Cedar members. The local nine-tool simulation and all three isolation controls also passed. The [ChatGPT run](chatgpt.png) returned SO-1364 and SO-1363 on page one, then SO-1362 and SO-1361 on page two with no overlap. The new fictional order for two P1 notebooks totaled 16.00. Claude evidence is still outstanding.
 
 ## Student evidence
 
