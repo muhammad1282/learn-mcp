@@ -17,10 +17,16 @@ const mcp = createMcpHandler(factory);
 const unavailable = (): never => {
   throw Error("Feature unavailable at this step");
 };
+// Reuse configuration within one Worker environment. Requests and sessions remain per call.
+const providers = new WeakMap<Env, ReturnType<typeof authFor>>();
 function setup(env: Env, ctx: ExecutionContext): Routes {
   const site = env.APP_ORIGIN,
     cache = env.CACHE;
-  const auth = authFor(env.AUTH_DB, site, env.AUTH_SECRET);
+  let auth = providers.get(env);
+  if (!auth) {
+    auth = authFor(env.AUTH_DB, site, env.AUTH_SECRET);
+    providers.set(env, auth);
+  }
   const tiers = async (org: string) =>
     (await env.AUTH_DB.prepare(
       "SELECT tier,binding_name FROM tenants WHERE org_id=?",

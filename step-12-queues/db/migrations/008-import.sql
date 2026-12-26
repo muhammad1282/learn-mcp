@@ -3,11 +3,11 @@ CREATE TABLE import_rows(org_id text,import_id uuid,row_no int,error text,PRIMAR
 ALTER TABLE imports ENABLE ROW LEVEL SECURITY;
 ALTER TABLE imports FORCE ROW LEVEL SECURITY;
 CREATE POLICY tenant_rows ON imports USING (org_id = current_setting('app.tenant_id',true)) WITH CHECK (org_id = current_setting('app.tenant_id',true));
-REVOKE TRUNCATE ON imports FROM PUBLIC,CURRENT_USER,stockroom_connector;
-GRANT SELECT ON imports TO stockroom_connector;
+REVOKE TRUNCATE ON imports FROM PUBLIC,CURRENT_USER,stockroom12_connector;
+GRANT SELECT ON imports TO stockroom12_connector;
 ALTER TABLE import_rows ENABLE ROW LEVEL SECURITY;
 ALTER TABLE import_rows FORCE ROW LEVEL SECURITY;
 CREATE POLICY tenant_rows ON import_rows USING (org_id = current_setting('app.tenant_id',true)) WITH CHECK (org_id = current_setting('app.tenant_id',true));
-REVOKE TRUNCATE ON import_rows FROM PUBLIC,CURRENT_USER,stockroom_connector;
-GRANT SELECT ON import_rows TO stockroom_connector;
-GRANT INSERT,UPDATE ON imports,import_rows TO stockroom_connector;
+REVOKE TRUNCATE ON import_rows FROM PUBLIC,CURRENT_USER,stockroom12_connector;
+GRANT SELECT ON import_rows TO stockroom12_connector;
+GRANT INSERT,UPDATE ON imports,import_rows TO stockroom12_connector;

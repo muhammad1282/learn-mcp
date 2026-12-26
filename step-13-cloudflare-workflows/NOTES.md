@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-13.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -14,6 +14,10 @@ A run ID points to a company-scoped record. Pages of 100 order lines feed monthl
 From the fork root, run `node stockroom.mjs start 13` and open [the local console](http://127.0.0.1:4513/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 13` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Start a 2026 report. Refresh until waiting. Approve as a company admin and check that the report publishes.
+
+## Hosted API checks
+
+The hosted Worker rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. A separate test client completed OAuth with fictional accounts, checked company membership, paged through orders, compared Cedar and River policy answers and read the draft. The shared D1 login tables use the prefix s13_. Each deployment has access to the same D1 binding, so these prefixes provide naming separation only. Cloudflare registered the sales report workflow.
 
 ## Student evidence
 

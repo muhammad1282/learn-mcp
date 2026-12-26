@@ -57,10 +57,11 @@ export default defineConfig(({ mode }) => {
         APP_ORIGIN: bindings.text(site),
         CACHE: bindings.kv({ id: required("KV_ID") }),
         AUTH_DB: bindings.d1({
-          name: name + "-auth",
+          name: process.env.STOCKROOM_AUTH_NAME ?? name + "-auth",
           id: required("AUTH_DB_ID"),
         }),
         AUTH_SECRET: bindings.secret(),
+        AUTH_TABLES: bindings.text(process.env.STOCKROOM_AUTH_NAME ? "scoped" : "default"),
         SHARED: drive("SHARED"),
         ENTERPRISE: drive("ENTERPRISE"),
         ...(!local ? { AI: bindings.ai() } : {}),

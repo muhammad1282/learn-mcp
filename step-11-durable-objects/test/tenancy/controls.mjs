@@ -25,7 +25,7 @@ export async function controls(l, a, tools) {
   }
   const privileges = (
     await db.query(
-      "SELECT rolbypassrls,rolsuper FROM pg_roles WHERE rolname='stockroom_connector'",
+      "SELECT rolbypassrls,rolsuper FROM pg_roles WHERE rolname='stockroom08_connector'",
     )
   ).rows[0];
   assert.deepEqual(privileges, { rolbypassrls: false, rolsuper: false });
@@ -43,7 +43,7 @@ export async function controls(l, a, tools) {
     () =>
       db.transaction(async (tx) => {
         await tx.query("ALTER POLICY tenant_rows ON orders WITH CHECK (true)");
-        await tx.query("SET LOCAL ROLE stockroom_connector");
+        await tx.query("SET LOCAL ROLE stockroom08_connector");
         await tx.query("SELECT set_config('app.tenant_id','cedar',true)");
         await assert.rejects(
           async () =>
@@ -63,7 +63,7 @@ export async function controls(l, a, tools) {
   };
   const sql = "SELECT DISTINCT org_id FROM orders";
   await db.transaction(async (tx) => {
-    await tx.query("SET LOCAL ROLE stockroom_connector");
+    await tx.query("SET LOCAL ROLE stockroom08_connector");
     const outside = (await tx.query(sql)).rows;
     assert.throws(() => valid(outside), /missing or mixed/);
   });

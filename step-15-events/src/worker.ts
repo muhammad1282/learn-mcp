@@ -1,3 +1,4 @@
+import { scopedLogin } from "./scoped-login.ts";
 import { createMcpHandler } from "agents/mcp/server";
 import { serve, type Routes } from "./runtime.ts";
 import { factory } from "./register.ts";
@@ -95,9 +96,10 @@ const unavailable = (): never => {
 function setup(env: Env, ctx: ExecutionContext): Routes {
   const site = env.APP_ORIGIN,
     cache = env.CACHE;
-  const auth = authFor(env.AUTH_DB, site, env.AUTH_SECRET);
+  const authDB = env.AUTH_TABLES === "scoped" ? scopedLogin(env.AUTH_DB) : env.AUTH_DB;
+  const auth = authFor(authDB, site, env.AUTH_SECRET);
   const tiers = async (org: string) =>
-    (await env.AUTH_DB.prepare(
+    (await authDB.prepare(
       "SELECT tier,binding_name FROM tenants WHERE org_id=?",
     )
       .bind(org)

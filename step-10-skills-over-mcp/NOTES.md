@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-10.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -15,6 +15,10 @@ The shared skill provides a repeatable sequence. The company skill quotes curren
 From the fork root, run `node stockroom.mjs start 10` and open [the local console](http://127.0.0.1:4510/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 10` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Ask the client for a monthly sales review following the company playbook. Change a target as Alex and compare River.
+
+## Hosted API checks
+
+Authenticated checks with fictional accounts returned separate Cedar, River and Summit order lists and non-overlapping pages. The handbook search returned 8% for Cedar and 3% for River. The workspace resource and order form passed API checks. Tool discovery included update_company_playbook.
 
 ## Student evidence
 

@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-08.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -15,6 +15,10 @@ On this tiny local data set, EXPLAIN showed a bitmap search using policy_passage
 From the fork root, run `node stockroom.mjs start 8` and open [the local console](http://127.0.0.1:4508/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 8` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Ask what discount Cedar allows. Ask the same in River. Then ask about train tickets.
+
+## Hosted API checks
+
+Authenticated checks with fictional accounts returned separate Cedar, River and Summit order lists and non-overlapping pages. The handbook search returned 8% for Cedar and 3% for River. At similarity threshold 0.60 the first result matched 8 of 10 answerable cases. Both unsupported questions correctly produced abstentions. Cases 1 and 7 also abstained on the rebate wording. Cloudflare returned 503 during subsequent login attempts. After reusing the auth provider per environment and reindexing the handbook with both discount and rebate terminology, all 10 supported queries matched at rank one and both unsupported queries abstained at 0.60. These 12 cases guided the revision, so this is a regression result, not an independent accuracy estimate.
 
 ## Student evidence
 

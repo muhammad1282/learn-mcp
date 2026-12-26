@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-12.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -14,6 +14,10 @@ The importer accepts simple, unquoted customer, product and quantity rows. Every
 From the fork root, run `node stockroom.mjs start 12` and open [the local console](http://127.0.0.1:4512/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 12` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Paste examples/orders.csv into bulk_import_orders as a JSON string. Copy the ID into get_import_status and inspect rejected rows.
+
+## Hosted API checks
+
+The hosted Worker rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. A separate test client completed OAuth with fictional accounts, checked company membership, paged through orders, compared Cedar and River policy answers and read the draft. The shared D1 login tables use the prefix s12_. Each deployment has access to the same D1 binding, so these prefixes provide naming separation only. A live two-row CSV import completed with one rejected row (negative quantity) and one accepted row.
 
 ## Student evidence
 

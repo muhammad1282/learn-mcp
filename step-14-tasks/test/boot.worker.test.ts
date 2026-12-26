@@ -48,3 +48,12 @@ it("maintains cross-tenant KV isolation even with separator-like data", async ()
   expect(await env.CACHE.get(third)).toBeNull();
   expect(await env.CACHE.get(left)).toBe("private");
 });
+import { scopedSQL } from "../src/scoped-login.ts";
+it("isolates login tables while preserving OAuth signing key columns", () => {
+  expect(scopedSQL('select "oauthClient"."jwks" from "oauthClient" where "clientId" = ?'))
+    .toBe('select "s14_oauthClient"."jwks" from "s14_oauthClient" where "clientId" = ?');
+  expect(scopedSQL('insert into "jwks" ("id") values (?)'))
+    .toBe('insert into "s14_jwks" ("id") values (?)');
+  expect(scopedSQL("SELECT tier FROM tenants WHERE org_id=?"))
+    .toBe("SELECT tier FROM s14_tenants WHERE org_id=?");
+});

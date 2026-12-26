@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-11.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -14,6 +14,10 @@ A user and company pair owns the draft. Editing renews its one-day deadline. The
 From the fork root, run `node stockroom.mjs start 11` and open [the local console](http://127.0.0.1:4511/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 11` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Add P1 to a C1 draft twice. View it as Sam, return as Alex and submit. Test 21 quick edits in a fresh minute.
+
+## Hosted API checks
+
+Authenticated checks with fictional accounts returned separate Cedar, River and Summit order lists and non-overlapping pages. The handbook search returned 8% for Cedar and 3% for River. The workspace resource and order form passed API checks. Tool discovery included update_company_playbook. view_draft returned a draft with an items array.
 
 ## Student evidence
 

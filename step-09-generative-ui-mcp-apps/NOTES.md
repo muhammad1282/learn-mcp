@@ -1,4 +1,4 @@
-**Live MCP URL pending.** Replace this line after checking your own deployment.
+https://learn-mcp-step-09.umar050710.workers.dev/mcp
 
 Route: FDE Hackathon
 Hours: in class ___ · at home ___ · total ___
@@ -14,6 +14,10 @@ The MCP resource contains a bundled React app. A host supplies structured result
 From the fork root, run `node stockroom.mjs start 9` and open [the local console](http://127.0.0.1:4509/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 9` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
 
 Open Orders, sort Amount, filter the visible page, then try By month and + New order.
+
+## Hosted API checks
+
+Authenticated checks with fictional accounts returned separate Cedar, River and Summit order lists and non-overlapping pages. The handbook search returned 8% for Cedar and 3% for River. The workspace resource and order form passed API checks.
 
 ## Student evidence
 
