@@ -19,6 +19,10 @@ Paste examples/orders.csv into bulk_import_orders as a JSON string. Copy the ID 
 
 The hosted Worker rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. A separate test client completed OAuth with fictional accounts, checked company membership, paged through orders, compared Cedar and River policy answers and read the draft. The shared D1 login tables use the prefix s12_. Each deployment has access to the same D1 binding, so these prefixes provide naming separation only. A live two-row CSV import completed with one rejected row (negative quantity) and one accepted row.
 
+## [ChatGPT test](chatgpt.png)
+
+Cedar imported two rows in one request. C1,P1,1 succeeded. Row 2 (C1,P1,-1) failed validation. The final status counted one success and one failure.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

@@ -19,6 +19,10 @@ Use generate_sales_report for 2025 to 2026. Confirm the range. Try cancellation 
 
 The hosted Worker rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. A separate test client completed OAuth with fictional accounts, checked company membership, paged through orders, compared Cedar and River policy answers and read the draft. The shared D1 login tables use the prefix s14_. Each deployment has access to the same D1 binding, so these prefixes provide naming separation only. Cloudflare registered the sales report workflow.
 
+## [ChatGPT test](chatgpt.png)
+
+The same Cedar report moved from queued to waiting at 85%. After approval it reached published at 100%. The three product totals add up to USD 24,751.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

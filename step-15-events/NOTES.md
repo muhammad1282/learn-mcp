@@ -20,6 +20,10 @@ Watch order.created, save one order, then open my_alerts and list_recent_events.
 
 The hosted Worker rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. A separate test client completed OAuth with fictional accounts, checked company membership, paged through orders, compared Cedar and River policy answers and read the draft. The shared D1 login tables use the prefix s15_. Each deployment has access to the same D1 binding, so these prefixes provide naming separation only. Cloudflare registered the sales report workflow. The live list_recent_events call returned a rows array.
 
+## [ChatGPT test](chatgpt.png)
+
+This ChatGPT session offered no native event listener. After one fictional USD 8 sale, polling list_recent_events returned order.created with the matching order ID. This verifies polling only. Push delivery remains unverified.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
