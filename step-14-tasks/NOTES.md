@@ -23,6 +23,12 @@ The hosted Worker rejected anonymous calls and returned login redirects for the 
 
 The same Cedar report moved from queued to waiting at 85%. After approval it reached published at 100%. The three product totals add up to USD 24,751.
 
+## Claude report check
+
+The [2025-2026 request](claude.png) paused at input_required. After range confirmation, Stockroom reported waiting at 85%. Approval led to [publication at 100%](claude-result.png) for the same run. The three product totals sum to 24,775. Only 2026 months appeared. The source query uses inclusive start and end years, but this test did not establish whether Cedar has any 2025 orders.
+
+Claude used get_report_status. Its statement about native Tasks support is unverified because the screenshot does not show protocol negotiation. This run also did not exercise cancellation or membership removal.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
