@@ -5,15 +5,15 @@ Run every row against the same version in a disposable company. Fill in pass, fa
 | Operation | Expected behaviour | Claude web | Desktop | ChatGPT |
 | --- | --- | --- | --- | --- |
 | describe_schema | Explain the five normalized sales tables, columns and composite keys. | | | [Five tables with tenant keys](chatgpt-reads.png) |
-| answer_business_question | Run one of ten named sales analyses. Grouped sales amounts and units only, up to 36 groups. | | | [2026 rankings, total 24,767](chatgpt.png) |
+| answer_business_question | Run one of ten named sales analyses. Grouped sales amounts and units only, up to 36 groups. | | [2026 sales 24,775 across 1,659 units](claude.png) | [2026 rankings, total 24,767](chatgpt.png) |
 | compare_designs | Explain duplicated cities and missing items in the original spreadsheet versus normalized order lines. | | | [365 spreadsheet rows vs 375 normalized](chatgpt-reads.png) |
-| list_catalog | Get product and customer codes to use in an order form. | | | [P1 price 8.00](chatgpt.png) |
+| list_catalog | Get product and customer codes to use in an order form. | | [P1 at 8.00](claude.png) | [P1 price 8.00](chatgpt.png) |
 | list_orders | Show an orders table. Filter by date, customer or product. Pass next as cursor for the following page. | | | [Two orders and a cursor](chatgpt-reads.png) |
 | get_order | Read a single order and its line prices by exact order number. | | | |
 | get_sales_summary | Show a chart with total sales by month, product or customer, with an optional year. | | | [12 months, total 24,767](chatgpt-reads.png) |
 | create_order | Record a new sale with a customer code and distinct products. Confirm quantities before submitting. Current prices are copied. | | | |
 | open_order_form | Open an interactive form so the user can review products and quantities before saving an order. | | | |
-| list_my_companies | Show companies you belong to. Reconnect to choose a different company. | | | [Cedar admin verified](chatgpt.png) |
+| list_my_companies | Show companies you belong to. Reconnect to choose a different company. | | [Cedar admin](claude.png) | [Cedar admin verified](chatgpt.png) |
 | get_company_settings | Show currency, fiscal year start and sales threshold for this company. | | | [USD and January start](chatgpt-reads.png) |
 | update_company_settings | Admin only. Set display currency, fiscal start month and monthly sales alert amount. No currency conversion. | | | |
 | invite_member | Admin only. Create a one-day staff invitation. The verified user accepts on the company picker. No email is sent. | | | |
