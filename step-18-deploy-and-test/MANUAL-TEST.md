@@ -46,3 +46,5 @@ Run every row against the same version in a disposable company. Fill in pass, fa
 | Layout | Check keyboard navigation, narrow width, long labels, empty results and error feedback. | | | |
 
 Screenshots are still needed. Keep cropped proof from the actual clients in this directory. Never capture the sign-in secret or token.
+
+See the [direct connector checks](../LIVE-CHECKS.md) for order details, pagination, totals and alerts. The manual cells require independent client observations.

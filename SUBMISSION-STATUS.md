@@ -8,6 +8,8 @@
 2. [Prepare six defence recordings](DEFENCE-PREP.md) and add the links to the corresponding notes.
 3. Resolve the remaining checks below. Confirm the final revision, then follow [the grading rules](SUBMITTING.md) with permission before tagging or submitting.
 
+See the [live connector recheck](LIVE-CHECKS.md) for the two-company test, pagination and order detail checks.
+
 ## Repeatable checks
 
 | Command from the fork root | Observed result |
@@ -37,7 +39,7 @@ Each standalone authenticated exercise pins client metadata. When ChatGPT rotate
 | [18](step-18-deploy-and-test/MANUAL-TEST.md) | Three Claude reads and partial ChatGPT checks | Complete the cross-client worksheet and document staging promotion and rollback. |
 | [19](step-19-generative-ui-dashboard/NOTES.md) | Dashboard and order form in both clients | Finish the widget evaluation worksheet. |
 | [20](step-20-billing-and-distribution/NOTES.md) | Starter usage rose from 7 to 8 after a product lookup. Local quota and simulated billing tests passed. | Hosted checkout is disabled. Capture quota refusal and a Stripe test-mode upgrade in both clients. |
-| [21](step-21-capstone-mcp-app/NOTES.md) | [Production release](https://github.com/muhammad1282/learn-mcp/actions/runs/51652809131/job/159670048846), staging client images and production widget checks | Verify production isolation with a known record and finish the capstone evidence below. |
+| [21](step-21-capstone-mcp-app/NOTES.md) | [Production release](https://github.com/muhammad1282/learn-mcp/actions/runs/51652809131/job/159670048846), staging client images and production widget checks | [Production isolation passed](LIVE-CHECKS.md). Finish the capstone evidence below. |
 
 The public check covers Steps 01–20 and both Rehearsal environments. For authenticated servers it verifies anonymous refusal and login redirects for both clients. It cannot establish a successful private session or isolation between companies.
 
