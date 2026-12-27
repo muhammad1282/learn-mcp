@@ -7,7 +7,7 @@ Hours: in class ___ · at home ___ · total ___
 
 This is a technical draft for the student to review. Rewrite the explanation in your own words and record your own results before submitting.
 
-The offline check validates cases against the tool catalog. It cannot score the model. The zero-cost route uses a complete manual pass because this build is local and has no paid API budget. A deliberate in-memory driver import produced “database driver | src/sales.ts:1” and exit 1. The clean scanner passed. CI evidence remains pending.
+The offline check validates cases against the tool catalog. It cannot score the model. The zero-cost route uses a complete manual pass because this build is local and has no paid API budget. A deliberate in-memory driver import produced “database driver | src/sales.ts:1” and exit 1. The clean scanner passed. Current revision CI evidence remains pending.
 
 ## Run locally
 
@@ -24,6 +24,12 @@ The 30 cases passed the local tool, argument and view checks in `node scripts/ev
 ## Hosted API checks
 
 The live endpoint rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. Login tables use the s17_ prefix on a shared D1 binding. Prefixes separate names only. An independent MCP client checked the member and admin permissions, separate company order lists, pagination, handbook search, workspace resource, order form and draft read.
+
+## Claude Desktop evaluation
+
+Claude predicted the expected tool for 30 of 30 prompts in each of two fresh chats. The second chat received the prompts in reverse order. See the [first response excerpt](claude-routing.png) and [all predictions](evals/claude-routing.csv). These are batched tool choices. The manual execution worksheet remains separate because the cases were not executed individually.
+
+The [client trace](claude.png) shows a separate find_products request for P1 returning Pocket notebook. No server trace ID was captured. The local architecture check and all 30 fixture checks passed. The [earlier Step 17 CI job](https://github.com/muhammad1282/learn-mcp/actions/runs/51630334342/job/159587771835) passed on aaf1179 before subsequent Worker and database changes.
 
 ## [ChatGPT test](chatgpt.png)
 
