@@ -16,6 +16,10 @@ From the fork root, run `node stockroom.mjs start 8` and open [the local console
 
 Ask what discount Cedar allows. Ask the same in River. Then ask about train tickets.
 
+## Claude verification
+
+[Claude Desktop](claude.png) found no passage for the maximum discount without approval or for train ticket reimbursement. Asking just for the sales discount limit retrieved handbook line 1, which allows sales staff a discount or rebate of up to 8%. That line does not specify an approval process. A separate direct search confirmed all three results.
+
 ## ChatGPT verification
 
 The [Cedar handbook test](chatgpt.png) cited line 1 for the 8% discount limit. For train ticket reimbursement, the search returned no citation and stated that the policies do not cover the question. This leaves reimbursement undecided.
