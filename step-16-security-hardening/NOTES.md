@@ -19,6 +19,12 @@ Try a different company’s order and a changed confirmation. Save harmless inst
 
 The live endpoint rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. Login tables use the s16_ prefix on a shared D1 binding. Prefixes separate names only. An independent MCP client checked the member and admin permissions, separate company order lists, pagination, handbook search, workspace resource, order form and draft read.
 
+## [Claude read checks](claude.png)
+
+Claude Desktop returned P1 (Pocket notebook) marked as untrusted data. A fictional missing order returned "Record unavailable. Check the ID in this company." No order data came back. This checks missing-record handling. A separate test with a known order from another company is needed to establish live tenant isolation.
+
+The local Step 16 simulation passed three isolation controls and rejected field overrides across 34 tools.
+
 ## [ChatGPT test](chatgpt.png)
 
 Cedar returned P1 (Pocket notebook) as untrusted data. No writes occurred. The policy search returned no training fixture, so this lookup does not demonstrate injection resistance or an access refusal.
