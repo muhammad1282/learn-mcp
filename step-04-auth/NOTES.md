@@ -38,6 +38,8 @@ A subsequent ChatGPT reconnect requested sales:read alone. Worker 26c2ca63-858e-
 
 [ChatGPT read test](chatgpt-read.png) shows an authenticated list of zero notes. The same connection received a 403 when creating a fictional note, so there was no note to retrieve. The initial challenge advertised read access only. Worker version `e960a4f1-f5cc-482c-b206-6050c3a39185` now advertises both `sales:read` and `sales:write`. The server still checks permissions per tool. The live anonymous challenge and the local regression test confirm both scopes are advertised. A new authorization and successful create and read-back in ChatGPT are still needed.
 
+[Claude Desktop](claude.png) connected after browser authorization. It created the fictional Cedar handoff note and retrieved the same title and body. This single-account check does not establish isolation between users.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
