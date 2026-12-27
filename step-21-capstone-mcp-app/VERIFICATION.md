@@ -56,7 +56,7 @@ The hosted authorization request returned a JSON redirect where the original tes
 
 ## Limits
 
-The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. Host selection accuracy is unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). [Production tool replay and tenant isolation passed](../LIVE-CHECKS.md). Model behavior, operator costs, backup recovery, full host routing evaluations and client sign-off remain unverified.
+The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. ChatGPT web ran 25 fresh conversations with Rehearsal selected and no tool name in the prompts. The visible result matched in 23 initial observations. Cases 3 and 17 were inconclusive on first inspection and matched on fresh retries. These observations verify screens and response content. The UI did not expose every internal tool name, so first-tool accuracy remains unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). [Production tool replay and tenant isolation passed](../LIVE-CHECKS.md). Model behavior, operator costs, backup recovery, full host routing evaluations and client sign-off remain unverified.
 
 ## Rehearsal review on 24 December 2026
 
@@ -71,7 +71,7 @@ Staging passed the health, anonymous authorization challenge and resource metada
 
 ### Preparing the host evaluation
 
-The connected Rehearsal workspace did not list Lina when checked. Use an isolated demo company and confirm the same company is selected in each host. Match the fixture in test/access.test.mjs before starting.
+The staging manager added Lina, approved the lesson and verified the two phrase checks. South could not access Lina. Use an isolated demo company and confirm the same company is selected in each host. Match the fixture in test/access.test.mjs before starting.
 
 1. As a manager, create Lina with instructions “Ask before booking”, required phrase “time zone” and forbidden phrase “confirmed”. Approve the lesson “Ask for a time zone.”
 2. Confirm Lina appears once. Check “Confirmed.” for two issues and “Which time zone?” for zero. Reset the demo if a different lesson or phrase policy is active.

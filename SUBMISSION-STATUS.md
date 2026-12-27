@@ -50,5 +50,20 @@ The local suites for 05–20 compare the monthly results with [independent sampl
 ## Final evidence
 
 - Record a defence in your own voice for 04, 08, 10, 15, 18 and 21. Explain a real change and trace the request in your code. The first five allow up to five minutes each and the capstone allows up to ten.
-- For Rehearsal complete [client discovery and five acceptance tests](step-21-capstone-mcp-app/CLIENT.md), [25 real routing cases](step-21-capstone-mcp-app/eval/prompts.csv), four verification levels, the handover, cost measurements, personal reading response and confirmation that the existing staging walkthrough meets the client demo requirements.
+- For Rehearsal complete [client discovery and five acceptance tests](step-21-capstone-mcp-app/CLIENT.md), [Claude routing checks](step-21-capstone-mcp-app/eval/prompts.csv) (ChatGPT ran all 25 with two retries), four verification levels, the handover, cost measurements, personal reading response and confirmation that the existing staging walkthrough meets the client demo requirements.
 - Check every URL, screenshot, video permission and secret scan before tagging an evidence commit. Keep published tags fixed. Use the [submission instructions](SUBMITTING.md) once the evidence is ready.
+
+## Google Form preparation
+
+Keep the [form](https://docs.google.com/forms/d/e/1FAIpQLSeoVfaXBmWp65CA1nau3H-x7MCaXEgme2lLBm_ltddOP1fgSg/viewform) unsubmitted until the evidence is complete and the student approves.
+
+| Field | Draft |
+| --- | --- |
+| Bootcamp | Build and Sell MCP Apps (learn-mcp) |
+| Fork | https://github.com/muhammad1282/learn-mcp |
+| Last pushed tag | Leave blank until a completed step has an actual public tag. Copy the exact tag from GitHub. |
+| Live URL | For Step 21 only, https://learn-mcp-step-21.umar050710.workers.dev/mcp |
+| Defence | Use the student's recorded defence for the selected milestone. The customer demo is a separate recording. |
+| Confirmation | Leave unchecked until the tagged work is complete and verified. |
+
+The [local rollback rehearsal](step-18-deploy-and-test/RELEASE.md#local-search-rollback-rehearsal) passed. The [local billing exercise](step-20-billing-and-distribution/scripts/billing-demo.mjs) blocked calls at 100 and restored access after a simulated signed event raised the limit to 2,500. No hosted Stripe checkout was performed.

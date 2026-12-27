@@ -29,3 +29,9 @@ Status is local. Each step stands alone. The development demo uses synthetic acc
 Before promoting this step, prepare two test-only users on its staging Worker. Create a unique order for Cedar and a different order for River through their own accounts. Do not use the shared sample IDs. Keep both records stable for the release. Store their IDs as the staging environment variables `CEDAR_TEST_ORDER` and `RIVER_TEST_ORDER`. Store short-lived OAuth access tokens for the corresponding staging test users as the environment secrets `STAGING_CEDAR_TOKEN` and `STAGING_RIVER_TOKEN`. Use the minimum sales read scope and the exact staging resource audience. Never commit them.
 
 After the anonymous smoke check, `node scripts/verify-isolation.mjs` reads each order as its owner and as the other company on this step's staging workers.dev origin. Both positive reads must match. Both crossed reads must produce the missing-record tool error. A bad token, wrong origin, timeout, generic service error or missing fixture blocks promotion. Refresh expired test sessions privately before retrying. This narrow live check complements the full local isolation suite and browser checks.
+
+## Local search rollback rehearsal
+
+Run `node scripts/local-rollback.mjs` in this folder with Git history available. The test loads only the earlier search module from 49c945b and switches from old to current, back to old, then reapplies current against the same disposable database. With deliberately unhelpful embeddings, the desk lamp match count was 0, 1, 0, 1. Each phase checked OAuth sign-in, two sales rows and anonymous refusal. A single private draft item survived the reversal, clearing the draft worked and the event list stayed unchanged. The local rehearsal passed.
+
+This does not roll back a Cloudflare Worker or change the database schema. The separate hosted staging environment, promotion and Cloudflare version rollback remain unverified.
