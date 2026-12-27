@@ -20,6 +20,12 @@ Watch order.created, save one order, then open my_alerts and list_recent_events.
 
 The hosted Worker rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. A separate test client completed OAuth with fictional accounts, checked company membership, paged through orders, compared Cedar and River policy answers and read the draft. The shared D1 login tables use the prefix s15_. Each deployment has access to the same D1 binding, so these prefixes provide naming separation only. Cloudflare registered the sales report workflow. The live list_recent_events call returned a rows array.
 
+## [Claude event check](claude.png)
+
+Claude Desktop called list_recent_events once. The order.created event matched the direct Stockroom lookup on order ID SO-ce016ab1-5be1-4a52-b5fc-92a9ddf11065, amount 8 and timestamp 2026-12-26T18:19:49.410Z. Polling retrieved the existing event without adding another order. Native push delivery remains unverified.
+
+The local Step 15 suite passed three isolation controls and rejected field overrides across 34 tools. It simulated queue delivery.
+
 ## [ChatGPT test](chatgpt.png)
 
 This ChatGPT session offered no native event listener. After one fictional USD 8 sale, polling list_recent_events returned order.created with the matching order ID. This verifies polling only. Push delivery remains unverified.
