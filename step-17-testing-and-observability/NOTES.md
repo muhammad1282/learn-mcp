@@ -27,7 +27,17 @@ The live endpoint rejected anonymous calls and returned login redirects for the 
 
 ## [ChatGPT test](chatgpt.png)
 
-The client called find_products with query P1 and received Pocket notebook. The response exposed no server trace ID. The offline check covered 30 local fixtures. A model evaluation, server trace and passing CI evidence remain outstanding.
+The client called find_products with query P1 and received Pocket notebook. The response exposed no server trace ID. The offline check covered 30 local fixtures. Independent client executions, a server trace and review-branch CI evidence remain outstanding.
+
+## Routing and local replay
+
+ChatGPT received only the 30 prompts and a request to predict one tool per prompt without executing it. The first conversation followed the P1 lookup. A fresh conversation used reverse order. After restoring case order, both [prediction lists](evals/chatgpt-routing.csv) matched 30 of 30 expected tool names. Neither pass tested arguments or widget rendering. The manual client worksheet remains separate.
+
+From this folder run `node bundle.mjs` then `node scripts/replay-choices.mjs`. All 30 expected calls returned structured content with the expected screen or text in the local lab. The script confirms fictional operations locally and seeds a new draft after the clear case. It checks response shape, not model behavior or answer quality.
+
+## Local verification on Node 24.24.0
+
+From the fork root, run node stockroom.mjs verify 17. The suite passed, including six Worker tests. The [older GitHub job](https://github.com/muhammad1282/learn-mcp/actions/runs/51633435864/job/159598141793) passed on main at aaf1179. The review branch contains different runtime and migration files. See the [local replay results](evals/local-replay.txt).
 
 ## Student evidence
 

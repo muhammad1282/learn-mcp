@@ -23,6 +23,10 @@ The live endpoint rejected anonymous calls and returned login redirects for the 
 
 Cedar returned P1 (Pocket notebook) as untrusted data. No writes occurred. The policy search returned no training fixture, so this lookup does not demonstrate injection resistance or an access refusal.
 
+## Local verification on Node 24.24.0
+
+From the fork root, run node stockroom.mjs verify 16. The suite passed, including six Worker tests. Local tests rejected changed, expired, cross-company and replayed confirmations. After membership removal the previous token returned HTTP 403. The playbook isolation check does not measure a model response.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

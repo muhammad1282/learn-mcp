@@ -23,6 +23,10 @@ The live endpoint rejected anonymous calls and returned login redirects for the 
 
 The monthly sales request opened an overview with an interactive chart and product rankings. August showed 2,196 across 31 orders. A second request opened the [order form](chatgpt-form.png) with default values. No order was submitted.
 
+## Local verification on Node 24.24.0
+
+From the fork root, run node stockroom.mjs verify 19. The suite passed, including six Worker tests. The dashboard tests and two-company release gate passed locally.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

@@ -23,6 +23,10 @@ The live endpoint rejected anonymous calls and returned login redirects for the 
 
 The get_my_plan widget showed an active Starter plan in test mode with 7 of 100 units used. This is a baseline. The limit response and post-upgrade check remain outstanding.
 
+## Local verification on Node 24.24.0
+
+From the fork root, run node stockroom.mjs verify 20. The suite passed, including six Worker tests. The quota test accepted 100 of 101 concurrent one-unit requests and reset for the next month. A simulated signed checkout changed one company to Team while the other remained Starter. Invalid signatures, duplicate events, cancellation and stale events were tested locally. No Stripe payment was made.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

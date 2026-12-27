@@ -30,6 +30,14 @@ The live endpoint rejected anonymous calls and returned login redirects for the 
 
 The connected client verified Cedar, returned P1 at 8.00 and ranked 2026 sales. The three amounts sum to 24,767 across 1,658 units. This read-only check covers only part of the cross-client plan.
 
+## Additional read checks
+
+[Seven read-only calls](chatgpt-reads.png) returned results. The monthly summary and the previous product ranking both total 24,767. The [worksheet](MANUAL-TEST.md) records observed results only. Unchecked operations and other clients remain open.
+
+## Local verification on Node 24.24.0
+
+From the fork root, run node stockroom.mjs verify 18. The suite passed, including six Worker tests. The local two-company release gate passed with its negative controls. Hosted rollback remains unverified.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
