@@ -96,7 +96,9 @@ export function search(s: Session, add: Register) {
     "Answer questions from the current company handbook. Cite document and line. Abstain when unsupported.",
     { query },
     async (p) => {
-      const v = vector(await io.embed(p.query));
+      // Strip conversational framing only for a short, single-topic policy question.
+      const topic = /^(?:what is|what's) (?:the |your |our )?([a-z-]+) policy[?.!]*$/i.exec(p.query);
+      const v = vector(await io.embed(topic?.[1] ?? p.query));
       const rows = await io.work(
         a,
         async (db) =>
@@ -122,12 +124,24 @@ export function search(s: Session, add: Register) {
     "Find catalog items by purpose or product code. Cite the matching product code.",
     { query },
     async (p) => {
+      // Keep a literal name match available when vectors have not been indexed.
+      const phrase = p.query.toLowerCase()
+        .replace(/^(?:(?:find|show) (?:me )?)?(?:an? |the )?(?:(?:item|product) (?:to |for )?)?/, "")
+        .replace(/\b(?:in the dark|after dark)\b/g, "at night");
       const v = vector(await io.embed(p.query));
       return io.work(a, async (db) => ({
         rows: (
           await db.query(
-            `SELECT product_id,name,description,1-(description_embedding <=> $2::vector) AS similarity FROM products WHERE org_id=$1 AND (product_id=upper($3) OR (description_embedding <=> $2::vector)<0.4) ORDER BY (product_id=upper($3)) DESC, description_embedding <=> $2::vector LIMIT 3`,
-            [a.orgId, v, p.query],
+            `SELECT product_id,name,description,1-(description_embedding <=> $2::vector) AS similarity FROM products
+             WHERE org_id=$1 AND (
+               product_id=upper($3) OR lower(name)=lower($3)
+               OR (length($4::text)>=5 AND
+                   to_tsvector('english', description) @@ plainto_tsquery('english', $4))
+               OR (description_embedding <=> $2::vector)<0.4
+             )
+             ORDER BY (product_id=upper($3)) DESC, (lower(name)=lower($3)) DESC,
+                      description_embedding <=> $2::vector LIMIT 3`,
+            [a.orgId, v, p.query, phrase],
           )
         ).rows,
       }));

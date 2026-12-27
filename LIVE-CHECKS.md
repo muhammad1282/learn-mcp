@@ -38,3 +38,15 @@ Fourteen direct calls returned the expected screen identifier. These observation
 | Monthly total, 2026 products, 2026 customers, all products and 2025 months | chart with 12, 3, 4, 3 and 0 rows |
 | Orders for C2, latest six, P1, default and March 2026 | orders with 8, 6, 8, 8 and 8 rows on the first page. The March page ran from March 31 to March 24. |
 | Open order form | form returned without saving a sale |
+
+## Additional read-only checks
+
+- Step 17 returned the expected screen types for four order lists, three grouped charts and the order form. Catalog, table descriptions, design comparison, city and quarter totals, company membership, settings, member list, draft, events and alerts also responded. The discount query cited handbook line 1. The full refund question returned no passage, while the single word refund retrieved line 2. Two natural-language lamp searches and the exact product name yielded no rows. The code P3 returned Desk lamp.
+- Step 18 showed one available company, two members, USD settings, a form screen and a refund citation to handbook line 2. No settings, orders or memberships were changed.
+- The [repeatable Rehearsal test](step-21-capstone-mcp-app/scripts/verify-coach.mjs) passed the same task in North and checked the expected denial text in South before replaying all 25 cases. The script accepts a private JSON array on standard input in North manager, South manager, North staff order. Each entry has email and password fields. It creates OAuth sessions against the fixed production demo origin. It expects exactly one existing test coach. Never include credentials in the repository.
+
+## Search correction on the review branch
+
+Steps 08–20 have separate copies of the search code. Each now keeps exact product names and English full-text description matches inside the existing company filter, alongside vector matches. The search normalizes common phrases such as “in the dark” to “at night”. For a short question such as “What is the refund policy?” the embedding uses the topic word. The policy threshold stays at 0.6.
+
+Regression tests deliberately return an unrelated embedding for product lookups, check P3 by name and purpose, check the second handbook line for refunds and require no products for an empty request after normalization. Hosted retesting still requires rolling out the corrected build. Do not use the original provisioning scripts to rotate working login secrets during a code-only update.

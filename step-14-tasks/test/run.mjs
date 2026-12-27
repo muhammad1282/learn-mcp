@@ -167,6 +167,19 @@ async function run() {
     }
   }
   console.log(cases.length + " deterministic retrieval cases");
+  // Reproduce a poor embedding match without depending on Workers AI.
+  const savedEmbed = l.io.embed;
+  try {
+    l.io.embed = async text => savedEmbed(text === "refund" ? text : "unrelated");
+    const refund = await ok("search_sales_policy", { query: "What is the refund policy?" });
+    assert.equal(refund.passages[0].line, 2);
+    for (const query of ["desk lamp", "an item to read in the dark"]) {
+      assert.equal((await ok("find_products", { query })).rows[0]?.product_id, "P3");
+    }
+    assert.equal((await ok("find_products", { query: "find me" })).rows.length, 0);
+  } finally {
+    l.io.embed = savedEmbed;
+  }
   assert.equal(
     (await ok("find_products", { query: "write notes" })).rows[0].product_id,
     "P1",

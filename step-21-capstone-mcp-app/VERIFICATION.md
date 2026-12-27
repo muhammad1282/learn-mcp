@@ -56,7 +56,7 @@ The hosted authorization request returned a JSON redirect where the original tes
 
 ## Limits
 
-The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. Host selection accuracy is unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). Production, model behavior, operator costs, backup recovery, full host routing evaluations and client sign-off remain unverified.
+The [25 cases](test/cases.json) specify their tools in advance and exercise the protocol. Host selection accuracy is unknown. Keep observations for each host in [prompts.csv](eval/prompts.csv). [Production tool replay and tenant isolation passed](../LIVE-CHECKS.md). Model behavior, operator costs, backup recovery, full host routing evaluations and client sign-off remain unverified.
 
 ## Rehearsal review on 24 December 2026
 

@@ -19,7 +19,7 @@ See the [live connector recheck](LIVE-CHECKS.md) for the two-company test, pagin
 | `node scripts/check-hosted.mjs` | All 22 endpoints passed the December 27 recheck. Checks include greeting, time, invalid time zone, closed note output schemas, prompt discovery, anonymous denial and login redirects as applicable. This does not exercise private sessions. |
 | `npm run check --prefix step-21-capstone-mcp-app` | Rehearsal passed architecture, build, typecheck, 12 Node tests and 4 Worker tests. |
 
-Step 01 also passed typecheck, four Worker tests and build. Offline evaluations checked 30, 30, 50 and 50 fixtures in Steps 17–20 respectively. These are fixture counts, not client accuracy scores. The bootcamp checker flagged missing evidence and personal entries. It found no secret matches in the graded step files. Review the history separately before publishing final tags.
+Step 01 also passed typecheck, four Worker tests and build. Offline evaluations checked 30, 30, 50 and 50 fixtures in Steps 17–20 respectively. These are fixture counts, not client accuracy scores. The bootcamp checker flagged missing evidence and personal entries. It found no secret matches in the graded step files. A targeted scan of the review history found no matches for common token, private key and database password patterns or private login filenames. Check final changes and images separately before tagging.
 
 Each standalone authenticated exercise pins client metadata. When ChatGPT rotates keys, compare the [published key set](https://chatgpt.com/oauth/jwks.json) with each `src/clients.ts` and the capstone's `src/chatgpt-keys.ts`. Refresh the public keys, rerun tests and verify a fresh sign-in.
 
@@ -35,7 +35,7 @@ Each standalone authenticated exercise pins client metadata. When ChatGPT rotate
 | --- | --- | --- |
 | 01–10 | Both client images and public endpoint checks | Review individual client limitations, especially the Step 10 skill demonstration. |
 | 11–16 | Hosted clients, report approval and event polling | Verify role changes during jobs, native extension support, cancellation, event isolation and security controls against the step checklists. |
-| [17](step-17-testing-and-observability/NOTES.md) | Routing predictions and a client-side lookup trace | Complete individual host evaluations and server trace. [Historical CI](https://github.com/muhammad1282/learn-mcp/actions/runs/51630334342/job/159587771835) predates code changes. |
+| [17](step-17-testing-and-observability/NOTES.md) | Routing predictions and a client-side lookup trace | Release and retest the [search correction](LIVE-CHECKS.md) for Steps 08–20. Complete individual host evaluations and the server trace. [Historical CI](https://github.com/muhammad1282/learn-mcp/actions/runs/51630334342/job/159587771835) predates code changes. |
 | [18](step-18-deploy-and-test/MANUAL-TEST.md) | Three Claude reads and partial ChatGPT checks | Complete the cross-client worksheet and document staging promotion and rollback. |
 | [19](step-19-generative-ui-dashboard/NOTES.md) | Dashboard and order form in both clients | Finish the widget evaluation worksheet. |
 | [20](step-20-billing-and-distribution/NOTES.md) | Starter usage rose from 7 to 8 after a product lookup. Local quota and simulated billing tests passed. | Hosted checkout is disabled. Capture quota refusal and a Stripe test-mode upgrade in both clients. |
