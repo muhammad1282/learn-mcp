@@ -23,6 +23,10 @@ The hosted Worker rejected anonymous calls and returned login redirects for the 
 
 Cedar imported two rows in one request. C1,P1,1 succeeded. Row 2 (C1,P1,-1) failed validation. The final status counted one success and one failure.
 
+## Claude import check
+
+[Claude Desktop](claude.png) started job 6cb47e05-15e5-4861-8d3d-0764b50de083 once and checked its status. A separate get_import_status read confirmed both rows finished. C1,P1,1 succeeded. Row 2 used the same customer and product with quantity -1 and returned "Invalid customer, product or quantity". This checks mixed validation results, not mid-import membership removal.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
