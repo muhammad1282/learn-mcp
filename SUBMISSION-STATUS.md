@@ -35,7 +35,7 @@ Each standalone authenticated exercise pins client metadata. When ChatGPT rotate
 | --- | --- | --- |
 | 01–10 | Both client images and public endpoint checks | Review individual client limitations, especially the Step 10 skill demonstration. |
 | 11–16 | Hosted clients, report approval and event polling | Verify role changes during jobs, native extension support, cancellation, event isolation and security controls against the step checklists. |
-| [17](step-17-testing-and-observability/NOTES.md) | Routing predictions and a client-side lookup trace | Release and retest the [search correction](LIVE-CHECKS.md) for Steps 08–20. Complete individual host evaluations and the server trace. [Historical CI](https://github.com/muhammad1282/learn-mcp/actions/runs/51630334342/job/159587771835) predates code changes. |
+| [17](step-17-testing-and-observability/NOTES.md) | Routing predictions and a client-side lookup trace | [All 13 hosted search rechecks passed](LIVE-CHECKS.md#hosted-search-replay). Complete individual host evaluations and the server trace. [Historical CI](https://github.com/muhammad1282/learn-mcp/actions/runs/51630334342/job/159587771835) predates code changes. |
 | [18](step-18-deploy-and-test/MANUAL-TEST.md) | Three Claude reads and partial ChatGPT checks | Complete the cross-client worksheet and document staging promotion and rollback. |
 | [19](step-19-generative-ui-dashboard/NOTES.md) | Dashboard and order form in both clients | Finish the widget evaluation worksheet. |
 | [20](step-20-billing-and-distribution/NOTES.md) | Starter usage rose from 7 to 8 after a product lookup. Local quota and simulated billing tests passed. | Hosted checkout is disabled. Capture quota refusal and a Stripe test-mode upgrade in both clients. |
@@ -45,7 +45,7 @@ The public check covers Steps 01–20 and both Rehearsal environments. For authe
 
 ## Release verification
 
-The local suites for 05–20 compare the monthly results with [independent sample calculations](step-05-relational-databases/NOTES.md). For 18–20 the release workflow now runs [two-company checks](step-18-deploy-and-test/scripts/verify-isolation.mjs) on staging before promotion. Local OAuth sessions passed both directions of the test and the negative controls. The live gate still requires [staging fixtures](step-18-deploy-and-test/RELEASE.md) and a real release run.
+The local suites for 05–20 compare the monthly results with [independent sample calculations](step-05-relational-databases/NOTES.md). For 18–20 the release workflow now runs [two-company checks](step-18-deploy-and-test/scripts/verify-isolation.mjs) on staging before promotion. Local OAuth sessions passed both directions of the test and the negative controls. The account inventory showed ten D1 databases and no Step 18 staging Worker. The live gate still requires [staging fixtures](step-18-deploy-and-test/RELEASE.md) and a real release run.
 
 ## Final evidence
 

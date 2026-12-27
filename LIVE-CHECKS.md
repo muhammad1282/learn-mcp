@@ -49,4 +49,28 @@ Fourteen direct calls returned the expected screen identifier. These observation
 
 Steps 08–20 have separate copies of the search code. Each now keeps exact product names and English full-text description matches inside the existing company filter, alongside vector matches. The search normalizes common phrases such as “in the dark” to “at night”. For a short question such as “What is the refund policy?” the embedding uses the topic word. The policy threshold stays at 0.6.
 
-Regression tests deliberately return an unrelated embedding for product lookups, check P3 by name and purpose, check the second handbook line for refunds and require no products for an empty request after normalization. Hosted retesting still requires rolling out the corrected build. Do not use the original provisioning scripts to rotate working login secrets during a code-only update.
+Regression tests deliberately return an unrelated embedding for product lookups, check P3 by name and purpose, check the second handbook line for refunds and require no products for an empty request after normalization. All thirteen demo Workers received the update. The live results follow. Do not use the original provisioning scripts to rotate working login secrets during a code-only update.
+
+## Hosted search replay
+
+The existing Workers received the [tested build](https://github.com/muhammad1282/learn-mcp/commit/043f2f97b5e05bcb2818efb5619d5aa4dc20e8b1). Each authenticated connector received two find_products requests and one search_sales_policy request. The table shows the first product code for each search and the first handbook line for “What is the refund policy?”. P3 is the desk lamp. Line 2 covers returns within 14 days with a receipt.
+
+The first Step 17 refund lookup after deployment abstained. Repeating the exact question returned line 2, including on the final check. The cause of the transient miss is unknown. The table shows the final 39 checks. These are direct calls, separate from host routing tests.
+
+| Step | Cloudflare version | desk lamp | an item to read in the dark | Refund line |
+| --- | --- | --- | --- | --- |
+| 08 | 74b9b07b-39fd-4f75-be8f-2d1c14d213b4 | P3 | P3 | 2 |
+| 09 | 1bbf1d15-6b63-4dce-9fdb-ea8af2bf7fa4 | P3 | P3 | 2 |
+| 10 | 9a918cda-a1c5-4e19-9413-daab8352acbf | P3 | P3 | 2 |
+| 11 | fc71fc57-a2d7-4a44-a067-8dab03ef75c8 | P3 | P3 | 2 |
+| 12 | d4985755-f6e7-4a3f-82a0-8c387887aca0 | P3 | P3 | 2 |
+| 13 | 1acff080-78c9-4c4e-beda-69f72269270c | P3 | P3 | 2 |
+| 14 | a85c3644-a8dc-4dad-ab81-3b1c47411e1d | P3 | P3 | 2 |
+| 15 | 45471064-7ae4-48dc-a69e-a43845775b69 | P3 | P3 | 2 |
+| 16 | 41f480e5-35b5-4af6-b082-b4dc3cee305a | P3 | P3 | 2 |
+| 17 | 2f5a6ad2-a348-4587-8ead-68598acdf166 | P3 | P3 | 2 |
+| 18 | 3b9823b6-ffbb-4333-aa6d-259dfb1aad6d | P3 | P3 | 2 |
+| 19 | 7c444692-2c3a-4d97-ab57-594c8c783fee | P3 | P3 | 2 |
+| 20 | 2ae98257-263c-4652-895d-6242197cb3a5 | P3 | P3 | 2 |
+
+After rollout, node scripts/check-hosted.mjs passed all 22 checks including both Rehearsal environments. This checks anonymous denial and login redirects on protected endpoints.
