@@ -19,6 +19,12 @@ Add P1 to a C1 draft twice. View it as Sam, return as Alex and submit. Test 21 q
 
 Authenticated checks with fictional accounts returned separate Cedar, River and Summit order lists and non-overlapping pages. The handbook search returned 8% for Cedar and 3% for River. The workspace resource and order form passed API checks. Tool discovery included update_company_playbook. view_draft returned a draft with an items array.
 
+## Claude draft and quota check
+
+[Claude Desktop](claude.png) retained one P1 across messages. Adding another raised the total from USD 8 to USD 16. The third message submitted fictional order D-935c2252-cb84-4499-b4b4-ea7a925c0b13 once.
+
+The test client cleared the empty draft 20 times. Write 21 returned a 44-second retry delay. [Claude verified the empty draft](claude-limit.png) and tried one clear during the same window. The server refused it with 25 seconds remaining. No retries or further orders were requested.
+
 ## ChatGPT draft and quota check
 
 In the [three-message test](chatgpt.png), Cedar’s draft retained the first P1 item when a second was added. The total rose from USD 8 to USD 16. The fictional order was submitted once.
