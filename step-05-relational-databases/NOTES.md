@@ -9,6 +9,10 @@ This is a technical draft for the student to review. Rewrite the explanation in 
 
 The staging sheet repeats customers and includes comma-separated purchases. The normalized version keeps each product line and its historical selling price. Explain why the number of rows and totals change. Review the four numbered migration files and compare an individual order to its original row.
 
+## Claude verification
+
+[Claude Desktop](claude.png) explained the schema and identified August as the highest revenue month in the fictional 2026 dataset. A separate monthly revenue query confirmed 2,196 across 31 orders and 141 units, ahead of March at 2,193. The dataset does not specify a currency.
+
 ## Run locally
 
 From the fork root, run `node stockroom.mjs start 5` and open [the local console](http://127.0.0.1:4505/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 5` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
