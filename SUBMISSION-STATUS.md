@@ -14,7 +14,7 @@ See the [live connector recheck](LIVE-CHECKS.md) for the two-company test, pagin
 
 | Command from the fork root | Observed result |
 | --- | --- |
-| `node stockroom.mjs verify` | Steps 02–20 passed local checks, tests and builds including 79 Worker tests. The OAuth changes were made during this run. Step 04 was rebuilt and retested separately. |
+| `node stockroom.mjs verify` | Steps 02–20 passed local checks, tests and builds including 88 Worker tests. Search changed during this run. Steps 08–12 separately passed the updated local regression tests and Steps 08–11 passed a separate TypeScript recheck. |
 | `node --test scripts/stockroom-clients.test.mjs` | All 51 cases across Steps 04–20 passed after the change. Valid Claude and ChatGPT requests reached login. Unlisted clients and incorrect callbacks were denied. |
 | `node scripts/check-hosted.mjs` | All 22 endpoints passed the December 27 recheck. Checks include greeting, time, invalid time zone, closed note output schemas, prompt discovery, anonymous denial and login redirects as applicable. This does not exercise private sessions. |
 | `npm run check --prefix step-21-capstone-mcp-app` | Rehearsal passed architecture, build, typecheck, 12 Node tests and 4 Worker tests. |
