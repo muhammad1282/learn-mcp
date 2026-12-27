@@ -19,6 +19,10 @@ Start a 2026 report. Refresh until waiting. Approve as a company admin and check
 
 The hosted Worker rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. A separate test client completed OAuth with fictional accounts, checked company membership, paged through orders, compared Cedar and River policy answers and read the draft. The shared D1 login tables use the prefix s13_. Each deployment has access to the same D1 binding, so these prefixes provide naming separation only. Cloudflare registered the sales report workflow.
 
+## [ChatGPT test](chatgpt.png)
+
+The 2026 Cedar workflow queued, waited at 85% and reached 100% after approval. The [published report](chatgpt-report.png) and the status history share the same report ID. Total sales were USD 24,767.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

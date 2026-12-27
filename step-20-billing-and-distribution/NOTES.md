@@ -19,6 +19,10 @@ Open Plan. Check usage after calling a tool. Review the simulated upgrade and ru
 
 The live endpoint rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. Login tables use the s20_ prefix on a shared D1 binding. Prefixes separate names only. The hosted get_my_plan call returned the starter plan. The deployment uses STOCKROOM_BILLING=disabled. Checkout and signed webhook delivery still need a Stripe test account. To enable test billing, unset STOCKROOM_BILLING, configure PRICE_MAP for the test plans, supply STRIPE_KEY and STRIPE_WEBHOOK through Worker secrets, and redeploy. Use the /stripe webhook path. Keep all secret values out of Git.
 
+## [ChatGPT test](chatgpt.png)
+
+The get_my_plan widget showed an active Starter plan in test mode with 7 of 100 units used. This is a baseline. The limit response and post-upgrade check remain outstanding.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.

@@ -19,6 +19,10 @@ Try a different company’s order and a changed confirmation. Save harmless inst
 
 The live endpoint rejected anonymous calls and returned login redirects for the Claude and ChatGPT client IDs. Login tables use the s16_ prefix on a shared D1 binding. Prefixes separate names only. An independent MCP client checked the member and admin permissions, separate company order lists, pagination, handbook search, workspace resource, order form and draft read.
 
+## [ChatGPT test](chatgpt.png)
+
+Cedar returned P1 (Pocket notebook) as untrusted data. No writes occurred. The policy search returned no training fixture, so this lookup does not demonstrate injection resistance or an access refusal.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
