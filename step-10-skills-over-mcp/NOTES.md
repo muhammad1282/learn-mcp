@@ -16,6 +16,10 @@ From the fork root, run `node stockroom.mjs start 10` and open [the local consol
 
 Ask the client for a monthly sales review following the company playbook. Change a target as Alex and compare River.
 
+## Claude client support
+
+[Claude Desktop](claude.png) reported that it could not load the monthly-sales-review or company-playbook SKILL.md resources in this session. The live sales and company settings tools returned USD 2,196 across 31 August 2026 orders and a USD 5,000 threshold. The USD 2,804 gap compares revenue with that setting. No playbook target was available, and neither skill was verified as running.
+
 ## ChatGPT client support
 
 The [August 2026 review](chatgpt.png) reported that neither monthly-sales-review nor company-playbook was available as a SKILL.md file in this session. ChatGPT used the live sales and settings tools instead. Cedar revenue was USD 2,196, or 43.92% of the USD 5,000 settings threshold. The difference was USD 2,804. The playbook target was unavailable, so the threshold comparison does not establish that the company playbook ran.
