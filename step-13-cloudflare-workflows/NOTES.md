@@ -23,6 +23,10 @@ The hosted Worker rejected anonymous calls and returned login redirects for the 
 
 The 2026 Cedar workflow queued, waited at 85% and reached 100% after approval. The [published report](chatgpt-report.png) and the status history share the same report ID. Total sales were USD 24,767.
 
+## Claude workflow check
+
+The [Claude timeline](claude.png) tracks the Cedar 2026 report. The [two widget states](claude-report.png) show the same run waiting for approval and then published. Stockroom independently returned published at 100% for run b61e490f-88f1-40b0-a44a-42da98b17257. This run did not test a role demotion during approval.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
