@@ -25,6 +25,10 @@ Only use fictional data. Visitors share the public practice namespace. Any visit
 
 Connect using the URL above. To repeat deployment, use `npm ci` here. Set `KV_ID` for this step alone and `APP_ORIGIN` to the HTTPS origin without `/mcp`. Run `npm run deploy` after checking the target.
 
+## [Claude Desktop test](claude.png)
+
+Claude created Cedar demo, listed the notes and retrieved the matching body with get_note. The note contained the requested three blue notebooks. There was no separate search tool.
+
 ## Student evidence
 
 - [ ] Review the [complete step checklist](README.md#submission-checklist), repeat the tests and write down what actually happened.
