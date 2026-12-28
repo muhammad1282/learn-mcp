@@ -35,3 +35,7 @@ After the anonymous smoke check, `node scripts/verify-isolation.mjs` reads each 
 Run `node scripts/local-rollback.mjs` in this folder with Git history available. The test loads only the earlier search module from 49c945b and switches from old to current, back to old, then reapplies current against the same disposable database. With deliberately unhelpful embeddings, the desk lamp match count was 0, 1, 0, 1. Each phase checked OAuth sign-in, two sales rows and anonymous refusal. A single private draft item survived the reversal, clearing the draft worked and the event list stayed unchanged. The local rehearsal passed.
 
 This does not roll back a Cloudflare Worker or change the database schema. The separate hosted staging environment, promotion and Cloudflare version rollback remain unverified.
+
+## December 28 staging preflight
+
+The Cloudflare inventory returned ten D1 databases and no matching Step 18 staging Worker. Both staging health and MCP returned 404. The [free D1 limit](https://developers.cloudflare.com/d1/platform/limits/) is ten. Keep staging isolated. No production bindings were repurposed. Rerunning `node scripts/local-rollback.mjs` passed the search reversal, reapplication, OAuth, order, draft and event assertions. Hosted rollback remains pending.

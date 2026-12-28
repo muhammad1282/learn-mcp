@@ -9,10 +9,10 @@ Run every row against the same version in a disposable company. Fill in pass, fa
 | compare_designs | Explain duplicated cities and missing items in the original spreadsheet versus normalized order lines. | | | [365 spreadsheet rows vs 375 normalized](chatgpt-reads.png) |
 | list_catalog | Get product and customer codes to use in an order form. | | [P1 at 8.00](claude.png) | [P1 price 8.00](chatgpt.png) |
 | list_orders | Show an orders table. Filter by date, customer or product. Pass next as cursor for the following page. | | | [Two orders and a cursor](chatgpt-reads.png) |
-| get_order | Read a single order and its line prices by exact order number. | | | |
+| get_order | Read a single order and its line prices by exact order number. | | | Pass. SO-1364 showed P2, five units at USD 12, total USD 60. [Read check](#chatgpt-web-read-check) |
 | get_sales_summary | Show a chart with total sales by month, product or customer, with an optional year. | | | [12 months, total 24,767](chatgpt-reads.png) |
 | create_order | Record a new sale with a customer code and distinct products. Confirm quantities before submitting. Current prices are copied. | | | |
-| open_order_form | Open an interactive form so the user can review products and quantities before saving an order. | | | |
+| open_order_form | Open an interactive form so the user can review products and quantities before saving an order. | | | ChatGPT reported three products and four customers. Saving and interactive controls untested. [Read check](#chatgpt-web-read-check) |
 | list_my_companies | Show companies you belong to. Reconnect to choose a different company. | | [Cedar admin](claude.png) | [Cedar admin verified](chatgpt.png) |
 | get_company_settings | Show currency, fiscal year start and sales threshold for this company. | | | [USD and January start](chatgpt-reads.png) |
 | update_company_settings | Admin only. Set display currency, fiscal start month and monthly sales alert amount. No currency conversion. | | | |
@@ -37,7 +37,7 @@ Run every row against the same version in a disposable company. Fill in pass, fa
 | cancel_report | Terminate your outstanding report task by run ID. | | | |
 | list_recent_events | Show recent company orders and threshold alerts. Check the sales dashboard before starting any report. | | | [One order.created event](chatgpt-reads.png) |
 | watch_sales | Subscribe or unsubscribe to in-app alerts for this company. No webhooks. | | | |
-| my_alerts | Read alerts delivered to your personal subscriptions. | | | |
+| my_alerts | Read alerts delivered to your personal subscriptions. | | | Pass. Zero alerts returned. [Read check](#chatgpt-web-read-check) |
 | OAuth | A fresh sign-in and explicit consent choose the right company. Revoke and retry. | | | |
 | Private data | Cedar sale IDs and drafts are absent in River. Staff cannot approve. | | | |
 | UI | Sort and filter a table, choose a bar and open its orders, review a form and refresh a report. | | | |
@@ -48,3 +48,11 @@ Run every row against the same version in a disposable company. Fill in pass, fa
 Screenshots are still needed. Keep cropped proof from the actual clients in this directory. Never capture the sign-in secret or token.
 
 See the [direct connector checks](../LIVE-CHECKS.md) for order details, pagination, totals and alerts. The manual cells require independent client observations.
+
+## ChatGPT web read check
+
+28 December 2026, production practice account, Cedar. Two grouped read requests with Stockroom Step 18 selected. These observations do not count toward the fresh-chat routing scores.
+
+The first response described five normalized tables with organization keys and compared 365 spreadsheet rows (24,499 USD) with 376 normalized rows (24,775 USD). It reported one company, two members, January fiscal start and a USD 5,000 threshold. The catalog had three products and four customers. The reading query returned P3 and the refund query cited the handbook rule of 14 days with a receipt. Twelve monthly totals covered 369 orders. The newest five included future-dated training records.
+
+The follow-up showed SO-1364 in the order history. Five units at 12 USD agree with the 60 USD total from the first call. ChatGPT reported one order-created event for 8 USD, no alerts and an empty draft. The order form was requested without submission. Draft version and the form interaction still need confirmation.

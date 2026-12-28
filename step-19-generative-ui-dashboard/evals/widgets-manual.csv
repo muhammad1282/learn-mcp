@@ -1,5 +1,5 @@
 case,prompt,tool,expected,claude_web_first,claude_web_final,claude_desktop_first,claude_desktop_final,chatgpt_first,chatgpt_final,notes
-widgets-1,"Give me the 2026 executive dashboard.",sales_dashboard,dashboard,,,,,,,
+widgets-1,"Give me the 2026 executive dashboard.",sales_dashboard,dashboard,,,,,sales_dashboard,sales_dashboard,2026-12-28 ChatGPT web round 1. Fresh chat with Step 19 selected. Source reported by host. year=2026. Dashboard with 369 orders and USD 24775. Product totals 13575 + 6816 + 4384 agree. No retry. Round 2 pending.
 widgets-2,"How is the business doing overall in 2026?",sales_dashboard,dashboard,,,,,,,
 widgets-3,"Put revenue, order counts and our product ranking together.",sales_dashboard,dashboard,,,,,,,
 widgets-4,"Show AOV and sales in the same view.",sales_dashboard,dashboard,,,,,,,
