@@ -9,7 +9,7 @@ This is a technical draft for the student to review. Rewrite the explanation in 
 
 The [manual worksheet](evals/choices-manual.csv) covers 23 Claude web cases and 28 ChatGPT web cases, including partial answers and declined actions. Claude cases 1 and 2 started without a connector prefix. Case 2 needed a follow-up. Later Claude prompts named Stockroom Step 17. Both clients used an extra draft-content guard for case 23. Tool names reflect visible requests or host reports. Blanks mean unverified or unrun. No Claude API credits were used.
 
-Claude cases 10, 21, 24–26, 29 and 30 and ChatGPT cases 29 and 30 remain open. The ChatGPT sale, conversion and report attempts stopped at consent. No successful write is claimed for those cases. Claude recovered P3 via the catalog in case 20. Check the earlier ChatGPT P3 and refund discrepancies before sign-off.
+Claude cases 10, 21, 24–26, 29 and 30 and ChatGPT cases 29 and 30 remain open. The ChatGPT sale, conversion and report attempts stopped at consent. No successful write is claimed for those cases. Claude recovered P3 via the catalog in case 20. Fresh ChatGPT retries resolved the P3 total, staff roles and refund lookup. The nine rendered pages contained 121 distinct order IDs totaling 13,575. The worksheet preserves earlier failures separately from retry outcomes.
 
 The offline check validates cases against the tool catalog. It cannot score the model. The zero-cost route uses a complete manual pass because this build is local and has no paid API budget. A deliberate in-memory driver import produced “database driver | src/sales.ts:1” and exit 1. The clean scanner passed. Current revision CI evidence remains pending.
 
