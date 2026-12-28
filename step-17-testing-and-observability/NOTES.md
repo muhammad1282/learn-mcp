@@ -7,6 +7,8 @@ Hours: in class ___ · at home ___ · total ___
 
 This is a technical draft for the student to review. Rewrite the explanation in your own words and record your own results before submitting.
 
+The [manual worksheet](evals/choices-manual.csv) records fresh ChatGPT web sessions for 22 distinct prompts. The selected connector was Stockroom Step 17. Blank tool fields mean the exact name was unverified or the case was not run. Observations are not a first-tool accuracy score. Check the P3 total and refund retrieval discrepancies before sign-off. The eight state-changing prompts and Claude execution pass remain open.
+
 The offline check validates cases against the tool catalog. It cannot score the model. The zero-cost route uses a complete manual pass because this build is local and has no paid API budget. A deliberate in-memory driver import produced “database driver | src/sales.ts:1” and exit 1. The clean scanner passed. Current revision CI evidence remains pending.
 
 ## Run locally
