@@ -2,6 +2,8 @@
 
 **Hold submission.** The grading-review branch contains 42 distinct primary PNG files across Steps 01–21. The [inventory](EVIDENCE-INVENTORY.md) checks file headers, dimensions and duplicate content. Review each image against its step checklist before tagging. No completion tags were created during this review.
 
+The December 28 [Rehearsal operator check](step-21-capstone-mcp-app/verification/operator-check.md) matched ten expected phrase counts. The [pilot estimates](step-21-capstone-mcp-app/CLIENT.md#price-for-one-pilot-company) are conditional on free capacity. The [Step 18 lab](step-18-deploy-and-test/RELEASE.md#hosted-search-rollback-lab) demonstrated a hosted component rollback. Full isolated staging is still pending.
+
 ## Submission decision
 
 1. Complete [readiness](step-00-readiness-check/NOTES.md), enter actual hours and write the three personal reflections for each step. Review the technical drafts in 02–20.

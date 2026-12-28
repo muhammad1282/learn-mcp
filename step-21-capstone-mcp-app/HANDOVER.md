@@ -2,6 +2,8 @@
 
 Use [staging](https://learn-mcp-step-21-staging.umar050710.workers.dev/mcp) for training. Connect from the client's MCP settings and sign in with the assigned demo account. A browser visit alone should report missing authorization. Never put passwords in a chat or recording.
 
+Read the [worked examples](verification/operator-check.md) before scoring a reply. A booking promise can pass both phrase rules even when no appointment exists.
+
 ## First review
 
 1. Ask the service operator to provision a company and assign an administrator and a staff user using the [deployment checklist](DEPLOY.md). Keep the runtime database role restricted. Confirm company and role before entering information. If another company appears, stop and report the time and environment privately.

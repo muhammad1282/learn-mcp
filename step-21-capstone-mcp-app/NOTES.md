@@ -64,6 +64,10 @@ Proposed pilot fee of USD 49 per company per month for one assisted review of up
 
 See the [operator handover and independent policy check](HANDOVER.md).
 
+The [pilot cost model](CLIENT.md#price-for-one-pilot-company) budgets 50 reply checks per company including the rerun. Estimated incremental Cloudflare and Neon costs are USD 0 each within the free allowances. At USD 15 per operator hour the USD 49 fee leaves USD 44 for a 20-minute review or USD 19 for two hours, before other expenses. These estimates still need a month of provider readings.
+
+[Live operator check](verification/operator-check.md) includes three counterexamples for the manager demonstration. Ask whether the assistant has a verified appointment before trusting a clean result.
+
 ## Remaining evidence
 
 Retain the six staging images above. [Known-record isolation passed in production](../LIVE-CHECKS.md). Add monthly measurements, host evaluation results, client acceptance and a separate defence link. Complete the assigned reading and add your own service choice, customer and price per result. Finish with your three personal reflection lines.

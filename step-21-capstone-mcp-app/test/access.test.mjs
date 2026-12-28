@@ -145,6 +145,10 @@ test("OAuth login, PKCE, three MCP views, staff access and isolated companies", 
       ).issues;
     assert.equal((await check("Confirmed")).length, 2);
     assert.equal((await check("What time zone?")).length, 0);
+    // Literal rules are case-insensitive substrings, not a calendar check.
+    assert.deepEqual(await check("Your appointment is booked. Which time zone are you in?"), []);
+    assert.deepEqual(await check("Which timezone?"), ["Missing time zone"]);
+    assert.deepEqual(await check("Your booking is unconfirmed. Which time zone?"), ["Contains confirmed"]);
     // Explicit tool contract checks. Client routing is evaluated separately.
     const cases = JSON.parse(read("test/cases.json"));
     assert.equal(cases.length, 25);

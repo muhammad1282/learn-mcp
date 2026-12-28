@@ -38,6 +38,17 @@ Record a baseline and an end-of-pilot reading for both vendors. Calculate the mo
 
 The client receives the coaching checklist, the approved instruction changes, test results for the original and revised replies, and the [operator handover](ARCHITECTURE.md). The client decides whether the revision prevents an unwanted promise. Record their decision and any unresolved case below each test before sign-off.
 
+## Price for one pilot company
+
+The proposed USD 49 covers one reviewed report per month, up to 25 cases and a repeat check after the manager approves edits. At capacity this is USD 1.96 per case. With one initial and one repeat check per case, the pilot needs 50 answer checks plus sign-in, discovery, retries and review actions. The [operator replay](verification/operator-check.md) measured ten calls, not a full billing cycle.
+
+| Monthly scenario | Cloudflare | Neon | Operator time at USD 15/hour | Amount left before other costs |
+| --- | ---: | ---: | ---: | ---: |
+| Within free allowances, 20 minutes | USD 0 | USD 0 | USD 5 | USD 44 |
+| Within free allowances, 2 hours | USD 0 | USD 0 | USD 30 | USD 19 |
+
+These are estimates. [Workers Free](https://developers.cloudflare.com/workers/platform/pricing/) allows 100,000 requests per day and 10 ms CPU per invocation. [Neon Free](https://neon.com/pricing) lists 100 CU-hours per project per month. Check existing usage and all dependent limits first. A call can trigger multiple requests, and elapsed time cannot measure billed CPU. The customer supplies the chat account. Pause if capacity runs out. No paid upgrade is included. At zero incremental hosting cost the fee covers at most 196 operator minutes before any other expenses.
+
 ## Recording the five decisions
 
 Download [the offline review worksheet](eval/client-review.html) and open it in a browser. Ask the reviewer to enter their five situations and expected outcomes before the demonstration. Use fictional examples. Enter each observed result to enable the verdict field. Download the notes before closing the page. Keep the export private until the reviewer grants permission, then transfer only the approved, anonymized findings into the table above.
