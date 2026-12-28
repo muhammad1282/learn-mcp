@@ -12,7 +12,7 @@ See the [live connector recheck](LIVE-CHECKS.md) for the two-company test, pagin
 
 ## December 28 recheck
 
-All 22 public endpoint checks, 51 Stockroom client validation cases and 16 Rehearsal tests passed. Rehearsal also passed architecture, build and type checks. All 42 primary screenshots decoded with Pillow and had distinct SHA-256 hashes. These tests do not establish screenshot relevance or replace host evaluations. Claude Desktop stopped at the approval prompt for case 13. Verify its rendered result before starting case 14.
+All 22 public endpoint checks, 51 Stockroom client validation cases and 16 Rehearsal tests passed. Rehearsal also passed architecture, build and type checks. All 42 primary screenshots decoded with Pillow and had distinct SHA-256 hashes. These tests do not establish screenshot relevance or replace host evaluations. Claude Desktop displayed the team reply form in case 13. Cases 14 to 16 requested the expected tools and paused for approval. The initial attempt at case 17 hit the concurrent response limit and was not scored.
 
 ## Repeatable checks
 
@@ -54,7 +54,7 @@ The local suites for 05–20 compare the monthly results with [independent sampl
 ## Final evidence
 
 - Record a defence in your own voice for 04, 08, 10, 15, 18 and 21. Explain a real change and trace the request in your code. The first five allow up to five minutes each and the capstone allows up to ten.
-- For Rehearsal complete [client discovery and five acceptance tests](step-21-capstone-mcp-app/CLIENT.md), [Claude routing checks](step-21-capstone-mcp-app/eval/prompts.csv) (Desktop matched 11 of 13 first requests, with 14–25 and Claude web pending. ChatGPT ran all 25 with two retries.), four verification levels, the handover, cost measurements, personal reading response and confirmation that the existing staging walkthrough meets the client demo requirements.
+- For Rehearsal complete [client discovery and five acceptance tests](step-21-capstone-mcp-app/CLIENT.md), [Claude routing checks](step-21-capstone-mcp-app/eval/prompts.csv) (Desktop matched 14 of 16 first requests, with 17–25 and Claude web pending. ChatGPT ran all 25 with two retries.), four verification levels, the handover, cost measurements, personal reading response and confirmation that the existing staging walkthrough meets the client demo requirements.
 - Check every URL, screenshot, video permission and secret scan before tagging an evidence commit. Keep published tags fixed. Use the [submission instructions](SUBMITTING.md) once the evidence is ready.
 
 ## Google Form preparation
