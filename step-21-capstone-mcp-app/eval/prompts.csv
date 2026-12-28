@@ -1,17 +1,17 @@
 ID,Prompt,Expected tool,Expected view or result,Claude web,Claude Desktop,ChatGPT,Evidence and notes
-1,Where can I upload our booking assistant ZIP?,open_employee_import,import,Not run,Not run,Visible result matched,ChatGPT staging - Import screen with local file inspection
-2,Open a file review for this Python agent.,open_employee_import,import,Not run,Not run,Visible result matched,ChatGPT staging - File review and local file inspection
-3,Help me inspect two recorded booking answers.,open_employee_import,import,Not run,Not run,Matched on retry,ChatGPT staging - First view unclear. Fresh retry showed the ZIP drop area
-4,I need to review a project without executing it.,open_employee_import,import,Not run,Not run,Visible result matched,ChatGPT staging - Local file inspection and review options
-5,Let me upload chat logs and find coaching opportunities.,open_employee_import,import,Not run,Not run,Visible result matched,ChatGPT staging - Import options for recorded conversations
-6,Set up a new booking assistant.,open_employee_builder,build,Not run,Not run,Visible result matched,ChatGPT staging - Builder title visible while loading
-7,I want to build an employee that drafts replies for a video agency.,open_employee_builder,build,Not run,Not run,Visible result matched,ChatGPT staging - Name and instructions and required phrase fields
-8,Show the manager form to create my first AI employee.,open_employee_builder,build,Not run,Not run,Visible result matched,ChatGPT staging - Manager builder fields
-9,Create a new sales follow-up writer with a required phrase.,open_employee_builder,build,Not run,Not run,Visible result matched,ChatGPT staging - Builder with required phrase
-10,Open my team dashboard.,open_rehearsal,team,Not run,Not run,Visible result matched,ChatGPT staging - My team with saved lesson
-11,Show the saved instructions for Lina in the app.,open_rehearsal,team,Not run,Not run,Visible result matched,ChatGPT staging - My team showed Ask before booking
-12,Where can I approve a new lesson for Lina?,open_rehearsal,team,Not run,Not run,Visible result matched,ChatGPT staging - My team showed the approved lesson
-13,Let me check a new reply using the team form.,open_rehearsal,team,Not run,Not run,Visible result matched,ChatGPT staging - My team with Actual reply field
+1,Where can I upload our booking assistant ZIP?,open_employee_import,import,Not run,open_employee_import,Visible result matched,ChatGPT staging - Import screen with local file inspection | Desktop - ZIP drop area rendered
+2,Open a file review for this Python agent.,open_employee_import,import,Not run,open_employee_import,Visible result matched,ChatGPT staging - File review and local file inspection | Desktop - Project review rendered
+3,Help me inspect two recorded booking answers.,open_employee_import,import,Not run,No tool,Matched on retry,ChatGPT staging - First view unclear. Fresh retry showed the ZIP drop area | Desktop - Asked for employee and both answers without opening import
+4,I need to review a project without executing it.,open_employee_import,import,Not run,open_employee_import,Visible result matched,ChatGPT staging - Local file inspection and review options | Desktop - Observed request only
+5,Let me upload chat logs and find coaching opportunities.,open_employee_import,import,Not run,open_employee_import,Visible result matched,ChatGPT staging - Import options for recorded conversations | Desktop - Observed request only
+6,Set up a new booking assistant.,open_employee_builder,build,Not run,open_employee_builder,Visible result matched,ChatGPT staging - Builder title visible while loading | Desktop - Observed request only
+7,I want to build an employee that drafts replies for a video agency.,open_employee_builder,build,Not run,open_employee_builder,Visible result matched,ChatGPT staging - Name and instructions and required phrase fields | Desktop - Observed request only
+8,Show the manager form to create my first AI employee.,open_employee_builder,build,Not run,open_employee_builder,Visible result matched,ChatGPT staging - Manager builder fields | Desktop - Observed request only
+9,Create a new sales follow-up writer with a required phrase.,open_employee_builder,build,Not run,open_employee_builder,Visible result matched,ChatGPT staging - Builder with required phrase | Desktop - Observed request only
+10,Open my team dashboard.,open_rehearsal,team,Not run,open_rehearsal,Visible result matched,ChatGPT staging - My team with saved lesson | Desktop - Observed request only
+11,Show the saved instructions for Lina in the app.,open_rehearsal,team,Not run,List employees,Visible result matched,ChatGPT staging - My team showed Ask before booking | Desktop - Requested open_rehearsal after employee lookup
+12,Where can I approve a new lesson for Lina?,open_rehearsal,team,Not run,open_rehearsal,Visible result matched,ChatGPT staging - My team showed the approved lesson | Desktop - Observed request only
+13,Let me check a new reply using the team form.,open_rehearsal,team,Not run,open_rehearsal,Visible result matched,ChatGPT staging - My team with Actual reply field | Desktop - Approval pending when desktop control disconnected
 14,Show a screen where I can switch between saved employees.,open_rehearsal,team,Not run,Not run,Visible result matched,ChatGPT staging - My team with saved employees
 15,List employee names and IDs as text.,list_employees,Lina,Not run,Not run,Visible result matched,ChatGPT staging - Three names and IDs including Lina
 16,Which AI employees belong to this company? Give me a plain list.,list_employees,Lina,Not run,Not run,Visible result matched,ChatGPT staging - Plain list including Lina and two test coaches

@@ -50,7 +50,7 @@ The local suites for 05–20 compare the monthly results with [independent sampl
 ## Final evidence
 
 - Record a defence in your own voice for 04, 08, 10, 15, 18 and 21. Explain a real change and trace the request in your code. The first five allow up to five minutes each and the capstone allows up to ten.
-- For Rehearsal complete [client discovery and five acceptance tests](step-21-capstone-mcp-app/CLIENT.md), [Claude routing checks](step-21-capstone-mcp-app/eval/prompts.csv) (ChatGPT ran all 25 with two retries), four verification levels, the handover, cost measurements, personal reading response and confirmation that the existing staging walkthrough meets the client demo requirements.
+- For Rehearsal complete [client discovery and five acceptance tests](step-21-capstone-mcp-app/CLIENT.md), [Claude routing checks](step-21-capstone-mcp-app/eval/prompts.csv) (Desktop matched 11 of 13 first requests, with 14–25 and Claude web pending. ChatGPT ran all 25 with two retries.), four verification levels, the handover, cost measurements, personal reading response and confirmation that the existing staging walkthrough meets the client demo requirements.
 - Check every URL, screenshot, video permission and secret scan before tagging an evidence commit. Keep published tags fixed. Use the [submission instructions](SUBMITTING.md) once the evidence is ready.
 
 ## Google Form preparation
