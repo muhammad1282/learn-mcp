@@ -1,4 +1,4 @@
-# Part I review · 27 December 2026
+# Part I review · 28 December 2026
 
 **Hold submission.** The grading-review branch contains 42 distinct primary PNG files across Steps 01–21. The [inventory](EVIDENCE-INVENTORY.md) checks file headers, dimensions and duplicate content. Review each image against its step checklist before tagging. No completion tags were created during this review.
 
@@ -10,13 +10,17 @@
 
 See the [live connector recheck](LIVE-CHECKS.md) for the two-company test, pagination and order detail checks.
 
+## December 28 recheck
+
+All 22 public endpoint checks, 51 Stockroom client validation cases and 16 Rehearsal tests passed. Rehearsal also passed architecture, build and type checks. All 42 primary screenshots decoded with Pillow and had distinct SHA-256 hashes. These tests do not establish screenshot relevance or replace host evaluations. Claude Desktop stopped at the approval prompt for case 13. Verify its rendered result before starting case 14.
+
 ## Repeatable checks
 
 | Command from the fork root | Observed result |
 | --- | --- |
 | `node stockroom.mjs verify` | Steps 02–20 passed local checks, tests and builds including 88 Worker tests. Search changed during this run. Steps 08–12 separately passed the updated local regression tests and Steps 08–11 passed a separate TypeScript recheck. |
 | `node --test scripts/stockroom-clients.test.mjs` | All 51 cases across Steps 04–20 passed after the change. Valid Claude and ChatGPT requests reached login. Unlisted clients and incorrect callbacks were denied. |
-| `node scripts/check-hosted.mjs` | All 22 endpoints passed the December 27 recheck. Checks include greeting, time, invalid time zone, closed note output schemas, prompt discovery, anonymous denial and login redirects as applicable. This does not exercise private sessions. |
+| `node scripts/check-hosted.mjs` | All 22 endpoints passed the December 28 recheck. Checks include greeting, time, invalid time zone, closed note output schemas, prompt discovery, anonymous denial and login redirects as applicable. This does not exercise private sessions. |
 | `npm run check --prefix step-21-capstone-mcp-app` | Rehearsal passed architecture, build, typecheck, 12 Node tests and 4 Worker tests. |
 
 Step 01 also passed typecheck, four Worker tests and build. Offline evaluations checked 30, 30, 50 and 50 fixtures in Steps 17–20 respectively. These are fixture counts, not client accuracy scores. The bootcamp checker flagged missing evidence and personal entries. It found no secret matches in the graded step files. A targeted scan of the review history found no matches for common token, private key and database password patterns or private login filenames. Check final changes and images separately before tagging.
