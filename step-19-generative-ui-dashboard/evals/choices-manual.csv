@@ -1,6 +1,6 @@
 case,prompt,tool,expected,claude_web_first,claude_web_final,claude_desktop_first,claude_desktop_final,chatgpt_first,chatgpt_final,notes
 choices-1,"Show the last five sales.",list_orders,orders,,,,,list_orders,list_orders,2026-12-28 ChatGPT web round 1. Fresh chat with Step 19 selected. Source reported by host. limit=5. Orders table SO-1364 through SO-1360. Amounts 60 + 32 + 75 + 24 + 20 = 211. Three future-dated fixtures. No retry. Round 2 pending.
-choices-2,"List sales from January 2026.",list_orders,orders,,,,,,,
+choices-2,"List sales from January 2026.",list_orders,orders,,,,,list_orders,list_orders,2026-12-28 Fresh ChatGPT web chat. Both January pages and 31 rows. Wrong heading 2137 contradicts table total 2037. Raw parameters hidden.
 choices-3,"Find purchases for C1.",list_orders,orders,,,,,,,
 choices-4,"Give me every order containing P3.",list_orders,orders,,,,,,,
 choices-5,"Show my customer list and current prices.",list_catalog,text,,,,,,,

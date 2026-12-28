@@ -132,6 +132,19 @@ async function run() {
   );
   const page = await ok("list_orders", { limit: 2 }),
     next = await ok("list_orders", { cursor: page.next, limit: 2 });
+  const month = { from: "2026-01-01", to: "2026-01-31", limit: 25 };
+  const jan = await ok("list_orders", month);
+  const rest = await ok("list_orders", { ...month, cursor: jan.next });
+  const orders = [...jan.rows, ...rest.rows];
+  assert.equal(rest.next, null);
+  assert.equal(new Set(orders.map(r => r.id)).size, jan.matchingCount);
+  assert.equal(jan.matchingCount, rest.matchingCount);
+  assert.equal(jan.matchingAmount, rest.matchingAmount);
+  assert.equal(Number(jan.matchingAmount), orders.reduce((sum, r) => sum + Number(r.amount), 0));
+  assert.ok(orders.every(r => !("matched" in r || "total" in r)));
+  const empty = await ok("list_orders", { from: "2099-01-01", to: "2099-01-02" });
+  assert.equal(empty.matchingCount, 0);
+  assert.equal(empty.matchingAmount, "0");
   assert.ok(next.rows.every((r) => !page.rows.some((x) => x.id === r.id)));
   await denied("create_order", { customer: "C1", items: [] });
   await denied("get_order", { id: sale.id }, river);

@@ -180,7 +180,7 @@ export function sales(s: Session, add: Register) {
   );
   add(
     "list_orders",
-    "Show an orders table. Filter by date, customer or product. Pass next as cursor for the following page.",
+    "Show an orders table. Filter by date, customer or product. Pass next as cursor for the following page. For totals across all filtered orders use matchingAmount and matchingCount once, never sum page totals or infer totals from a limited page.",
     {
       from: z.iso.date().optional(),
       to: z.iso.date().optional(),
@@ -202,12 +202,15 @@ export function sales(s: Session, add: Register) {
         const [d, k] = p.cursor?.split("|") ?? [];
         const rows = (
           await db.query(
-            `SELECT o.order_id AS id,o.sold::text AS date,c.name AS customer,sum(i.quantity*i.unit_price)::float AS amount
+            `WITH filtered AS (SELECT o.order_id AS id,o.sold,c.name AS customer,sum(i.quantity*i.unit_price) AS amount
  FROM orders o JOIN order_items i USING(org_id,order_id) JOIN customers c USING(org_id,customer_id)
  WHERE o.org_id=$1 AND ($2::date IS NULL OR o.sold >=$2) AND ($3::date IS NULL OR o.sold <=$3)
  AND ($4::text IS NULL OR o.customer_id=$4) AND ($5::text IS NULL OR EXISTS(SELECT 1 FROM order_items j WHERE j.org_id=$1 AND j.order_id=o.order_id AND j.product_id=$5))
- AND ($6::date IS NULL OR (o.sold,o.order_id)<($6::date,$7::text))
- GROUP BY o.order_id,o.sold,c.name ORDER BY o.sold DESC,o.order_id DESC LIMIT $8`,
+ GROUP BY o.order_id,o.sold,c.name),
+ counted AS (SELECT *,count(*) OVER ()::int AS matched,sum(amount) OVER ()::text AS total FROM filtered)
+ SELECT id,sold::text AS date,customer,amount::float AS amount,matched,total FROM counted
+ WHERE ($6::date IS NULL OR (sold,id)<($6::date,$7::text))
+ ORDER BY sold DESC,id DESC LIMIT $8`,
             [
               a.orgId,
               p.from ?? null,
@@ -222,7 +225,9 @@ export function sales(s: Session, add: Register) {
         ).rows;
         const last = rows[p.limit - 1];
         return {
-          rows: rows.slice(0, p.limit),
+          rows: rows.slice(0, p.limit).map(({id,date,customer,amount}) => ({id,date,customer,amount})),
+          matchingCount: rows[0]?.matched ?? (p.cursor ? null : 0),
+          matchingAmount: rows[0]?.total ?? (p.cursor ? null : "0"),
           next: rows.length > p.limit ? last.date + "|" + last.id : null,
         };
       }),

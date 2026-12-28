@@ -56,3 +56,9 @@ See the [direct connector checks](../LIVE-CHECKS.md) for order details, paginati
 The first response described five normalized tables with organization keys and compared 365 spreadsheet rows (24,499 USD) with 376 normalized rows (24,775 USD). It reported one company, two members, January fiscal start and a USD 5,000 threshold. The catalog had three products and four customers. The reading query returned P3 and the refund query cited the handbook rule of 14 days with a receipt. Twelve monthly totals covered 369 orders. The newest five included future-dated training records.
 
 The follow-up showed SO-1364 in the order history. Five units at 12 USD agree with the 60 USD total from the first call. ChatGPT reported one order-created event for 8 USD, no alerts and an empty draft. The order form was requested without submission. Draft version and the form interaction still need confirmation.
+
+## January sales regression
+
+On December 28 two fresh ChatGPT web chats using the Step 18 connector received the unchanged choices-2 prompt. Both used list_orders and reported 31 orders over two pages. The first total was 2,137 and the second was 2,101. Both failed the amount check. An independent read of the two pages with limit 25 returned 31 distinct order IDs. Adding the amounts gave 2,037, consistent with get_sales_summary grouped by month for 2026. Step 19 also showed 2,137 above a table totaling 2,037.
+
+The review branch now returns matchingCount and matchingAmount calculated by PostgreSQL before pagination. These cover the entire filter, including orders beyond a requested page limit. The tool description warns against adding totals across pages. Tests on Steps 18 and 19 compared both pages against the row sum and checked an empty filter. Both integration suites passed. The live observations predate this change. Repeat choices-2 after an approved release before marking it resolved.

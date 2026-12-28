@@ -39,3 +39,17 @@ This does not roll back a Cloudflare Worker or change the database schema. The s
 ## December 28 staging preflight
 
 The Cloudflare inventory returned ten D1 databases and no matching Step 18 staging Worker. Both staging health and MCP returned 404. The [free D1 limit](https://developers.cloudflare.com/d1/platform/limits/) is ten. Keep staging isolated. No production bindings were repurposed. Rerunning `node scripts/local-rollback.mjs` passed the search reversal, reapplication, OAuth, order, draft and event assertions. Hosted rollback remains pending.
+
+## Hosted search rollback lab
+
+On December 28, 2026 a [dedicated Worker](https://learn-mcp-step-18-rollback-lab.umar050710.workers.dev/probe) ran the Step 18 find_products handler against a fixed query. A test adapter captured its fourth SQL parameter without connecting to a database. The Worker has no access to the production application, accounts or order data.
+
+| Cloudflare traffic switch | Worker version | Observed phrase |
+| --- | --- | --- |
+| Current | 065a0086-ac19-4d4f-a86a-f7c98050c3e7 | reading at night |
+| Rollback to search from 49c945b | f8172c7a-59d7-467c-adb8-8d00716918be | null |
+| Restore current | 065a0086-ac19-4d4f-a86a-f7c98050c3e7 | reading at night |
+
+Run `node rollback-lab/exercise.mjs` to check the current probe. Only the explicit `--exercise` flag changes lab traffic. The script targets these two existing versions in this account. To reproduce the build, install Step 18 dependencies and make them available under rollback-lab/node_modules. Copy src/search.ts from the selected revision to rollback-lab/revision.ts and run the cf build command inside rollback-lab. The generated revision and build outputs are ignored.
+
+This demonstrates Cloudflare version rollback of one component. Full staging still needs isolated storage, OAuth and tenant checks. The account has nine of ten [free Hyperdrive configurations](https://developers.cloudflare.com/hyperdrive/platform/limits/) in use, leaving one for two required databases. No production Worker was rolled back.
