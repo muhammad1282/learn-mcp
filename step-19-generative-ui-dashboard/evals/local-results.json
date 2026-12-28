@@ -1,0 +1,251 @@
+{
+  "step": 19,
+  "environment": "Disposable PGlite, direct tool calls without a model or browser",
+  "checks": [
+    {
+      "label": "January cents",
+      "expected": 203700,
+      "observed": 203700
+    },
+    {
+      "label": "Top products",
+      "expected": [
+        [
+          "Desk lamp",
+          1357500
+        ],
+        [
+          "Gel pen set",
+          679200
+        ],
+        [
+          "Pocket notebook",
+          436000
+        ]
+      ],
+      "observed": [
+        [
+          "Desk lamp",
+          1357500
+        ],
+        [
+          "Gel pen set",
+          679200
+        ],
+        [
+          "Pocket notebook",
+          436000
+        ]
+      ]
+    },
+    {
+      "label": "Top customers",
+      "expected": [
+        [
+          "North Office",
+          813200
+        ]
+      ],
+      "observed": [
+        [
+          "North Office",
+          813200
+        ]
+      ]
+    },
+    {
+      "label": "January 31",
+      "expected": [
+        "SO-1030"
+      ],
+      "observed": [
+        "SO-1030"
+      ]
+    },
+    {
+      "label": "Beyond seed",
+      "expected": [],
+      "observed": []
+    },
+    {
+      "label": "Two pages",
+      "expected": [
+        "SO-1364",
+        "SO-1363",
+        "SO-1362",
+        "SO-1361"
+      ],
+      "observed": [
+        "SO-1364",
+        "SO-1363",
+        "SO-1362",
+        "SO-1361"
+      ]
+    },
+    {
+      "label": "Full pagination",
+      "expected": true,
+      "observed": true
+    },
+    {
+      "label": "Line and list cents SO-1360",
+      "expected": [
+        2000,
+        2000
+      ],
+      "observed": [
+        2000,
+        2000
+      ]
+    },
+    {
+      "label": "P3 orders",
+      "expected": 121,
+      "observed": 121
+    },
+    {
+      "label": "River city cents",
+      "expected": [
+        [
+          "Islamabad",
+          682500
+        ],
+        [
+          "Lahore",
+          434600
+        ],
+        [
+          "Multan",
+          542400
+        ],
+        [
+          "Quetta",
+          813200
+        ]
+      ],
+      "observed": [
+        [
+          "Islamabad",
+          682500
+        ],
+        [
+          "Lahore",
+          434600
+        ],
+        [
+          "Multan",
+          542400
+        ],
+        [
+          "Quetta",
+          813200
+        ]
+      ]
+    },
+    {
+      "label": "widgets-1",
+      "expected": "dashboard",
+      "observed": "dashboard"
+    },
+    {
+      "label": "widgets-2",
+      "expected": "dashboard",
+      "observed": "dashboard"
+    },
+    {
+      "label": "widgets-3",
+      "expected": "dashboard",
+      "observed": "dashboard"
+    },
+    {
+      "label": "widgets-4",
+      "expected": "dashboard",
+      "observed": "dashboard"
+    },
+    {
+      "label": "widgets-5",
+      "expected": "dashboard",
+      "observed": "dashboard"
+    },
+    {
+      "label": "widgets-6",
+      "expected": "chart",
+      "observed": "chart"
+    },
+    {
+      "label": "widgets-7",
+      "expected": "chart",
+      "observed": "chart"
+    },
+    {
+      "label": "widgets-8",
+      "expected": "chart",
+      "observed": "chart"
+    },
+    {
+      "label": "widgets-9",
+      "expected": "chart",
+      "observed": "chart"
+    },
+    {
+      "label": "widgets-10",
+      "expected": "chart",
+      "observed": "chart"
+    },
+    {
+      "label": "widgets-11",
+      "expected": "orders",
+      "observed": "orders"
+    },
+    {
+      "label": "widgets-12",
+      "expected": "orders",
+      "observed": "orders"
+    },
+    {
+      "label": "widgets-13",
+      "expected": "orders",
+      "observed": "orders"
+    },
+    {
+      "label": "widgets-14",
+      "expected": "orders",
+      "observed": "orders"
+    },
+    {
+      "label": "widgets-15",
+      "expected": "orders",
+      "observed": "orders"
+    },
+    {
+      "label": "widgets-16",
+      "expected": "form",
+      "observed": "form"
+    },
+    {
+      "label": "widgets-17",
+      "expected": "form",
+      "observed": "form"
+    },
+    {
+      "label": "widgets-18",
+      "expected": "form",
+      "observed": "form"
+    },
+    {
+      "label": "widgets-19",
+      "expected": "report",
+      "observed": "report"
+    },
+    {
+      "label": "widgets-20",
+      "expected": "report",
+      "observed": "report"
+    },
+    {
+      "label": "Cross-company",
+      "expected": true,
+      "observed": true
+    }
+  ]
+}

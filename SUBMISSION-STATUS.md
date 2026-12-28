@@ -14,6 +14,10 @@ See the [live connector recheck](LIVE-CHECKS.md) for the two-company test, pagin
 
 All 22 public endpoint checks, 51 Stockroom client validation cases and 16 Rehearsal tests passed. Rehearsal also passed architecture, build and type checks. All 42 primary screenshots decoded with Pillow and had distinct SHA-256 hashes. These tests do not establish screenshot relevance or replace host evaluations. Claude Desktop displayed the team reply form in case 13. All 25 Desktop chats have first-request observations. A limited scan of tracked files found no matches for selected private key headers, token prefixes or credential-bearing Postgres URLs. It does not cover history or text in images.
 
+## Additional local evidence
+
+[Steps 10 through 20](LOCAL-VERIFICATION.md) passed their integration runs. Steps 17 and 18 now have independent sales checks and redacted tool traces. Steps 19 and 20 each returned the expected screen for all 20 direct widget calls. Host routing and hosted release checks remain separate.
+
 ## Repeatable checks
 
 | Command from the fork root | Observed result |
@@ -38,8 +42,8 @@ Each standalone authenticated exercise pins client metadata. When ChatGPT rotate
 | Steps | Verified | Remaining work |
 | --- | --- | --- |
 | 01–10 | Both client images and public endpoint checks | Review individual client limitations, especially the Step 10 skill demonstration. |
-| 11–16 | Hosted clients, report approval and event polling | Verify role changes during jobs, native extension support, cancellation, event isolation and security controls against the step checklists. |
-| [17](step-17-testing-and-observability/NOTES.md) | Routing predictions and a client-side lookup trace | [All 13 hosted search rechecks passed](LIVE-CHECKS.md#hosted-search-replay). Complete individual host evaluations and the server trace. [Historical CI](https://github.com/muhammad1282/learn-mcp/actions/runs/51630334342/job/159587771835) predates code changes. |
+| 11–16 | Hosted clients, report approval and event polling | Local checks cover job permission changes, cancellation, alert isolation and write confirmation. Verify these in hosted clients and document native extension support. |
+| [17](step-17-testing-and-observability/NOTES.md) | Routing predictions and a client-side lookup trace | [All 13 hosted search rechecks passed](LIVE-CHECKS.md#hosted-search-replay). Local tool trace recorded. Complete individual host evaluations and hosted tracing. [Historical CI](https://github.com/muhammad1282/learn-mcp/actions/runs/51630334342/job/159587771835) predates code changes. |
 | [18](step-18-deploy-and-test/MANUAL-TEST.md) | Three Claude reads and partial ChatGPT checks | Complete the cross-client worksheet and document staging promotion and rollback. |
 | [19](step-19-generative-ui-dashboard/NOTES.md) | Dashboard and order form in both clients | Finish the widget evaluation worksheet. |
 | [20](step-20-billing-and-distribution/NOTES.md) | Starter usage rose from 7 to 8 after a product lookup. Local quota and simulated billing tests passed. | Hosted checkout is disabled. Capture quota refusal and a Stripe test-mode upgrade in both clients. |

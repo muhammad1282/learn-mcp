@@ -12,8 +12,8 @@ Run every row against the same version in a disposable company. Fill in pass, fa
 | get_order | Read a single order and its line prices by exact order number. | | | |
 | get_sales_summary | Show a chart with total sales by month, product or customer, with an optional year. | | | |
 | create_order | Record a new sale with a customer code and distinct products. Confirm quantities before submitting. Current prices are copied. | | | |
-| open_order_form | Open an interactive form so the user can review products and quantities before saving an order. | | | |
-| sales_dashboard | Open KPI cards, trend and best products together for a chosen year. Use for an overview or a performance review. | | | |
+| open_order_form | Open an interactive form so the user can review products and quantities before saving an order. | | [Atlas Market, one Pocket notebook at 8.00, unsaved](claude-form.png) | [Atlas Market, one Pocket notebook at 8.00, unsaved](chatgpt-form.png) |
+| sales_dashboard | Open KPI cards, trend and best products together for a chosen year. Use for an overview or a performance review. | | [August 2026 selected with 2,196 revenue, 31 orders and 141 units](claude.png) | [August 2026 selected with 2,196 revenue, 31 orders and 141 units](chatgpt.png) |
 | list_my_companies | Show companies you belong to. Reconnect to choose a different company. | | | |
 | get_company_settings | Show currency, fiscal year start and sales threshold for this company. | | | |
 | update_company_settings | Admin only. Set display currency, fiscal start month and monthly sales alert amount. No currency conversion. | | | |
@@ -46,4 +46,4 @@ Run every row against the same version in a disposable company. Fill in pass, fa
 | Resilience | A second identical callback, page refresh or declined write creates no duplicate. | | | |
 | Layout | Check keyboard navigation, narrow width, long labels, empty results and error feedback. | | | |
 
-Screenshots are still needed. Keep cropped proof from the actual clients in this directory. Never capture the sign-in secret or token.
+The four linked screenshots establish visible states only. The initial tool selection, a completed write and the version match still require separate evidence. Keep cropped proof from the actual clients in this directory. Never capture the sign-in secret or token.

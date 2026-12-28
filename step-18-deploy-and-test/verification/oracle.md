@@ -1,18 +1,20 @@
 # Independent business checks
 
-Use a fresh copy of the step’s seed data and two test companies. Before calling the server, choose the cases and comparison rules. Record the expected answer and a reproducible source such as a private spreadsheet calculation or a separate SQL query. Keep all evidence synthetic. For ordered results, decide how ties will be handled. Compare financial amounts at the agreed precision.
+Run `node scripts/domain-check.mjs 18` from the repository root with Node 24.24.0. The [checker](../../scripts/domain-check.mjs) reads four raw tables per company in disposable PGlite, joins them in JavaScript and computes expectations before calling the registered tools. [Expected and observed results with local timings](local-results.json) omit request and actor identifiers. This run bypasses the HTTP transport.
+
+Compare integer cents, exact IDs, all customers tied at the maximum and descending revenue with ascending labels for ties. Use descending date then descending order ID for pages. Cases 2 and 7 use 2026. Cases 3 and 10 use the whole seed. The negative control rejected a one-cent change to January revenue.
 
 | Case | Question | Expected answer and source | MCP result | Browser evidence |
 | --- | --- | --- | --- | --- |
-| 1 | What revenue did Cedar record in January 2026? | | | |
-| 2 | Which three products led Cedar by revenue for 2026? | | | |
-| 3 | Which Cedar customers tied for the highest amount? | | | |
-| 4 | Which orders are included on the last day of January alone? | | | |
-| 5 | Which orders appear in a date range beyond the last seed row? | | | |
-| 6 | What happens if River requests an order unique to Cedar? | | | |
-| 7 | How many distinct orders contained P3 during 2026? | | | |
-| 8 | Does the second two-row page continue in date and ID order? | | | |
-| 9 | For an order with two products, do the line totals match the order total? | | | |
-| 10 | How much revenue is attributed to each city for River? | | | |
+| 1 | What revenue did Cedar record in January 2026? | 2,037.00 | Matched locally | Pending |
+| 2 | Which three products led Cedar by revenue for 2026? | Desk lamp 13,575.00 / Gel pen set 6,792.00 / Pocket notebook 4,360.00 | Matched locally | Pending |
+| 3 | Which Cedar customers tied for the highest amount? | North Office alone at 8,132.00 | Matched locally | Pending |
+| 4 | Which orders are included on the last day of January alone? | SO-1030 | Matched locally | Pending |
+| 5 | Which orders appear in a date range beyond the last seed row? | Zero rows in 2099 | Matched locally | Pending |
+| 6 | What happens if River requests an order unique to Cedar? | Owner reads order, River receives Record unavailable | Matched locally | Pending |
+| 7 | How many distinct orders contained P3 during 2026? | 121 | Matched locally | Pending |
+| 8 | Does the second two-row page continue in date and ID order? | SO-1364 and SO-1363 then SO-1362 and SO-1361 | Matched locally | Pending |
+| 9 | For an order with two products, do the line totals match the order total? | SO-1360 totals 20.00 by both methods | Matched locally | Pending |
+| 10 | How much revenue is attributed to each city for River? | Islamabad 6,825.00 / Lahore 4,346.00 / Multan 5,424.00 / Quetta 8,132.00 | Matched locally | Pending |
 
-Use a synthetic Cedar-only order for case 6 if order numbers overlap. Record its setup separately. Keep the same snapshot for both clients. For each discrepancy record the actor, arguments, observed structured result, screenshot and decision. If every comparison matches, repeat with an intentionally incorrect expected total to verify that the comparison detects the difference.
+After all snapshot checks, the script creates a single disposable C1 order for one P1 in Cedar. It verifies a positive Cedar read before checking the specific missing-record error in River. The database is discarded when the run ends.

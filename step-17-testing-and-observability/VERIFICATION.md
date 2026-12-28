@@ -7,7 +7,7 @@ Local run on 23 December 2026 using Node 24.24.0. Repeat against the tagged revi
 | Source | Typecheck, build and architecture check passed. An intentionally misplaced database import was rejected. | [Boundaries](ARCHITECTURE.md) and [negative control](scripts/check-architecture.mjs). Run `node stockroom.mjs verify 17` from the fork root. |
 | Automated | Five Worker tests passed. The integration suite checked 34 tools, 18 tables and 12 retrieval cases. All 30 local evaluation fixtures validated. | [Integration suite](test/run.mjs), [tenant checks](test/tenancy/isolation.mjs) and [host results sheet](evals/choices-manual.csv). Model choice remains unmeasured. |
 | Browser | Pending a hosted test with two test companies. | Pick a driver and record why. Use separate sessions. Save redacted views in `verification/browser/` with prompt, observed figures, HTTP status and console errors. |
-| Domain | Waiting for independently calculated answers. | [Proposed questions](verification/oracle.md). Record the match rule before collecting the server responses. |
+| Domain | Ten independent local comparisons passed, including the cross-company refusal. | [Calculations and results](verification/oracle.md). Hosted comparisons remain open. |
 
 ## Failures and limits
 
