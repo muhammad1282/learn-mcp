@@ -18,6 +18,8 @@ All 22 public endpoint checks, 51 Stockroom client validation cases and 16 Rehea
 
 [Steps 10 through 20](LOCAL-VERIFICATION.md) passed their integration runs. Steps 17 and 18 now have independent sales checks and redacted tool traces. Steps 19 and 20 each returned the expected screen for all 20 direct widget calls. Host routing and hosted release checks remain separate.
 
+[Connected checks](CONNECTED-CHECKS.md) cover OAuth discovery on all 17 Stockroom production endpoints and 84 authenticated read-only calls across Steps 17-19. All 42 expected screen names matched. Step 18 staging returned HTTP 404.
+
 ## Repeatable checks
 
 | Command from the fork root | Observed result |

@@ -59,3 +59,7 @@ See [verification results and outstanding evidence](VERIFICATION.md).
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## Hosted read checks
+
+[Direct tool results and OAuth discovery](../CONNECTED-CHECKS.md) document the read-only subset separately from the manual host evaluations.

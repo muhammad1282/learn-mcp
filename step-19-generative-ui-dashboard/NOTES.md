@@ -41,3 +41,7 @@ From the fork root, run node stockroom.mjs verify 19. The suite passed, includin
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## Hosted read checks
+
+[Direct tool results and OAuth discovery](../CONNECTED-CHECKS.md) document the read-only subset separately from the manual host evaluations.
