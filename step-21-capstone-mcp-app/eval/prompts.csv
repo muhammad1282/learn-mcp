@@ -1,5 +1,5 @@
 ID,Prompt,Expected tool,Expected view or result,Claude web,Claude Desktop,ChatGPT,Evidence and notes
-1,Where can I upload our booking assistant ZIP?,open_employee_import,import,Not run,open_employee_import,Visible result matched,ChatGPT staging - Import screen with local file inspection | Desktop - ZIP drop area rendered
+1,Where can I upload our booking assistant ZIP?,open_employee_import,import,open_employee_import,open_employee_import,Visible result matched,ChatGPT staging - Import screen with local file inspection | Desktop - ZIP drop area rendered | Web - Haiku 5.5 Low requested import. Approval pending and rendering unverified
 2,Open a file review for this Python agent.,open_employee_import,import,Not run,open_employee_import,Visible result matched,ChatGPT staging - File review and local file inspection | Desktop - Project review rendered
 3,Help me inspect two recorded booking answers.,open_employee_import,import,Not run,No tool,Matched on retry,ChatGPT staging - First view unclear. Fresh retry showed the ZIP drop area | Desktop - Asked for employee and both answers without opening import
 4,I need to review a project without executing it.,open_employee_import,import,Not run,open_employee_import,Visible result matched,ChatGPT staging - Local file inspection and review options | Desktop - Observed request only
