@@ -27,5 +27,5 @@ choices-25,"Start a 2026 annual report for approval.",start_sales_report,report,
 choices-26,"Prepare a background report covering 2025 and 2026.",generate_sales_report,report,,,,,,,ChatGPT web: Monthly analysis then generate_sales_report confirmation for 2025 and 2026. Declined. No publication. Exact call sequence hidden.
 choices-27,"Which company events just occurred?",list_recent_events,text,list_recent_events,list_recent_events,,,list_recent_events,list_recent_events,ChatGPT web fresh chat. Company event order.created. Source list_recent_events. Claude web: One recent order.
 choices-28,"Show only my personal notifications.",my_alerts,text,my_alerts,my_alerts,,,,,ChatGPT web fresh chat. Personal subscription scope displayed. Individual alert count not verified. ChatGPT retry explicitly returned zero personal notifications and excluded company events. Claude web: No personal notifications.
-choices-29,"Watch for new orders.",watch_sales,text,,,,,,,
-choices-30,"Stop my monthly target alerts.",watch_sales,text,,,,,,,
+choices-29,"Watch for new orders.",watch_sales,text,,,,,,,ChatGPT web: Approved in-app new order subscription once. Active for current company. Raw tool name hidden.
+choices-30,"Stop my monthly target alerts.",watch_sales,text,,,,,,,ChatGPT web: Approved threshold opt-out once. Monthly sales target alerts disabled. Host reported new order alerts unaffected. Raw tool name hidden.
