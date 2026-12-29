@@ -9,7 +9,7 @@
   "scripts": {
     "start": "node bundle.mjs && node local/server.mjs",
     "test": "node bundle.mjs && node test/run.mjs",
-    "build": "node bundle.mjs && cf build --mode local",
+    "build": "node bundle.mjs && cf build --mode development",
     "dev": "node bundle.mjs && cf dev",
     "typecheck": "node bundle.mjs && cf workers types && tsc",
     "test:worker": "node bundle.mjs && vitest run",

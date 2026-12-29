@@ -132,6 +132,24 @@ async function run() {
   const page = await ok("list_orders", { limit: 2 }),
     next = await ok("list_orders", { cursor: page.next, limit: 2 });
   assert.ok(next.rows.every((r) => !page.rows.some((x) => x.id === r.id)));
+  const filtered = await ok("list_orders", { customer: "C1", limit: 2 });
+  const full = new Map();
+  let current = filtered;
+  for (;;) {
+    assert.equal(current.matchingCount, filtered.matchingCount);
+    assert.equal(current.matchingAmount, filtered.matchingAmount);
+    assert.equal(current.filters.customer, "C1");
+    for (const row of current.rows) {
+      assert(!full.has(row.id));
+      full.set(row.id, row.amount);
+    }
+    if (!current.next) break;
+    current = await ok("list_orders", { ...current.filters, cursor: current.next });
+  }
+  assert.equal(full.size, filtered.matchingCount);
+  assert.equal([...full.values()].reduce((x, y) => x + y, 0), filtered.matchingAmount);
+  const empty = await ok("list_orders", { to: "2000-01-01" });
+  assert.deepEqual([empty.rows, empty.matchingCount, empty.matchingAmount, empty.next], [[], 0, 0, null]);
   await denied("create_order", { customer: "C1", items: [] });
   await denied("get_order", { id: sale.id }, river);
   const explain = await l.io.work(a, (tx) =>
@@ -262,7 +280,12 @@ async function run() {
   await l.drain();
   role("admin");
   assert.ok((await ok("get_import_status", { id: removed.id }, river)).refusal);
-  const run = (await ok("start_sales_report", { year: 2026 })).id;
+  const preview = (await invoke("start_sales_report", { year: 2026 })).structuredContent;
+  assert.deepEqual(preview.reportAction, { name: "start_sales_report", args: { year: 2026 } });
+  const run = (await invoke(preview.reportAction.name, {
+    ...preview.reportAction.args, confirmation: preview.confirmation, word: preview.expected,
+  })).structuredContent.id;
+  assert.ok(run);
   await l.drain();
   assert.equal((await ok("get_report_status", { run })).status, "waiting");
   await denied("get_report_status", { run }, river);

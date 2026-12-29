@@ -180,7 +180,7 @@ export function sales(s: Session, add: Register) {
   );
   add(
     "list_orders",
-    "Show an orders table. Filter by date, customer or product. Pass next as cursor for the following page.",
+    "List sales, purchases and recent orders newest first. Use limit for the last N sales. Keep date, customer and product filters on every page. Use matchingAmount and matchingCount once for the full filtered history, not just this page. Product filters include whole orders.",
     {
       from: z.iso.date().optional(),
       to: z.iso.date().optional(),
@@ -202,12 +202,17 @@ export function sales(s: Session, add: Register) {
         const [d, k] = p.cursor?.split("|") ?? [];
         const rows = (
           await db.query(
-            `SELECT o.order_id AS id,o.sold::text AS date,c.name AS customer,sum(i.quantity*i.unit_price)::float AS amount
+            `WITH matched AS (SELECT o.order_id AS id,o.sold AS sold,c.name AS customer,sum(i.quantity*i.unit_price) AS amount
  FROM orders o JOIN order_items i USING(org_id,order_id) JOIN customers c USING(org_id,customer_id)
  WHERE o.org_id=$1 AND ($2::date IS NULL OR o.sold >=$2) AND ($3::date IS NULL OR o.sold <=$3)
  AND ($4::text IS NULL OR o.customer_id=$4) AND ($5::text IS NULL OR EXISTS(SELECT 1 FROM order_items j WHERE j.org_id=$1 AND j.order_id=o.order_id AND j.product_id=$5))
- AND ($6::date IS NULL OR (o.sold,o.order_id)<($6::date,$7::text))
- GROUP BY o.order_id,o.sold,c.name ORDER BY o.sold DESC,o.order_id DESC LIMIT $8`,
+ GROUP BY o.order_id,o.sold,c.name)
+ SELECT totals.*,page.id,page.sold::text AS date,page.customer,page.amount::float AS amount
+ FROM (SELECT count(*)::int AS count,sum(amount)::float AS total FROM matched) totals
+ LEFT JOIN (SELECT * FROM matched
+ WHERE $6::date IS NULL OR (sold,id)<($6::date,$7::text)
+ ORDER BY sold DESC,id DESC LIMIT $8) page ON true
+ ORDER BY page.sold DESC,page.id DESC`,
             [
               a.orgId,
               p.from ?? null,
@@ -222,7 +227,14 @@ export function sales(s: Session, add: Register) {
         ).rows;
         const last = rows[p.limit - 1];
         return {
-          rows: rows.slice(0, p.limit),
+          matchingCount: rows[0].count,
+          matchingAmount: rows[0].total ?? 0,
+          filters: {
+            from: p.from, to: p.to, customer: p.customer,
+            product: p.product, limit: p.limit,
+          },
+          rows: rows.slice(0, p.limit).filter(r => r.id != null)
+            .map(({ id, date, customer, amount }) => ({ id, date, customer, amount })),
           next: rows.length > p.limit ? last.date + "|" + last.id : null,
         };
       }),

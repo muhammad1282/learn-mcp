@@ -330,6 +330,11 @@ function Workspace() {
   const receive = (r: Data) => {
     if (!r.structuredContent)
       throw Error(r.content?.[0]?.text || r.error || "No data. Sign in again.");
+    const action = r.structuredContent.reportAction;
+    if (r.structuredContent.pending && action &&
+        ["start_sales_report", "generate_sales_report"].includes(action.name)) {
+      save({ name: action.name, args: action.args });
+    }
     display(r.structuredContent);
     type("");
   };
@@ -346,7 +351,7 @@ function Workspace() {
             body: JSON.stringify({ name, args }),
           }).then((r) => r.json());
       receive(r as Data);
-      save({ name, args });
+      if (!args.confirmation) save({ name, args });
     } catch (e) {
       warn(e instanceof Error ? e.message : "Check your connection.");
     } finally {
@@ -451,7 +456,7 @@ function Workspace() {
               onChange={(e) => type(e.target.value)}
             />{" "}
             <button
-              disabled={word !== d.expected || busy}
+              disabled={!last.name || word !== d.expected || busy}
               onClick={() =>
                 call(last.name, {
                   ...last.args,
@@ -508,11 +513,14 @@ function Workspace() {
         ) : d.rows?.length !== undefined ? (
           <section>
             <h2>{s === "orders" ? "Order history" : "Results"}</h2>
+            {s === "orders" && d.matchingCount != null && (
+              <p>All matching orders: {d.matchingCount} · Whole-order total: {num(d.matchingAmount)}</p>
+            )}
             <Table rows={d.rows} />
             {d.next && (
               <button
                 onClick={() =>
-                  call("list_orders", { ...last.args, cursor: d.next })
+                  call("list_orders", { ...(d.filters ?? last.args), cursor: d.next })
                 }
               >
                 Next orders →

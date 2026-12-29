@@ -104,7 +104,7 @@ export function events(server: McpServer, s: Session, add: Register) {
     );
   add(
     "list_recent_events",
-    "Show recent company orders and threshold alerts. Check the sales dashboard before starting any report.",
+    "Show the company event feed and threshold events. Use list_orders for recent sales or purchases.",
     {},
     async () => ({ rows: await recent(false) }),
   );

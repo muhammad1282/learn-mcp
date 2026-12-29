@@ -90,10 +90,12 @@ export async function build(s: Session) {
   const add: Register = (name, description, shape, run, hints = {}) => {
     const schema = z.strictObject(shape);
     const confirm = step >= 16 && (hints.destructive || hints.costly);
+    if (confirm)
+      description += " First omit confirmation and word. For a pending result, obtain user approval for the displayed action. Repeat the same inputs with confirmation copied unchanged from the preview and word equal to expected. Never guess either field.";
     const inputSchema = confirm
       ? schema.extend({
-          confirmation: z.string().max(4096).optional(),
-          word: z.string().max(90).optional(),
+          confirmation: z.string().max(4096).optional().describe("Opaque preview ticket, never the approval word."),
+          word: z.string().max(90).optional().describe("Exact expected value after approval."),
         })
       : schema;
     const screen =
@@ -151,6 +153,7 @@ export async function build(s: Session) {
               });
             return ok({
               pending: true,
+              ...(screen === "report" ? { reportAction: { name, args: clean } } : {}),
               message,
               expected,
               confirmation: ticket,
