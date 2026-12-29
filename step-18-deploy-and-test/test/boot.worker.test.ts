@@ -4,6 +4,8 @@ import { exports, env } from "cloudflare:workers";
 import schema from "../db/auth.sql?raw";
 import directory from "../db/directory.sql?raw";
 beforeAll(async () => {
+  if (!env.AUTH_DB)
+    throw Error("The local Worker test requires the emulator database.");
   await env.AUTH_DB.exec(
     (schema + "\n" + directory)
       .split(";")
@@ -50,10 +52,17 @@ it("maintains cross-tenant KV isolation even with separator-like data", async ()
 });
 import { scopedSQL } from "../src/scoped-login.ts";
 it("isolates login tables while preserving OAuth signing key columns", () => {
-  expect(scopedSQL('select "oauthClient"."jwks" from "oauthClient" where "clientId" = ?'))
-    .toBe('select "s18_oauthClient"."jwks" from "s18_oauthClient" where "clientId" = ?');
-  expect(scopedSQL('insert into "jwks" ("id") values (?)'))
-    .toBe('insert into "s18_jwks" ("id") values (?)');
-  expect(scopedSQL("SELECT tier FROM tenants WHERE org_id=?"))
-    .toBe("SELECT tier FROM s18_tenants WHERE org_id=?");
+  expect(
+    scopedSQL(
+      'select "oauthClient"."jwks" from "oauthClient" where "clientId" = ?',
+    ),
+  ).toBe(
+    'select "s18_oauthClient"."jwks" from "s18_oauthClient" where "clientId" = ?',
+  );
+  expect(scopedSQL('insert into "jwks" ("id") values (?)')).toBe(
+    'insert into "s18_jwks" ("id") values (?)',
+  );
+  expect(scopedSQL("SELECT tier FROM tenants WHERE org_id=?")).toBe(
+    "SELECT tier FROM s18_tenants WHERE org_id=?",
+  );
 });

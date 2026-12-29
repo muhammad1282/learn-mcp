@@ -17,6 +17,61 @@ import page from "../dist/widget.html?raw";
 import guide from "../skills/monthly-sales-review/v1/SKILL.md?raw";
 import { DurableObject } from "cloudflare:workers";
 import { stateMachine } from "./state.ts";
+
+import schema from "../db/auth.sql?raw";
+import directorySchema from "../db/directory.sql?raw";
+
+// One SQLite object in the staging Worker only. No public SQL route.
+export class StageLogin extends DurableObject<{ STAGE_SEED: string }> {
+  query(sql: string, values: SqlStorageValue[]) {
+    const storage = this.ctx.storage;
+    if (!storage.kv.get("initialized")) {
+      storage.transactionSync(() => {
+        for (const statement of (
+          schema +
+          ";" +
+          directorySchema +
+          ";" +
+          this.env.STAGE_SEED
+        ).split(";")) {
+          if (statement.trim()) storage.sql.exec(statement);
+        }
+        storage.kv.put("initialized", true);
+      });
+    }
+    const cursor = storage.sql.exec(sql, ...values);
+    const results = cursor.toArray();
+    return { success: true, results, meta: { changes: cursor.rowsWritten } };
+  }
+}
+
+// Better Auth uses the D1 prepared statement interface.
+function stageLogin(
+  stub: Pick<StageLogin, "query"> | DurableObjectStub<StageLogin>,
+) {
+  function statement(sql: string, values: SqlStorageValue[] = []) {
+    const all = async () => await stub.query(sql, values);
+    return {
+      bind: (...args: SqlStorageValue[]) => statement(sql, args),
+      all,
+      run: all,
+      first: async (key?: string) => {
+        const row = (await all()).results[0];
+        return (key ? row?.[key] : row) ?? null;
+      },
+      raw: async () => (await all()).results.map((row) => Object.values(row)),
+    };
+  }
+  return {
+    prepare: statement,
+    exec: () => {
+      throw Error("Use prepared login queries only");
+    },
+    batch: async () => {
+      throw Error("Unsupported batch");
+    },
+  } as unknown as D1Database;
+}
 export class UserState extends DurableObject {
   private machine() {
     const kv = this.ctx.storage.kv;
@@ -96,12 +151,29 @@ const unavailable = (): never => {
 function setup(env: Env, ctx: ExecutionContext): Routes {
   const site = env.APP_ORIGIN,
     cache = env.CACHE;
-  const authDB = env.AUTH_TABLES === "scoped" ? scopedLogin(env.AUTH_DB) : env.AUTH_DB;
+  const stage = env.AUTH_TABLES === "stage";
+  const dbEnv = env as unknown as {
+    AUTH_DB: D1Database;
+    SHARED: Hyperdrive;
+    ENTERPRISE: Hyperdrive;
+    STAGE_SHARED: string;
+    STAGE_ENTERPRISE: string;
+  };
+  const authDB = stage
+    ? stageLogin(
+        (
+          ctx.exports as unknown as {
+            StageLogin: DurableObjectNamespace<StageLogin>;
+          }
+        ).StageLogin.getByName("login"),
+      )
+    : env.AUTH_TABLES === "scoped"
+      ? scopedLogin(dbEnv.AUTH_DB)
+      : dbEnv.AUTH_DB;
   const auth = authFor(authDB, site, env.AUTH_SECRET);
   const tiers = async (org: string) =>
-    (await authDB.prepare(
-      "SELECT tier,binding_name FROM tenants WHERE org_id=?",
-    )
+    (await authDB
+      .prepare("SELECT tier,binding_name FROM tenants WHERE org_id=?")
       .bind(org)
       .first<Row>()) ?? undefined;
   const io: Services = {
@@ -121,9 +193,12 @@ function setup(env: Env, ctx: ExecutionContext): Routes {
     },
     work: async (a, fn) => {
       const { Client } = await import("pg");
-      const connectionString = (
-        a.tier === "dedicated" ? env.ENTERPRISE : env.SHARED
-      ).connectionString;
+      const connectionString = stage
+        ? a.tier === "dedicated"
+          ? dbEnv.STAGE_ENTERPRISE
+          : dbEnv.STAGE_SHARED
+        : (a.tier === "dedicated" ? dbEnv.ENTERPRISE : dbEnv.SHARED)
+            .connectionString;
       const db = new Client({
         connectionString,
         connectionTimeoutMillis: 5000,
@@ -177,7 +252,10 @@ function setup(env: Env, ctx: ExecutionContext): Routes {
 const worker: ExportedHandler<Env, Message> = {
   async fetch(req, env, ctx) {
     try {
-      return await serve(req, setup(env, ctx));
+      const response = await serve(req, setup(env, ctx));
+      if (env.AUTH_TABLES === "stage" && new URL(req.url).pathname === "/health")
+        response.headers.set("x-stockroom-stage", "sqlite-v2");
+      return response;
     } catch {
       return new Response("Setup required.", { status: 503 });
     }

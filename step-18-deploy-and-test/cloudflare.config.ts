@@ -10,6 +10,7 @@ export default defineConfig(({ mode }) => {
     (["dev", "staging", "production"].includes(mode ?? "") ? mode! : "local");
   if (!["local", "dev", "staging", "production"].includes(stage))
     throw Error("Invalid stage");
+  const free = stage === "staging" && process.env.FREE_STAGE === "1";
   const local = stage === "local";
   const name =
     "learn-mcp-step-18" +
@@ -25,9 +26,7 @@ export default defineConfig(({ mode }) => {
     bindings.hyperdrive({
       id: required(key + "_ID") ?? (key === "SHARED" ? "0" : "1").repeat(32),
       dev: {
-        connectionString:
-          process.env[key + "_LOCAL_URL"] ??
-          emulatorUrl.href,
+        connectionString: process.env[key + "_LOCAL_URL"] ?? emulatorUrl.href,
       },
     });
   return {
@@ -44,6 +43,9 @@ export default defineConfig(({ mode }) => {
         traces: { enabled: true, headSamplingRate: 0.1 },
       },
       exports: {
+        ...(free
+          ? { StageLogin: exports.durableObject({ storage: "sqlite" }) }
+          : {}),
         UserState: exports.durableObject({ storage: "sqlite" }),
         SalesReport: exports.workflow({ name: name + "-sales" }),
       },
@@ -60,14 +62,29 @@ export default defineConfig(({ mode }) => {
       env: {
         APP_ORIGIN: bindings.text(site),
         CACHE: bindings.kv({ id: required("KV_ID") }),
-        AUTH_DB: bindings.d1({
-          name: process.env.STOCKROOM_AUTH_NAME ?? name + "-auth",
-          id: required("AUTH_DB_ID"),
-        }),
+        ...(free
+          ? {
+              STAGE_SHARED: bindings.secret(),
+              STAGE_ENTERPRISE: bindings.secret(),
+              STAGE_SEED: bindings.secret(),
+            }
+          : {
+              SHARED: drive("SHARED"),
+              ENTERPRISE: drive("ENTERPRISE"),
+              AUTH_DB: bindings.d1({
+                name: process.env.STOCKROOM_AUTH_NAME ?? name + "-auth",
+                id: required("AUTH_DB_ID"),
+              }),
+            }),
         AUTH_SECRET: bindings.secret(),
-        AUTH_TABLES: bindings.text(process.env.STOCKROOM_AUTH_NAME ? "scoped" : "default"),
-        SHARED: drive("SHARED"),
-        ENTERPRISE: drive("ENTERPRISE"),
+        AUTH_TABLES: bindings.text(
+          free
+            ? "stage"
+            : process.env.STOCKROOM_AUTH_NAME
+              ? "scoped"
+              : "default",
+        ),
+
         ...(!local ? { AI: bindings.ai() } : {}),
         IMPORTS: bindings.queue<Message>({ name: name + "-import" }),
         EVENTS: bindings.queue<Message>({ name: name + "-events" }),

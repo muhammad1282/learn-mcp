@@ -4,7 +4,7 @@
 
 All 17 production Workers from Step 04 through Step 20 denied anonymous MCP access with HTTP 401 and advertised the expected resource metadata. The resource and issuer matched each deployment, the authorization, token and key endpoints used its origin, and discovery advertised S256. This checks metadata only. It does not exchange tokens.
 
-Step 18 staging returned HTTP 404 on both /health and /mcp. Keep promotion blocked until staging passes the release checks and a hosted rollback has been demonstrated.
+[Step 18 staging](step-18-deploy-and-test/RELEASE.md#live-free-staging) now returns 200 on /health and 401 on anonymous /mcp. Two-way isolation and full Worker rollback passed. Deployment used the CLI. GitHub Actions remains unverified.
 
 Run from the fork root. The last command should fail until staging exists.
 

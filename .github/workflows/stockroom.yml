@@ -62,6 +62,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       STOCKROOM_STAGE: staging
+      FREE_STAGE: ${{ vars.FREE_STAGE }}
       APP_ORIGIN: ${{ vars.APP_ORIGIN }}
       KV_ID: ${{ vars.KV_ID }}
       AUTH_DB_ID: ${{ vars.AUTH_DB_ID }}

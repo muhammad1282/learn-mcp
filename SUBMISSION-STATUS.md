@@ -2,7 +2,7 @@
 
 **Hold submission.** The grading-review branch contains 42 distinct primary PNG files across Steps 01–21. The [inventory](EVIDENCE-INVENTORY.md) checks file headers, dimensions and duplicate content. Review each image against its step checklist before tagging. No completion tags were created during this review.
 
-The December 28 [Rehearsal operator check](step-21-capstone-mcp-app/verification/operator-check.md) matched ten expected phrase counts. The [pilot estimates](step-21-capstone-mcp-app/CLIENT.md#price-for-one-pilot-company) are conditional on free capacity. The [Step 18 lab](step-18-deploy-and-test/RELEASE.md#hosted-search-rollback-lab) demonstrated a hosted component rollback. Full isolated staging is still pending.
+The December 28 [Rehearsal operator check](step-21-capstone-mcp-app/verification/operator-check.md) matched ten expected phrase counts. The [pilot estimates](step-21-capstone-mcp-app/CLIENT.md#price-for-one-pilot-company) are conditional on free capacity. The [Step 18 lab](step-18-deploy-and-test/RELEASE.md#hosted-search-rollback-lab) demonstrated a hosted component rollback. The [isolated free staging Worker](step-18-deploy-and-test/RELEASE.md#live-free-staging) also passed a full version rollback and restore.
 
 ## Submission decision
 
@@ -20,7 +20,7 @@ All 22 public endpoint checks, 51 Stockroom client validation cases and 16 Rehea
 
 [Steps 10 through 20](LOCAL-VERIFICATION.md) passed their integration runs. Steps 17 and 18 now have independent sales checks and redacted tool traces. Steps 19 and 20 each returned the expected screen for all 20 direct widget calls. Host routing and hosted release checks remain separate.
 
-[Connected checks](CONNECTED-CHECKS.md) cover OAuth discovery on all 17 Stockroom production endpoints and 84 authenticated read-only calls across Steps 17-19. All 42 expected screen names matched. Step 18 staging returned HTTP 404.
+[Connected checks](CONNECTED-CHECKS.md) cover OAuth discovery on all 17 Stockroom production endpoints and 84 authenticated read-only calls across Steps 17-19. All 42 expected screen names matched. Step 18 staging now serves health and challenges anonymous MCP requests.
 
 ## Repeatable checks
 
@@ -57,7 +57,7 @@ The public check covers Steps 01–20 and both Rehearsal environments. For authe
 
 ## Release verification
 
-The local suites for 05–20 compare the monthly results with [independent sample calculations](step-05-relational-databases/NOTES.md). For 18–20 the release workflow now runs [two-company checks](step-18-deploy-and-test/scripts/verify-isolation.mjs) on staging before promotion. Local OAuth sessions passed both directions of the test and the negative controls. The account inventory showed ten D1 databases and no Step 18 staging Worker. The live gate still requires [staging fixtures](step-18-deploy-and-test/RELEASE.md) and a real release run.
+The local suites for 05–20 compare the monthly results with [independent sample calculations](step-05-relational-databases/NOTES.md). For 18–20 the release workflow now runs [two-company checks](step-18-deploy-and-test/scripts/verify-isolation.mjs) on staging before promotion. Local OAuth sessions passed both directions of the test and the negative controls. The live Step 18 isolation gate passed manually. GitHub rejected workflow dispatch with HTTP 422 despite enabled Actions settings. CI promotion remains unverified.
 
 ## Final evidence
 

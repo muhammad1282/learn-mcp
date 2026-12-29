@@ -1,6 +1,6 @@
 # Release checklist · Step 18
 
-Status is local. Each step stands alone. The development demo uses synthetic accounts and in-memory databases. Only the Worker entrypoint belongs in a hosted environment.
+The [free staging Worker](#live-free-staging) is live. Earlier preflight entries below describe the state before deployment. Each step stands alone. The development demo uses synthetic accounts and in-memory databases. Only the Worker entrypoint belongs in a hosted environment.
 
 ## Prepare separate environments later
 
@@ -59,3 +59,25 @@ This demonstrates Cloudflare version rollback of one component. Full staging sti
 At a8ab3c4, verify 18 passed 34 simulated tools, 12 retrieval cases, six Worker tests and the two-company release gate. The local rollback and reapply check passed, including OAuth, order reads, draft recovery and unchanged events. The staging build compiled with temporary placeholder IDs. Those IDs cannot be deployed.
 
 The staging health check returned HTTP 404. Inventory showed 10 of 10 D1 databases and 9 of 10 Hyperdrive configurations used. A separate D1 and two Hyperdrive connections require one more free slot of each kind than is available. No existing resources were replaced. After capacity is available, provision isolated bindings, rebuild with the real IDs, run staging-smoke.mjs and verify-isolation.mjs, and test rollback on the complete staging Worker before promotion.
+
+## Live free staging
+
+On December 29 the [staging Worker](https://learn-mcp-step-18-staging.umar050710.workers.dev/health) returned 200 and the [MCP endpoint](https://learn-mcp-step-18-staging.umar050710.workers.dev/mcp) returned 401 with OAuth discovery for anonymous requests. Four fictional accounts signed in. A River account received 403 when selecting Cedar. The member was denied the admin tool. Shared and dedicated order lists and pagination passed.
+
+The initial live check created one fictional C1 order for two P1 units per company. The existing verify-isolation gate checked each company's own order and required a generic unavailable response for the other company's ID in both directions.
+
+### Deployment and limits
+
+For this variant set STOCKROOM_STAGE=staging and FREE_STAGE=1, the staging APP_ORIGIN and its own KV_ID. Use the staging Worker only. Cloudflare stores AUTH_SECRET, CONFIRM_SECRET, STAGE_SHARED, STAGE_ENTERPRISE and STAGE_SEED as secrets. The two connection strings use TLS and restricted logins in separate databases in a dedicated Neon project. The login Durable Object executes the trusted operator seed once on first use, after loading the auth and directory schemas. Supply only reviewed organization, user, hashed credential and membership inserts for fictional accounts. Never use user input as seed SQL. Bulk operations on the login adapter are unsupported.
+
+This saves a D1 slot and two Hyperdrive bindings. The free variant uses direct PostgreSQL connections, so connection latency and capacity differ from production. It has separate login state, cache, queues and workflow. Production keeps its existing bindings. The CLI deployed staging. The stockroom-staging Actions environment still needs configuration before automated releases.
+
+### Rollback evidence
+
+| Traffic | Worker version | Health marker |
+| --- | --- | --- |
+| Current | 1b56b40d-027c-4bfa-aedb-a878369c2d33 | sqlite-v2 |
+| Previous | d25635ec-f098-4c1c-8f15-c40423ef3a31 | absent |
+| Restored | 1b56b40d-027c-4bfa-aedb-a878369c2d33 | sqlite-v2 |
+
+Run `node scripts/staging-rollback.mjs` for a read-only probe. The --exercise option changes staging traffic. Review both pinned IDs against the current deployment before using it again. The script restores the recorded version in a finally block. Production traffic and database migrations were unchanged.
