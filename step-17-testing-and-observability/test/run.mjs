@@ -192,6 +192,12 @@ async function run() {
     l.io.embed = async text => savedEmbed(text === "refund" ? text : "unrelated");
     const refund = await ok("search_sales_policy", { query: "What is the refund policy?" });
     assert.equal(refund.passages[0].line, 2);
+    for (const query of ["refund policy", "return and refund rules"]) {
+      const retry = await ok("search_sales_policy", { query });
+      assert.equal(retry.passages[0]?.line, 2);
+      assert.match(retry.passages[0].content, /14 days with receipt/);
+    }
+    assert.equal((await ok("search_sales_policy", { query: "parking permits" })).abstained, true);
     for (const query of ["desk lamp", "an item to read in the dark"]) {
       assert.equal((await ok("find_products", { query })).rows[0]?.product_id, "P3");
     }

@@ -109,12 +109,25 @@ export function search(s: Session, add: Register) {
             )
           ).rows,
       );
-      const passages = rows.filter((r) => Number(r.similarity) >= threshold);
+      let passages = rows.filter((r) => Number(r.similarity) >= threshold);
+      // A client may paraphrase "refund" as "returns". Keep the fallback
+      // tenant-scoped and cite actual text even when embeddings miss.
+      if (!passages.length && /\b(?:refunds?|returns?|send back)\b/i.test(p.query)) {
+        passages = await io.work(a, async (db) =>
+          (await db.query(
+            `SELECT document_id,line,content FROM policy_passages
+             WHERE org_id=$1 AND to_tsvector('english', content)
+               @@ to_tsquery('english', 'refund | return')
+             ORDER BY document_id,line LIMIT 3`,
+            [a.orgId],
+          )).rows,
+        );
+      }
       return {
         passages,
         abstained: !passages.length,
         instruction: passages.length
-          ? "Cite document_id and line."
+          ? "Cite document_id and line. Only report terms explicitly supported by the text."
           : "The policies do not cover this.",
       };
     },
