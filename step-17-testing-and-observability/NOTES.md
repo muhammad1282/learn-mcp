@@ -34,6 +34,21 @@ A one-row C1 query through the connected app also returned 98 and 4,442 as match
 
 The refund query retrieved handbook line 2. The reading-in-the-dark query returned P3. The existing annual report was waiting for approval at 85%. Both annual and multi-year previews returned the corresponding report action. Neither preview was confirmed during this check. No new report was published.
 
+### Web retests
+
+These are follow-up observations. The original worksheet preserves the initial runs and their errors.
+
+| Case | Client | Observed after deploying 87d36bc |
+| --- | --- | --- |
+| 1 | Claude | Used list_orders with limit 5 and displayed the orders widget instead of recent events. |
+| 2 | Claude | January 2026 had 31 orders totaling 2,037. The first page showed 25. |
+| 3 | Both | C1 had 98 orders totaling 4,442. ChatGPT showed 10 rows and reported the full total. |
+| 4 | ChatGPT | P3 had 121 orders totaling 13,575. |
+| 18 | ChatGPT | Could not find the policy even though the direct call retrieved it. |
+| 20 | ChatGPT | Found the P3 desk lamp for $25. |
+
+After the refund fallback shipped in 9d3c94b (Worker 6822e76c-679d-4707-839f-a60c9e3474ee), both clients answered “What is the refund policy?” with 14 days and a receipt. Claude cited handbook line 2. In case 20 Claude chose Find products first, repeated the search and then used List catalog before identifying the $25 P3 desk lamp. The answer was correct but required extra calls.
+
 ## Run locally
 
 From the fork root, run `node stockroom.mjs start 17` and open [the local console](http://127.0.0.1:4517/). The MCP path is `/mcp`. Stop with Ctrl+C. Run `node stockroom.mjs test 17` to exercise the local suite. All records reset at restart. Use Alex and choose Cedar first.
