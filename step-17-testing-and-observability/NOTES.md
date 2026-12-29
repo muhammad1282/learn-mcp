@@ -103,3 +103,7 @@ See [verification results and outstanding evidence](VERIFICATION.md).
 ## Hosted read checks
 
 [Direct tool results and OAuth discovery](../CONNECTED-CHECKS.md) document the read-only subset separately from the manual host evaluations.
+
+### Annual report verification, 2026-12-29
+
+The only waiting Cedar report for 2026 was at 85%. The first client confirmation failed. Alex approved that same run through the authenticated MCP confirmation flow. A separate get_report_status call returned published at 100%. All 12 months summed to 24,823. Product totals (4,408 + 6,840 + 13,575) and customer totals (4,442 + 5,424 + 6,825 + 8,132) independently matched the monthly sum and the earlier 371-order check. No duplicate job was started. This verifies the report lifecycle separately from the original client attempts in case 25.

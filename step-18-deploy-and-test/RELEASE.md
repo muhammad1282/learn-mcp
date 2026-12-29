@@ -53,3 +53,9 @@ On December 28, 2026 a [dedicated Worker](https://learn-mcp-step-18-rollback-lab
 Run `node rollback-lab/exercise.mjs` to check the current probe. Only the explicit `--exercise` flag changes lab traffic. The script targets these two existing versions in this account. To reproduce the build, install Step 18 dependencies and make them available under rollback-lab/node_modules. Copy src/search.ts from the selected revision to rollback-lab/revision.ts and run the cf build command inside rollback-lab. The generated revision and build outputs are ignored.
 
 This demonstrates Cloudflare version rollback of one component. Full staging still needs isolated storage, OAuth and tenant checks. The account has nine of ten [free Hyperdrive configurations](https://developers.cloudflare.com/hyperdrive/platform/limits/) in use, leaving one for two required databases. No production Worker was rolled back.
+
+## December 29 staging preflight
+
+At a8ab3c4, verify 18 passed 34 simulated tools, 12 retrieval cases, six Worker tests and the two-company release gate. The local rollback and reapply check passed, including OAuth, order reads, draft recovery and unchanged events. The staging build compiled with temporary placeholder IDs. Those IDs cannot be deployed.
+
+The staging health check returned HTTP 404. Inventory showed 10 of 10 D1 databases and 9 of 10 Hyperdrive configurations used. A separate D1 and two Hyperdrive connections require one more free slot of each kind than is available. No existing resources were replaced. After capacity is available, provision isolated bindings, rebuild with the real IDs, run staging-smoke.mjs and verify-isolation.mjs, and test rollback on the complete staging Worker before promotion.
