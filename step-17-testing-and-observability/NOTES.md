@@ -18,7 +18,21 @@ The offline check validates cases against the tool catalog. It cannot score the 
 - **Annual report.** A separate live Cedar test requested the 2026 preview and confirmed it once. The job moved from queued (0%) to waiting for review (85%). A second status lookup through the connected app confirmed waiting with no published summary. This verifies the backend checkpoint only. The earlier web attempts are preserved in the worksheet.
 - **Customer totals.** Before two demo orders, 96 distinct C1 orders summed to 4,394. The earlier ChatGPT answer understated that by 375. After two sales of 24 each, four live pages contained 98 distinct IDs totaling 4,442, matching the 2026 customer summary. The revised query calculates the complete matching count and amount before pagination. Product filters include the whole matching order.
 - **Confirmation and routing.** The host widget now restores the report action and its original parameters from the preview. Tool descriptions separate the ticket from the approval word and distinguish recent sales from company events. The server still verifies ticket scope, expiry and reuse.
-- **Local verification.** The repository verification command passed with 34 tools, 12 retrieval cases and six Worker tests. Type checking, the development build, architecture checks and all 30 local fixtures passed. Regression checks cover customer pagination, totals, no matches and annual preview replay. These changes require deployment and fresh web runs before claiming improved client accuracy.
+- **Local verification.** The repository verification command passed with 34 tools, 12 retrieval cases and six Worker tests. Type checking, the development build, architecture checks and all 30 local fixtures passed. Regression checks cover customer pagination, totals, no matches and annual preview replay. Fresh web runs are still needed to measure model routing after deployment.
+
+## Live regression checks after deployment
+
+Worker version `48f3b3f2-7e6e-4baf-a15d-40d8ce619c88` was deployed from `87d36bc`. The checks below used authenticated MCP calls in the fictional Cedar workspace. They are separate from the manual client worksheet.
+
+| Filter | Distinct orders across pages | Sum of order amounts | Server count and amount |
+| --- | ---: | ---: | --- |
+| C1 | 98 | 4,442 | Both matched |
+| P3 | 121 | 13,575 | Both matched |
+| January 2026 | 31 | 2,037 | Both matched |
+
+A one-row C1 query through the connected app also returned 98 and 4,442 as matching totals. A five-row recent sales request returned five orders totaling 215. The full unfiltered history had 371 orders totaling 24,823.
+
+The refund query retrieved handbook line 2. The reading-in-the-dark query returned P3. The existing annual report was waiting for approval at 85%. Both annual and multi-year previews returned the corresponding report action. Neither preview was confirmed during this check. No new report was published.
 
 ## Run locally
 
