@@ -293,6 +293,15 @@ async function run() {
   await l.drain();
   role("admin");
   assert.ok((await ok("get_import_status", { id: removed.id }, river)).refusal);
+  // Host-initiated previews must retain the exact action for the Confirm button.
+  for (const [name, args] of [
+    ["start_sales_report", { year: 2026 }],
+    ["generate_sales_report", { startYear: 2024, endYear: 2026 }],
+  ]) {
+    const preview = (await call(name, args)).structuredContent;
+    assert.equal(preview.pending, true);
+    assert.deepEqual(preview.reportAction, { name, args });
+  }
   const run = (await ok("start_sales_report", { year: 2026 })).id;
   await l.drain();
   assert.equal((await ok("get_report_status", { run })).status, "waiting");

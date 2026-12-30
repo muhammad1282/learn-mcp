@@ -330,6 +330,11 @@ function Workspace() {
   const receive = (r: Data) => {
     if (!r.structuredContent)
       throw Error(r.content?.[0]?.text || r.error || "No data. Sign in again.");
+    const action = r.structuredContent.reportAction;
+    if (r.structuredContent.pending && action &&
+        ["start_sales_report", "generate_sales_report"].includes(action.name)) {
+      save({ name: action.name, args: action.args });
+    }
     display(r.structuredContent);
     type("");
   };

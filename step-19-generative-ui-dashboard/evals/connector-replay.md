@@ -24,3 +24,14 @@ I replayed the first 18 [widget cases](widgets.json) against the connected Step 
 | widgets-16 | open_order_form | {} | form | form |
 | widgets-17 | open_order_form | {} | form | form |
 | widgets-18 | open_order_form | {} | form | form |
+
+## Report confirmation follow-up
+
+Worker c198b565-04f6-45d9-9258-dfedf0a4fdb6 passed two authenticated preview checks. Previously the widget relied on its last local action, which could be empty when the host initiated a report. The server now returns the validated action and arguments for the widget to use on confirmation.
+
+| Case | Preview action | Verified arguments | Observed |
+| --- | --- | --- | --- |
+| widgets-19 | start_sales_report | year 2026 | Pending confirmation, action and year matched |
+| widgets-20 | generate_sales_report | startYear 2024, endYear 2026 | Pending confirmation, action and both years matched |
+
+The probe stopped before confirmation. These are protocol checks, not visual or routing scores. The local suite also passed 35 simulated tools, 12 retrieval cases and six Worker tests.

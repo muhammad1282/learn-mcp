@@ -151,6 +151,9 @@ export async function build(s: Session) {
               });
             return ok({
               pending: true,
+              ...(["start_sales_report", "generate_sales_report"].includes(name)
+                ? { reportAction: { name, args: clean } }
+                : {}),
               message,
               expected,
               confirmation: ticket,
