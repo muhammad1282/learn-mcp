@@ -62,3 +62,17 @@ The follow-up showed SO-1364 in the order history. Five units at 12 USD agree wi
 On December 28 two fresh ChatGPT web chats using the Step 18 connector received the unchanged choices-2 prompt. Both used list_orders and reported 31 orders over two pages. The first total was 2,137 and the second was 2,101. Both failed the amount check. An independent read of the two pages with limit 25 returned 31 distinct order IDs. Adding the amounts gave 2,037, consistent with get_sales_summary grouped by month for 2026. Step 19 also showed 2,137 above a table totaling 2,037.
 
 The review branch now returns matchingCount and matchingAmount calculated by PostgreSQL before pagination. These cover the entire filter, including orders beyond a requested page limit. The tool description warns against adding totals across pages. Tests on Steps 18 and 19 compared both pages against the row sum and checked an empty filter. Both integration suites passed. The live observations predate this change. Repeat choices-2 after an approved release before marking it resolved.
+
+## 2026-12-30 · Live Step 18 reconciliation
+
+Three direct get_sales_summary calls for 2026 returned the following totals after summing the rows in each response.
+
+| Group | Rows | Units | Amount (USD) | Sum of group order counts |
+|---|---:|---:|---:|---:|
+| month | 12 | 1,664 | 24,823 | 371 |
+| customer | 4 | 1,664 | 24,823 | 371 |
+| product | 3 | 1,664 | 24,823 | 378 |
+
+The query counts distinct order IDs within each group. An order containing two products contributes once to each product. Use 371 for the order count. The seven extra product memberships do not imply seven additional orders.
+
+January returned 31 orders, 137 units and USD 2,037. The summary agrees with the earlier independent row sum. The ChatGPT choices-2 retest remains open because these calls did not exercise the web client's pagination or answer.
