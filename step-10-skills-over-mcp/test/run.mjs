@@ -197,6 +197,23 @@ async function run() {
     signoff: "Alex",
   });
   assert.equal((await ok("get_company_settings")).playbook.terms, untrusted);
+  const review = await ok("monthly_sales_review", { month: "2026-01" });
+  assert.equal(review.previous, "2025-12");
+  assert.equal(review.target, 4000);
+  assert.match(review.guide, /monthly-sales-review/);
+  assert.equal(review.companyData.terms, untrusted);
+  const january = (await ok("get_sales_summary", { group: "month", year: 2026 }))
+    .rows.find((r) => r.label === "2026-01");
+  assert.ok(january);
+  assert.deepEqual(review.currentSales, january);
+  assert.equal(review.shortfall, Math.max(0, 4000 - january.amount));
+  const emptyReview = await ok("monthly_sales_review", { month: "2020-02" }, river);
+  assert.equal(emptyReview.previous, "2020-01");
+  assert.equal(emptyReview.shortfall, null);
+  assert.equal(emptyReview.percentChange, null);
+  assert.ok(!JSON.stringify(emptyReview).includes(untrusted));
+  await denied("monthly_sales_review", { month: "2026-13" });
+  await denied("monthly_sales_review", { month: "2026-01", orgId: "river" });
   assert.ok(
     !JSON.stringify(await ok("get_company_settings", {}, river)).includes(
       untrusted,

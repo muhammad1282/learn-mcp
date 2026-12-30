@@ -40,3 +40,9 @@ Authenticated checks with fictional accounts returned separate Cedar, River and 
 - What I learned:
 - What was hard, and how I got past it:
 - What I will learn next on my own:
+
+## Hosted compatibility check · 2026-12-30
+
+The Worker now also advertises a read-only monthly_sales_review tool for hosts that only discover tools. Pass a month such as 2026-01. The server reads the signed-in company's settings and compares recorded sales with the prior calendar month. A playbook target takes priority over the alert threshold. Missing sales stay null. Percentage change is omitted as a number when the base is missing or zero. The guide describes follow-up product and order checks that still require separate calls.
+
+On the deployed Worker, an authenticated MCP client listed and fetched both native skills. It also discovered the new tool with readOnlyHint and checked January against get_sales_summary. Revenue was USD 2,037 against USD 5,000, leaving USD 2,963. The comparison month was December 2025. This verifies the server independently of a chat host's cached catalog.
