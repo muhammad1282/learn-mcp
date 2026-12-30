@@ -66,6 +66,11 @@ export class SalesReport extends WorkflowEntrypoint<Env, Message> {
         });
         state = await step.do("calculate approved range", phase);
       }
+      // The requester may confirm after processReport reads input_required
+      // but before phase reads the updated status. Do not exit with queued work.
+      if (state === "queued") {
+        state = await step.do("calculate concurrently confirmed range", phase);
+      }
       if (state === "waiting" || state === "approved") {
         await step.waitForEvent("admin review", {
           type: "approve",
