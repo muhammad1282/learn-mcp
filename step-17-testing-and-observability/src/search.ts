@@ -93,7 +93,7 @@ export function search(s: Session, add: Register) {
   const query = z.string().trim().min(2).max(400);
   add(
     "search_sales_policy",
-    "Answer questions from the current company handbook. Cite document and line. Abstain when unsupported.",
+    "Search only company handbook policies. For old spreadsheet errors or miscounts use compare_designs. Cite document and line. Abstain when unsupported.",
     { query },
     async (p) => {
       // Strip conversational framing only for a short, single-topic policy question.

@@ -138,7 +138,7 @@ export function sales(s: Session, add: Register) {
   );
   add(
     "compare_designs",
-    "Explain duplicated cities and missing items in the original spreadsheet versus normalized order lines.",
+    "Diagnose miscounts, missing items and duplicated cities in the old sales spreadsheet. Compare original spreadsheet row counts, cities and revenue with normalized order lines. Returns both sets of figures.",
     {},
     () =>
       io.work(a, async (db) => {

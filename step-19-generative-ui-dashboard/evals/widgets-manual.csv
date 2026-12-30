@@ -1,21 +1,21 @@
 case,prompt,tool,expected,claude_web_first,claude_web_final,claude_desktop_first,claude_desktop_final,chatgpt_first,chatgpt_final,notes
-widgets-1,"Give me the 2026 executive dashboard.",sales_dashboard,dashboard,,,,,sales_dashboard,sales_dashboard,2026-12-28 ChatGPT web round 1. Fresh chat with Step 19 selected. Source reported by host. year=2026. Dashboard with 369 orders and USD 24775. Product totals 13575 + 6816 + 4384 agree. No retry. Round 2 pending.
-widgets-2,"How is the business doing overall in 2026?",sales_dashboard,dashboard,,,,,,,2026-12-28 Fresh ChatGPT web chat. Stockroom dashboard rendered 24775 and 369 orders for 2026. Tool name and arguments hidden so routing unscored.
-widgets-3,"Put revenue, order counts and our product ranking together.",sales_dashboard,dashboard,,,,,,,
-widgets-4,"Show AOV and sales in the same view.",sales_dashboard,dashboard,,,,,,,
-widgets-5,"Open an overview for 2025.",sales_dashboard,dashboard,,,,,,,
-widgets-6,"Plot our monthly trend.",get_sales_summary,chart,,,,,,,
-widgets-7,"Graph product revenue for 2026.",get_sales_summary,chart,,,,,,,
-widgets-8,"Compare buyers by revenue for 2026.",get_sales_summary,chart,,,,,,,
-widgets-9,"Which products made money? I want a graph.",get_sales_summary,chart,,,,,,,
-widgets-10,"Show a month by month chart of 2025.",get_sales_summary,chart,,,,,,,
-widgets-11,"Show orders for C2 in a table.",list_orders,orders,,,,,,,
-widgets-12,"Show my most recent six sales.",list_orders,orders,,,,,,,
-widgets-13,"Show orders that include P1.",list_orders,orders,,,,,,,
-widgets-14,"Give me a sortable list of purchases.",list_orders,orders,,,,,,,
-widgets-15,"Show March 2026 orders.",list_orders,orders,,,,,,,
-widgets-16,"I want to fill in a sale myself.",open_order_form,form,,,,,,,
-widgets-17,"Open the form to review quantities before I save.",open_order_form,form,,,,,,,
-widgets-18,"Let me pick a buyer and an item.",open_order_form,form,,,,,,,
+widgets-1,Give me the 2026 executive dashboard.,sales_dashboard,dashboard,,,,,sales_dashboard,sales_dashboard,2026-12-28 ChatGPT web round 1. Fresh chat with Step 19 selected. Source reported by host. year=2026. Dashboard with 369 orders and USD 24775. Product totals 13575 + 6816 + 4384 agree. No retry. Round 2 pending. 2026-12-30 ChatGPT web. 2026 dashboard. Trend and product ranking rendered. Screen observed; raw routing not verified.
+widgets-2,How is the business doing overall in 2026?,sales_dashboard,dashboard,,,,,,,"2026-12-28 Fresh ChatGPT web chat. Stockroom dashboard rendered 24775 and 369 orders for 2026. Tool name and arguments hidden so routing unscored. 2026-12-30 ChatGPT web. Sales 2026 with 24823 revenue, 371 orders and 66.91 AOV. Screen observed; raw routing not verified."
+widgets-3,"Put revenue, order counts and our product ranking together.",sales_dashboard,dashboard,,,,,,,2026-12-30 ChatGPT web. Sales 2026 dashboard showed 24823 revenue and Desk lamp first at 13575. Screen observed; raw routing not verified.
+widgets-4,Show AOV and sales in the same view.,sales_dashboard,dashboard,,,,,,,2026-12-30 ChatGPT web. Dashboard displayed 66.91 AOV and 24823 sales together. Screen observed; raw routing not verified.
+widgets-5,Open an overview for 2025.,sales_dashboard,dashboard,,,,,,,2026-12-30 ChatGPT web. 2025 dashboard with no top product data. Screen observed; raw routing not verified.
+widgets-6,Plot our monthly trend.,get_sales_summary,chart,,,,,,,2026-12-30 ChatGPT web. Monthly sales overview. January 2037 on 31 orders. Screen observed; raw routing not verified.
+widgets-7,Graph product revenue for 2026.,get_sales_summary,chart,,,,,,,"2026-12-30 ChatGPT web. Product chart. Desk lamp 13575, 543 units. Screen observed; raw routing not verified."
+widgets-8,Compare buyers by revenue for 2026.,get_sales_summary,chart,,,,,,,2026-12-30 ChatGPT web. Customer revenue chart. North Office 8132 on 91 orders. Screen observed; raw routing not verified.
+widgets-9,Which products made money? I want a graph.,get_sales_summary,chart,,,,,,,2026-12-30 ChatGPT web. Product revenue chart displayed. No profit conclusion from revenue alone. Screen observed; raw routing not verified.
+widgets-10,Show a month by month chart of 2025.,get_sales_summary,chart,,,,,,,2026-12-30 ChatGPT web. Empty 2025 chart explicitly reported no matching records. Screen observed; raw routing not verified.
+widgets-11,Show orders for C2 in a table.,list_orders,orders,,,,,,,2026-12-30 ChatGPT web. Order table showed Harbor Gifts for C2. Screen observed; raw routing not verified.
+widgets-12,Show my most recent six sales.,list_orders,orders,,,,,,,2026-12-30 ChatGPT web. Recent sales table opened with SO-1364 first. Screen observed; raw routing not verified.
+widgets-13,Show orders that include P1.,list_orders,orders,,,,,,,2026-12-30 ChatGPT web. P1 filter reported with 25 rows; item-level membership not independently verified. Screen observed; raw routing not verified.
+widgets-14,Give me a sortable list of purchases.,list_orders,orders,,,,,,,2026-12-30 ChatGPT web. Table displayed sort controls. Browser could not activate amount sorting; interaction unverified. Screen observed; raw routing not verified.
+widgets-15,Show March 2026 orders.,list_orders,orders,,,,,,,2026-12-30 ChatGPT web. March sales tables returned. Host reported 31 orders. Screen observed; raw routing not verified.
+widgets-16,I want to fill in a sale myself.,open_order_form,form,,,,,,,2026-12-30 ChatGPT web. Record a sale form opened. No save requested. Screen observed; raw routing not verified.
+widgets-17,Open the form to review quantities before I save.,open_order_form,form,,,,,,,2026-12-30 ChatGPT web. Record a sale form with customer selector. No save requested. Screen observed; raw routing not verified.
+widgets-18,Let me pick a buyer and an item.,open_order_form,form,,,,,,,2026-12-30 ChatGPT web. Record a sale form with buyer options. No save requested. Screen observed; raw routing not verified.
 widgets-19,"Start the 2026 annual sales report for approval.",start_sales_report,report,,,,,,,
 widgets-20,"Start a report for the years 2024 through 2026.",generate_sales_report,report,,,,,,,
