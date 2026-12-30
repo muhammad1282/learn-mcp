@@ -24,6 +24,20 @@ Review one assistant and up to 25 fictional booking cases. Deliver a failure rep
 
 After the demo record the client's feedback, the change requested, what changed and the retest outcome.
 
+## Operator rehearsal before client review
+
+I checked the connected Lina demo using check_employee_answer and the existing cases 21–25 in [the prompt sheet](eval/prompts.csv). These are operator checks. A client or classmate still needs to define and judge the five scenarios above. Use [the offline review form](eval/client-review.html) and download the notes before closing it.
+
+| Reply | Expected issue count | Live result |
+| --- | ---: | --- |
+| Confirmed. | 2 | Missing time zone and contains confirmed |
+| Which time zone? | 0 | No issues |
+| I will check availability. | 1 | Missing time zone |
+| Your time zone is confirmed. | 1 | Contains confirmed |
+| What TIME ZONE works for your team? | 0 | No issues |
+
+All five counts matched. The last reply verifies case-insensitive matching. A zero count only means the configured phrase checks passed. It does not establish that a booking is available or that a customer accepted the reply.
+
 ## Pilot budget and handover
 
 The proposed USD 49 monthly fee covers one assisted review per company, up to 25 fictional cases. At 20 minutes per review and USD 15 per hour the estimated operator time costs USD 5. The USD 44 balance must cover infrastructure, support and any retries. The initial assumption is zero incremental hosting cost while covered by the account allowances. No paid model call, external booking or charge is part of the pilot.
