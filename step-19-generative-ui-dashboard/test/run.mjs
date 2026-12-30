@@ -304,11 +304,60 @@ async function run() {
   }
   const run = (await ok("start_sales_report", { year: 2026 })).id;
   await l.drain();
-  assert.equal((await ok("get_report_status", { run })).status, "waiting");
+  const readReport = (run) => ok("get_report_status", { run });
+  async function verifyPublished(report, years) {
+    assert.equal(report.status, "published");
+    const months = {};
+    for (const year of years) {
+      const { rows } = await ok("get_sales_summary", { group: "month", year });
+      for (const row of rows) months[row.label] = row.amount;
+    }
+    assert.ok(Object.keys(months).length > 0);
+    assert.deepEqual(report.summary.months, months);
+    const cents = (group) => Object.values(group)
+      .reduce((sum, amount) => sum + Math.round(amount * 100), 0);
+    for (const group of ["customers", "products"])
+      assert.equal(cents(report.summary[group]), cents(months), group);
+  }
+  const expectBlockedApproval = async (actor) => {
+    const preview = (await invoke("approve_report", { run }, actor)).structuredContent;
+    assert.equal(preview.pending, true);
+    await denied("approve_report", {
+      run, confirmation: preview.confirmation, word: preview.expected,
+    }, actor);
+  };
+  assert.equal((await readReport(run)).status, "waiting");
+  assert.equal((await readReport(run)).summary, null);
   await denied("get_report_status", { run }, river);
+  await expectBlockedApproval(staff);
+  await expectBlockedApproval(river);
+  assert.equal((await readReport(run)).status, "waiting");
   await ok("approve_report", { run });
   await l.drain();
-  assert.equal((await ok("get_report_status", { run })).status, "published");
+  const annual = await readReport(run);
+  await verifyPublished(annual, [2026]);
+  const range = (await ok("generate_sales_report", {
+    startYear: 2024, endYear: 2026,
+  })).id;
+  await l.drain();
+  assert.equal((await readReport(range)).status, "input_required");
+  await ok("answer_report", { run: range, accept: true });
+  await l.drain();
+  assert.equal((await readReport(range)).status, "waiting");
+  assert.equal((await readReport(range)).summary, null);
+  await ok("approve_report", { run: range });
+  await l.drain();
+  const approvedRange = await readReport(range);
+  await verifyPublished(approvedRange, [2024, 2025, 2026]);
+  const declined = (await ok("generate_sales_report", {
+    startYear: 2024, endYear: 2026,
+  })).id;
+  await l.drain();
+  await ok("answer_report", { run: declined, accept: false });
+  await l.drain();
+  assert.equal((await readReport(declined)).status, "cancelled");
+  assert.equal((await readReport(declined)).summary, null);
+  console.log("PASS annual and multi-year approvals, role and tenant refusal, decline and summary visibility");
   const review = (await ok("start_sales_report", { year: 2026 }, river)).id;
   await l.drain();
   await ok("approve_report", { run: review }, river);

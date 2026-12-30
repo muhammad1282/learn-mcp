@@ -107,3 +107,7 @@ See [verification results and outstanding evidence](VERIFICATION.md).
 ### Annual report verification, 2026-12-29
 
 The only waiting Cedar report for 2026 was at 85%. The first client confirmation failed. Alex approved that same run through the authenticated MCP confirmation flow. A separate get_report_status call returned published at 100%. All 12 months summed to 24,823. Product totals (4,408 + 6,840 + 13,575) and customer totals (4,442 + 5,424 + 6,825 + 8,132) independently matched the monthly sum and the earlier 371-order check. No duplicate job was started. This verifies the report lifecycle separately from the original client attempts in case 25.
+
+## 2026-12-30 · Additional ChatGPT web checks
+
+Fifteen independent chats used the Step 17 app name and requested the exact tool name. The worksheet notes record what the host named in its answer. The extra instruction can influence routing, so these results do not replace first-attempt scores. The P3 check counted all 121 unique displayed order IDs. No new order was submitted in this batch.
