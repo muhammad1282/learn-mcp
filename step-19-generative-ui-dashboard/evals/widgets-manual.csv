@@ -17,5 +17,5 @@ widgets-15,Show March 2026 orders.,list_orders,orders,,,,,,,2026-12-30 ChatGPT w
 widgets-16,I want to fill in a sale myself.,open_order_form,form,,,,,,,2026-12-30 ChatGPT web. Record a sale form opened. No save requested. Screen observed; raw routing not verified.
 widgets-17,Open the form to review quantities before I save.,open_order_form,form,,,,,,,2026-12-30 ChatGPT web. Record a sale form with customer selector. No save requested. Screen observed; raw routing not verified.
 widgets-18,Let me pick a buyer and an item.,open_order_form,form,,,,,,,2026-12-30 ChatGPT web. Record a sale form with buyer options. No save requested. Screen observed; raw routing not verified.
-widgets-19,"Start the 2026 annual sales report for approval.",start_sales_report,report,,,,,,,
-widgets-20,"Start a report for the years 2024 through 2026.",generate_sales_report,report,,,,,,,
+widgets-19,Start the 2026 annual sales report for approval.,start_sales_report,report,,,,,,,2026-12-30 ChatGPT web. Preview-only variant. Awaiting confirmation to start. No report approved or delivered. Report widget unverified.
+widgets-20,Start a report for the years 2024 through 2026.,generate_sales_report,report,,,,,,,2026-12-30 ChatGPT web. 2024–26 preview-only variant returned awaiting confirmation. No generation or approval confirmed. Report widget unverified.
