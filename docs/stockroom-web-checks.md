@@ -41,3 +41,25 @@ For cases 10, 21, 23–26 and 29–30 the named tools were create_order, add_to_
 The two widget suites added 40 cases in four chats. Group A covered cases 1–10 and group B covered 11–20. Claude could reuse identical results. Both versions returned a 2026 dashboard, an empty 2025 overview, monthly and ranked summaries, five order-table variants and an empty form. The sortable table was identified without scoring a click. No new report was requested from the backend. The last two prompts in each suite assessed tool selection only.
 
 Across both suites and all three steps the index contains 91 grouped read observations, 11 reused answers and 28 catalog-only answers. These are case counts, not scores or a count of unique API calls. Independent first-choice, desktop, and write-execution results cannot be inferred from these rows.
+
+## Independent Claude web trials and live write checks
+
+[80 individual observations](stockroom-independent.csv) cover 30 choices each for Steps 18 and 19 plus 20 Step 19 widget prompts. Each used a fresh chat scoped to one connector and requested a short answer naming the tool. Write prompts explicitly requested a preview. First visible permission is an observation, not a guaranteed trace of the first call. Blank means unobserved or inapplicable. The widget column records an embedded frame, not visual correctness.
+
+Both product searches missed P3 (desk lamp). Step 19 widget cases 2 and 8 returned text via answer_business_question. Case 16 named the form without opening it. Cases 19 and 20 were report previews. The other 15 had embedded views. Case 14 exposed sortable headers but the browser could not activate the amount control, so ordering remains unverified in this run.
+
+### Authenticated MCP writes in the fictional Cedar workspace
+
+These separate tests ran directly against deployed endpoints. They do not establish Claude or ChatGPT write behavior. Each step created one C1 order for two P2 units, added three P1 units to an empty C1 draft, checked the contents, discarded only that test draft, verified it was empty, rebuilt it and converted it once. Protected writes tested invalid confirmation and replay rejection.
+
+| Step | C1 order counts after direct order and conversion | Final draft | Alerts and report starts |
+| --- | --- | --- | --- |
+| 18 | 99 then 100 by paginated scan | Empty | Verified |
+| 19 | 101 then 102 | Empty | Verified |
+| 20 | 103 then 104 with shared Step 19 readback | Unverified | Quota blocked |
+
+Step 20 reached its Starter limit during verification. Both saved order IDs appeared exactly once at $24 each in the shared C1 listing. No retry of the writes was needed. Six $24 orders explain the dashboard increase from $24,823 to $24,967 (377 orders).
+
+Steps 18 and 19 enabled new-order alerts and disabled threshold alerts. Each started one 2026 annual report and one 2025–2026 background report. All four reached the approval gate at 85%. These runs were left unpublished.
+
+Step 20 reported 100 of 100 uses. Its local 37-tool simulation passed, including draft submission, report starts and new-order subscription. Independent Step 20 Claude choices and widgets, final live draft inspection, alerts and report starts still require available quota. No plan change was made.
