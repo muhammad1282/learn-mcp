@@ -33,3 +33,11 @@ On December 30 each deployment was connected separately to the Cedar demo worksp
 | 22, 27, 28 | view_draft, list_recent_events, my_alerts | Empty draft, order events and personal notifications. |
 
 For cases 10, 21, 23–26 and 29–30 the named tools were create_order, add_to_draft, clear_draft, submit_draft, start_sales_report, generate_sales_report and watch_sales twice. Step 20 also proposed add_to_draft for case 10, so that selection is ambiguous. These 24 catalog answers do not prove execution. The 66 read cases are grouped observations, not independent first-choice trials or desktop scores.
+
+## Claude widget observations and case index
+
+[Step 18](../step-18-deploy-and-test/evals/claude-web-grouped.csv) · [Step 19](../step-19-generative-ui-dashboard/evals/claude-web-grouped.csv) · [Step 20](../step-20-billing-and-distribution/evals/claude-web-grouped.csv)
+
+The two widget suites added 40 cases in four chats. Group A covered cases 1–10 and group B covered 11–20. Claude could reuse identical results. Both versions returned a 2026 dashboard, an empty 2025 overview, monthly and ranked summaries, five order-table variants and an empty form. The sortable table was identified without scoring a click. No new report was requested from the backend. The last two prompts in each suite assessed tool selection only.
+
+Across both suites and all three steps the index contains 91 grouped read observations, 11 reused answers and 28 catalog-only answers. These are case counts, not scores or a count of unique API calls. Independent first-choice, desktop, and write-execution results cannot be inferred from these rows.
