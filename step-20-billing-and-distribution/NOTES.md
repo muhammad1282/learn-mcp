@@ -21,15 +21,21 @@ The live endpoint rejected anonymous calls and returned login redirects for the 
 
 ## [Claude Desktop usage check](claude.png)
 
-The Starter plan showed 7 of 100 units. A single find_products lookup returned P1, Pocket notebook. The next get_my_plan showed 8 of 100. This confirms one metered read. The hosted quota limit and test upgrade remain unverified. No checkout was opened.
+The Starter plan showed 7 of 100 units. A single find_products lookup returned P1, Pocket notebook. The next get_my_plan showed 8 of 100. This confirms one metered read. The later quota check below covers the hosted limit. The hosted upgrade is unverified. No checkout was opened.
 
 ## [ChatGPT test](chatgpt.png)
 
-The get_my_plan widget showed an active Starter plan in test mode with 7 of 100 units used. This is a baseline. The limit response and post-upgrade check remain outstanding.
+The get_my_plan widget showed an active Starter plan in test mode with 7 of 100 units used. This is a baseline. The post-upgrade check remains outstanding.
 
 ## Local verification on Node 24.24.0
 
 From the fork root, run node stockroom.mjs verify 20. The suite passed, including six Worker tests. The quota test accepted 100 of 101 concurrent one-unit requests and reset for the next month. A simulated signed checkout changed one company to Team while the other remained Starter. Invalid signatures, duplicate events, cancellation and stale events were tested locally. No Stripe payment was made.
+
+## Hosted limit and regression checks, 31 December 2026
+
+The updated Worker deployed with checkout disabled. The active Starter plan reported 100/100 before deployment. A subsequent view_draft call returned "Usage unavailable" and get_my_plan still returned 100/100. No upgrade, meter reset or additional order was attempted. This verifies refusal at capacity. It does not establish whether the draft is empty. Independent Claude trials, live search and widget retests, alert changes and report starts remain to be checked after renewal. Each report start costs 20 units, so reserve 40 for both before running other trials.
+
+Local test, test:worker (six tests), evals (50 fixtures) and typecheck passed. The new isolated meter test checked that a declined report leaves 19 units usable, zero-cost reads work at 100, and a new UTC month starts at zero. These are simulated periods, not evidence of a live upgrade or renewal.
 
 ## Student evidence
 

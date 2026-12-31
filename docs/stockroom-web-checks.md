@@ -83,3 +83,7 @@ Step 19 widget 14 passed a fresh keyboard interaction test. Claude called list_o
 | Descending | 60, 32, 24, 24, 24, 24 |
 
 This verifies page sorting in Claude via the keyboard. Pointer activation and sorting across pages were not assessed. Rehearsal staging was reconnected afterward.
+
+### Deployment smoke test, 31 December 2026
+
+Run `node stockroom-smoke.mjs` from the repository root. All 21 documented URLs passed. Steps 01–03 returned server information on anonymous initialization. Steps 04–21 refused anonymous initialization with HTTP 401 and returned public OAuth protected-resource metadata matching each MCP URL. This checks reachability and discovery only. No authenticated tool was invoked by this script.

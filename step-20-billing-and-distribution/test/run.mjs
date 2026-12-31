@@ -407,6 +407,18 @@ async function run() {
   );
   assert.equal((await ok("get_my_plan")).active, false);
   await denied("list_orders");
+  // A report needs 20 units. Refusal must leave the remaining balance usable.
+  const reportMeter = l.io.state("report-boundary");
+  const dec = "month-2026-12";
+  const jan = "month-2027-01";
+  assert.deepEqual(await reportMeter.consume(100, 81, dec), { ok: true, used: 81 });
+  assert.deepEqual(await reportMeter.consume(100, 20, dec), { ok: false, used: 81 });
+  assert.deepEqual(await reportMeter.consume(100, 19, dec), { ok: true, used: 100 });
+  assert.deepEqual(await reportMeter.consume(100, 0, dec), { ok: true, used: 100 });
+  assert.deepEqual(await reportMeter.consume(100, 1, dec), { ok: false, used: 100 });
+  assert.deepEqual(await reportMeter.consume(100, 0, jan), { ok: true, used: 0 });
+  assert.deepEqual(await reportMeter.consume(100, 20, jan), { ok: true, used: 20 });
+  assert.deepEqual(await reportMeter.consume(100, 0, jan), { ok: true, used: 20 });
   const box = l.io.state("usage-proof");
   const attempts = await Promise.all(
     Array.from({ length: 101 }, () => box.consume(100, 1, "this month")),
