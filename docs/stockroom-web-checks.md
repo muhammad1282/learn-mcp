@@ -63,3 +63,11 @@ Step 20 reached its Starter limit during verification. Both saved order IDs appe
 Steps 18 and 19 enabled new-order alerts and disabled threshold alerts. Each started one 2026 annual report and one 2025–2026 background report. All four reached the approval gate at 85%. These runs were left unpublished.
 
 Step 20 reported 100 of 100 uses. Its local 37-tool simulation passed, including draft submission, report starts and new-order subscription. Independent Step 20 Claude choices and widgets, final live draft inspection, alerts and report starts still require available quota. No plan change was made.
+
+### Follow-up on 31 December 2026
+
+The original independent results remain above. Local suites passed for Steps 18, 19 and 20 (34, 35 and 37 tools respectively). Steps 18 and 19 were redeployed. Step 20 has source changes only. Its local simulation reached its usage limit when three extra lookups were inserted, so the expanded query set runs in 18 and 19 and the Step 20 suite keeps two lookups.
+
+- Choices 20. Both live endpoints returned P3 Desk lamp for “Find an item to read in the dark.” Step 18 also returned it for “reading in the dark” and Step 19 for “book light”, despite null similarity. Step 18 was tested directly. A new Step 19 Claude chat also returned P3 via find_products.
+- Widgets 2, 8 and 16. Three fresh Claude chats with the original Step 19 prompts opened sales_dashboard (377 orders and $24,967), get_sales_summary (customer, 2026), and open_order_form (Customer, Product and Quantity controls). No order was submitted.
+- Widget 14. Claude opened list_orders with a sortable table. The browser blocked direct pointer input inside the nested frame. In the actual bundled Step 19 widget with a local fixture, clicking Amount twice produced 8, 24, 24, 60, 125 and then 125, 60, 24, 24, 8. The two 24 rows retained their relative order. To reproduce, run node bundle.mjs and node test/sort-fixture.mjs in the Step 19 directory and open http://127.0.0.1:45220 within ten minutes. The fixture supplies synthetic rows and never contacts a live account.

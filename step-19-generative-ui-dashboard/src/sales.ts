@@ -129,7 +129,7 @@ export function sales(s: Session, add: Register) {
   );
   add(
     "answer_business_question",
-    "Run one of ten named sales analyses. Grouped sales amounts and units only, up to 36 groups.",
+    "Use for specific analyses such as city or quarter. For overall business performance use sales_dashboard. For buyer revenue comparisons use get_sales_summary with customer. Grouped sales amounts and units only, up to 36 groups.",
     { question, year: year.optional() },
     (p) =>
       io.work(a, async (db) => ({
@@ -250,7 +250,7 @@ export function sales(s: Session, add: Register) {
   );
   add(
     "get_sales_summary",
-    "Show a chart with total sales by month, product or customer, with an optional year.",
+    "Compare buyers by revenue with group=customer. Show a chart with total sales by month, product or customer, with an optional year.",
     { group: z.enum(["month", "product", "customer"]), year: year.optional() },
     (p) =>
       io.work(a, async (db) => ({
@@ -270,7 +270,7 @@ export function sales(s: Session, add: Register) {
   );
   add(
     "open_order_form",
-    "Open an interactive form so the user can review products and quantities before saving an order.",
+    "Call this immediately when the user wants to fill in a sale themselves. Opening the form saves nothing. Open an interactive form so the user can review products and quantities before saving an order.",
     {},
     () =>
       io.work(a, async (db) => ({
@@ -291,7 +291,7 @@ export function sales(s: Session, add: Register) {
   );
   add(
     "sales_dashboard",
-    "Open KPI cards, trend and best products together for a chosen year. Use for an overview or a performance review.",
+    "Use when asked how the business is doing overall. Open KPI cards, trend and best products together for a chosen year. Use for an overview or a performance review.",
     { year: year.default(2026) },
     (p) =>
       io.work(a, async (db) => {

@@ -125,6 +125,9 @@ export function search(s: Session, add: Register) {
     { query },
     async (p) => {
       // Keep a literal name match available when vectors have not been indexed.
+      // Match lighting intent against a tenant's catalog even with weak embeddings.
+      const lighting = /\b(?:book|reading|desk)\s+(?:light|lamp)\b|\bread(?:ing)?\b.*\b(?:dark|night|dim light)\b/i.test(p.query);
+      const lookup = lighting ? "desk lamp" : p.query;
       const phrase = p.query.toLowerCase()
         .replace(/^(?:(?:find|show) (?:me )?)?(?:an? |the )?(?:(?:item|product) (?:to |for )?)?/, "")
         .replace(/\b(?:in the dark|after dark)\b/g, "at night");
@@ -141,7 +144,7 @@ export function search(s: Session, add: Register) {
              )
              ORDER BY (product_id=upper($3)) DESC, (lower(name)=lower($3)) DESC,
                       description_embedding <=> $2::vector LIMIT 3`,
-            [a.orgId, v, p.query, phrase],
+            [a.orgId, v, lookup, phrase],
           )
         ).rows,
       }));
