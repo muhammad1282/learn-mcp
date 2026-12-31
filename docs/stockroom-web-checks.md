@@ -71,3 +71,15 @@ The original independent results remain above. Local suites passed for Steps 18,
 - Choices 20. Both live endpoints returned P3 Desk lamp for “Find an item to read in the dark.” Step 18 also returned it for “reading in the dark” and Step 19 for “book light”, despite null similarity. Step 18 was tested directly. A new Step 19 Claude chat also returned P3 via find_products.
 - Widgets 2, 8 and 16. Three fresh Claude chats with the original Step 19 prompts opened sales_dashboard (377 orders and $24,967), get_sales_summary (customer, 2026), and open_order_form (Customer, Product and Quantity controls). No order was submitted.
 - Widget 14. Claude opened list_orders with a sortable table. The browser blocked direct pointer input inside the nested frame. In the actual bundled Step 19 widget with a local fixture, clicking Amount twice produced 8, 24, 24, 60, 125 and then 125, 60, 24, 24, 8. The two 24 rows retained their relative order. To reproduce, run node bundle.mjs and node test/sort-fixture.mjs in the Step 19 directory and open http://127.0.0.1:45220 within ten minutes. The fixture supplies synthetic rows and never contacts a live account.
+
+### Claude Web sorting follow-up, 31 December 2026
+
+Step 19 widget 14 passed a fresh keyboard interaction test. Claude called list_orders with limit 6. Focus moved to the embedded Amount button using Shift+Tab. Pressing Enter twice changed the indicator and sorted the same six visible rows.
+
+| State | Amounts in display order |
+| --- | --- |
+| Original | 60, 24, 24, 24, 32, 24 |
+| Ascending | 24, 24, 24, 24, 32, 60 |
+| Descending | 60, 32, 24, 24, 24, 24 |
+
+This verifies page sorting in Claude via the keyboard. Pointer activation and sorting across pages were not assessed. Rehearsal staging was reconnected afterward.
