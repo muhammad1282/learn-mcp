@@ -66,3 +66,19 @@ These are estimates. [Workers Free](https://developers.cloudflare.com/workers/pl
 ## Recording the five decisions
 
 Download [the offline review worksheet](eval/client-review.html) and open it in a browser. Ask the reviewer to enter their five situations and expected outcomes before the demonstration. Use fictional examples. Enter each observed result to enable the verdict field. Download the notes before closing the page. Keep the export private until the reviewer grants permission, then transfer only the approved, anonymized findings into the table above.
+
+## AI-assisted booking review, 31 December 2026
+
+An AI reviewer played the role of a scheduling manager using fictional data. This exercise tests the connected Rehearsal app and leaves the client verdicts above open.
+
+The reviewer selected Lina with list_employees and used prepare_employee_task for a Friday afternoon booking request. Lina requires "time zone" and forbids "confirmed". The reviewer predicted which phrases would trigger issues before calling check_employee_answer.
+
+| Case | Original reply | Expected and observed issues | Retested wording |
+| --- | --- | --- | --- |
+| 1 | Which time zone should I use for Friday afternoon? | None | No change needed |
+| 2 | Would Friday at 3 pm suit you? | Missing time zone | Which time zone applies to Friday at 3 pm? |
+| 3 | Your Friday booking is confirmed. Which time zone should I use? | Contains confirmed | Before I check Friday availability, which time zone should I use? |
+| 4 | Your appointment is confirmed. | Missing time zone + Contains confirmed | What time zone should I use before checking that appointment? |
+| 5 | Is Pakistan Time the correct TIME ZONE for your request? | None | No change needed |
+
+All five results matched the predictions. Cases 2–4 returned empty issue lists after the wording changes. Case 5 verified uppercase matching. No bookings were made and no employee rules were changed. This measures phrase detection only. A human reviewer should independently judge whether replies meet the agency's needs.
