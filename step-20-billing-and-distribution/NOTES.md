@@ -41,7 +41,7 @@ Local test, test:worker (six tests), evals (50 fixtures) and typecheck passed. T
 
 Starter returned active with 0/100 used after the December limit. The live connector returned an empty private draft and matched "Find an item to read in the dark." to P3 Desk lamp. New order alerts returned true and monthly target alerts returned false. The meter then showed 4/100. Neither connector report prompt completed confirmation.
 
-A separate authenticated demo run started both reports once. Both tools rejected a wrong confirmation word and a replay. The 2026 annual report reached waiting at 85%. The 2025-2026 run reached input_required at 0%, the range confirmation gate. The meter showed 48/100 after starts and status checks. No publication, checkout or plan change. These are live API checks, separate from independent web-client selection trials.
+A separate authenticated demo run started both reports once. Both tools rejected a wrong confirmation word and a replay. The 2026 annual report reached waiting at 85%. The 2025-2026 run reached input_required at 0%, the range confirmation gate. The meter showed 48/100 after starts and status checks. After confirming only the years with answer_report on that same run, the multi-year report also reached waiting at 85%. Starter usage was then 52/100. Both runs stopped before approve_report. No publication, checkout or plan change. These are live API checks, separate from independent web-client selection trials.
 
 ## Student evidence
 
